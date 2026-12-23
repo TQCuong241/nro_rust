@@ -41,6 +41,7 @@ const MAX_RATE_LIMIT_ENTRIES: usize = 20_000;
 const MAX_SESSIONS: usize = 4_096;
 const PC_DOWNLOAD_FILE: &str = "NroChill-PC.zip";
 const ANDROID_DOWNLOAD_FILE: &str = "NroChill.apk";
+const RES_DOWNLOAD_FILE: &str = "res.zip";
 const WEB_CLIENT_WASM_FILE: &str = "cuongbro-client.wasm";
 
 const CLOUDFLARE_IPV4_RANGES: [(Ipv4Addr, u8); 15] = [
@@ -598,7 +599,7 @@ fn handle_client(stream: &mut TcpStream, peer_ip: IpAddr, state: &AppState) -> i
             USER_BACKGROUND_JPG,
             &[("Cache-Control", "public, max-age=604800, immutable")],
         ),
-        ("GET", download_path @ ("/download/pc" | "/download/android")) => {
+        ("GET", download_path) if download_spec(download_path).is_some() => {
             send_download(stream, state, download_path)
         }
         ("GET" | "HEAD", "/play") => send_response(
@@ -1087,6 +1088,11 @@ fn download_spec(path: &str) -> Option<DownloadSpec> {
             file_name: ANDROID_DOWNLOAD_FILE,
             content_type: "application/vnd.android.package-archive",
             content_disposition: "attachment; filename=\"NroChill.apk\"",
+        }),
+        "/download/res" => Some(DownloadSpec {
+            file_name: RES_DOWNLOAD_FILE,
+            content_type: "application/zip",
+            content_disposition: "attachment; filename=\"res.zip\"",
         }),
         _ => None,
     }
@@ -2716,11 +2722,15 @@ mod tests {
     }
 
     #[test]
-    fn download_routes_only_expose_the_two_configured_game_files() {
+    fn download_routes_only_expose_configured_game_files() {
         let pc = download_spec("/download/pc").unwrap();
         let android = download_spec("/download/android").unwrap();
         assert_eq!(pc.file_name, PC_DOWNLOAD_FILE);
         assert_eq!(android.file_name, ANDROID_DOWNLOAD_FILE);
+        let res = download_spec("/download/res").unwrap();
+        assert_eq!(res.file_name, "res.zip");
+        assert_eq!(res.content_type, "application/zip");
+        assert!(download_spec("/download/res/other.zip").is_none());
         assert!(download_spec("/download/../../data/mongodb/accounts.json").is_none());
     }
 

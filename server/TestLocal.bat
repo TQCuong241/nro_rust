@@ -22,6 +22,9 @@ set "NRO_BIND_PORT=14445"
 set "NRO_ACCOUNT_WEB_BIND_ADDR=127.0.0.1:8081"
 set "NRO_ADMIN_BIND_ADDR=127.0.0.1:8080"
 set "SEED=%~dp0test-data\game.ejson"
+call "%~dp0DownloadRes.bat" ensure
+if errorlevel 1 goto failed
+set "NRO_RES_CHECKED=1"
 for %%F in ("test-data\game.ejson" "data\update_data\part" "data\map\tile_map_data\0" "data\res\x4" "data\icon\x4") do (
     if not exist "%%~F" (
         echo [X] Missing %%~F. Download the complete repository first.

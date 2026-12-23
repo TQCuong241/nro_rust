@@ -1,4 +1,5 @@
-# Track only public game resources. Keep database files and runtime state local.
+# DownloadRes.bat installs the separate x1-x4 pack under data/res.
+# Track the other public resources and keep MongoDB and runtime state local.
 /data/*
 !/data/effdata/
 !/data/effect/
@@ -7,7 +8,6 @@
 !/data/item_bg_temp/
 !/data/map/
 !/data/mob/
-!/data/res/
 !/data/update_data/
 /data-test/
 /runtime/

@@ -1,6 +1,6 @@
 # Ngọc Rồng Chill · Rust
 
-Chạy game, server và web tài khoản trên **một máy Windows 10/11 64-bit**. Mã nguồn đã kèm tài nguyên game và database mẫu. Bạn tự tạo tài khoản để chơi, không cần VPS, Unity hoặc cấu hình IP công cộng.
+Chạy game, server và web tài khoản trên **một máy Windows 10/11 64-bit**. Mã nguồn kèm database mẫu, bản đồ, icon và hiệu ứng. Lần chạy đầu, server tự tải [gói res x1–x4](https://github.com/TQCuong241/nro_rust/archive/refs/tags/res-8022162.zip) rồi lưu lại trên máy. Bạn tự tạo tài khoản để chơi, không cần VPS, Unity hoặc cấu hình IP công cộng.
 
 **[Tải mã nguồn ZIP](https://github.com/TQCuong241/nro_rust/archive/refs/heads/main.zip)** · [Cài đặt lần đầu](#1-cài-đặt-lần-đầu) · [Vào game](#3-chạy-server-và-vào-game) · [Xử lý lỗi](#6-xử-lý-lỗi)
 
@@ -8,7 +8,7 @@ Chạy game, server và web tài khoản trên **một máy Windows 10/11 64-bit
 
 ## 1. Cài đặt lần đầu
 
-Cần Internet trong lần chạy đầu để Cargo tải thư viện. Nên để trống ít nhất 15 GB cho mã nguồn, tài nguyên và các file sinh ra khi biên dịch, ngoài dung lượng cài các công cụ.
+Cần Internet trong lần chạy đầu để tải gói res (khoảng 53 MiB) và các thư viện Rust. Nên để trống ít nhất 15 GB cho mã nguồn, tài nguyên và các file sinh ra khi biên dịch, ngoài dung lượng cài các công cụ.
 
 | Cần cài | Lựa chọn khi cài |
 | --- | --- |
@@ -29,7 +29,7 @@ Server dùng Rust `1.97.1` theo [rust-toolchain.toml](server/rust-toolchain.toml
 
 ## 2. Tải và mở đúng thư mục
 
-**Cách dùng ZIP.** Nhấn **Code → Download ZIP** hoặc dùng nút tải ở đầu trang. Chọn **Extract All** và đợi giải nén xong. Dự án có hơn 80.000 file tài nguyên nên bước này có thể mất vài phút. Nên chọn đường dẫn ngắn, dễ ghi, ví dụ `C:\Games\nro_rust-main`. Tránh ký tự `!` trong đường dẫn vì script Windows dùng delayed expansion.
+**Cách dùng ZIP.** Nhấn **Code → Download ZIP** ở nhánh `main` hoặc dùng nút tải ở đầu trang. Chọn **Extract All** và đợi giải nén xong. Dự án có hơn 76.000 file tài nguyên nên bước này có thể mất vài phút. Nên chọn đường dẫn ngắn, dễ ghi, ví dụ `C:\Games\nro_rust-main`. Tránh ký tự `!` trong đường dẫn vì script Windows dùng delayed expansion.
 
 **Cách dùng Git.** Nếu đã cài [Git for Windows](https://git-scm.com/downloads/win), chạy trong PowerShell.
 
@@ -45,10 +45,12 @@ nro_rust/
 ├── README.md
 ├── server/
 │   ├── TestLocal.bat
+│   ├── DownloadRes.bat
+│   ├── res-source.json
 │   ├── NroChill.bat
 │   ├── crates/
 │   ├── data/
-│   │   ├── res/              (x1, x2, x3, x4)
+│   │   ├── res/              (x1–x4, tự tạo ở lần chạy đầu)
 │   │   ├── update_data/
 │   │   └── ...               (map, icon, mob, hiệu ứng)
 │   └── test-data/game.ejson
@@ -61,11 +63,24 @@ nro_rust/
 
 Các lệnh PowerShell bên dưới đều bắt đầu từ thư mục này. Trong File Explorer, bấm vào thanh địa chỉ, gõ `powershell` và nhấn Enter để mở PowerShell đúng chỗ.
 
+### Tải res riêng hoặc dùng bản có sẵn
+
+Bạn có thể bỏ qua phần này nếu dùng `TestLocal.bat`. Để **chỉ tải res** mà chưa chạy MongoDB hay biên dịch, mở `server\DownloadRes.bat`. Lệnh `.\server\DownloadRes.bat verify` kiểm tra bộ file trong `server\data\res` mà không dùng mạng.
+
+Nếu đã có ZIP hoặc thư mục chứa trực tiếp `x1` đến `x4`, chọn một đường dẫn trên máy rồi chạy trong PowerShell. Script sẽ sao chép hoặc giải nén vào dự án và kiểm tra SHA-256.
+
+```powershell
+$env:NRO_RES_SOURCE = 'D:\Game\res.zip'
+.\server\DownloadRes.bat
+```
+
+Để lưu đường dẫn qua nhiều lần chạy, sao chép [res-source.json](server/res-source.json) thành `server\res-source.local.json` rồi đổi giá trị `source` thành đường dẫn như `D:/Game/res` hoặc link HTTPS tải trực tiếp. Xem [cách đóng gói và dùng res trên VPS](server/README.md#chia-sẻ-res-từ-vps).
+
 ## 3. Chạy server và vào game
 
 Bạn không cần nhập database bằng tay. Nếu máy đã chạy MongoDB ở cổng `27018`, kiểm tra đó có phải phiên demo của dự án này trước khi mở server. Script sẽ dùng lại phiên MongoDB ở cổng đó nếu có cùng cấu hình replica set.
 
-1. **Mở `server\TestLocal.bat`.** Script khởi động MongoDB, nạp dữ liệu khi database thử nghiệm còn trống, biên dịch bản Release và kiểm tra tài nguyên. Lần đầu có thể mất nhiều phút. Các dòng `Compiling` là tiến trình bình thường.
+1. **Mở `server\TestLocal.bat`.** Script kiểm tra và tải res nếu thiếu, khởi động MongoDB, nạp dữ liệu khi database thử nghiệm còn trống rồi biên dịch bản Release. Lần đầu có thể mất nhiều phút. Các dòng `Compiling` là tiến trình bình thường.
 2. **Giữ cửa sổ server mở.** Chờ `All services started successfully`. Trình duyệt có thể mở trang quản trị trước khi server sẵn sàng. Bạn có thể đóng tab quản trị nếu chỉ muốn chơi.
 3. **Tạo tài khoản** tại [http://127.0.0.1:8081/register](http://127.0.0.1:8081/register). Dùng tên 5–20 ký tự gồm chữ cái không dấu và chữ số. Mật khẩu dài 8–64 ký tự ASCII, không chứa khoảng trắng. Nhập lại mật khẩu và chọn **Tạo tài khoản**. Dùng mật khẩu riêng cho bản thử nghiệm.
 4. **Mở `client\RunClientLocal.bat`.** Lần đầu script sẽ biên dịch client. Chờ game tải tài nguyên. Chọn **Đổi tài khoản**, nhập tài khoản vừa đăng ký rồi nhấn **OK** hoặc Enter.
@@ -162,6 +177,7 @@ Nếu cửa sổ tự đóng, chạy lại file `.bat` từ PowerShell để đ�
 | Thiếu `link.exe` hoặc Windows SDK | Mở Visual Studio Installer → **Modify** → **Desktop development with C++**. Kiểm tra MSVC và Windows SDK. Có thể chạy lại từ **Developer PowerShell for VS 2022**. |
 | Cargo báo lỗi tải thư viện hoặc toolchain | Kiểm tra kết nối mạng. Từ thư mục `server`, chạy `rustup toolchain install 1.97.1 --profile minimal --component clippy --component rustfmt` rồi thử lại. |
 | Thiếu `mongod.exe` hoặc `mongosh.exe` | Kiểm tra cả Community Server và MongoDB Shell. Có thể chỉ định hai đường dẫn theo mẫu bên dưới. |
+| Không tải được res hoặc báo `Wrong or damaged res pack` | Kiểm tra nguồn trong `res-source.json` hoặc file cấu hình riêng. Dừng server, đổi tên thư mục `server\data\res` cũ để sao lưu rồi chạy `server\DownloadRes.bat`. Giữ nguyên các thư mục dữ liệu khác. |
 | `Missing`, không tìm thấy `data`, `Cargo.toml` hoặc `client-shell.bin` | Giải nén đủ cả hai thư mục. Kiểm tra `server\data\update_data\part`, `server\test-data\game.ejson` và `client\bootstrap\client-shell.bin`. |
 | `Unexpected replica set` hoặc cổng đang bận | Kiểm tra các cổng bằng lệnh bên dưới. Đóng đúng phiên thử nghiệm cũ. Nếu cổng `27018` đang thuộc một MongoDB khác, kiểm tra cấu hình của nó trước khi tiếp tục. |
 | Chỉ thấy trang hỏi token | Đây là trang quản trị. Đăng ký ở cổng **8081**, không dùng token để đăng nhập game. |

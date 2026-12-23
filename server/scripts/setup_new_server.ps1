@@ -812,15 +812,8 @@ try {
             New-Item -ItemType Directory -Force -Path $d | Out-Null
         }
     }
-    $dataDir = Join-Path $root 'data'
-    $hasResources = (Test-Path -LiteralPath (Join-Path $dataDir 'res') -PathType Container) -or
-                    (Test-Path -LiteralPath (Join-Path $dataDir 'x1') -PathType Container) -or
-                    ((Get-ChildItem -LiteralPath $dataDir -ErrorAction SilentlyContinue | Measure-Object).Count -ge 5)
-    if ($hasResources) {
-        Write-Ok "Thu muc tai nguyen 'data' san sang."
-    } else {
-        Write-Warn "Thu muc 'data' trong hoac thieu tai nguyen game. Hay copy day du thu muc 'data' tu may cu sang!"
-    }
+    & (Join-Path $PSScriptRoot 'res.ps1')
+    Write-Ok "Thu muc tai nguyen 'data\res' san sang."
 
     # =========================================================================
     # [2/8] VISUAL C++ REDISTRIBUTABLE X64

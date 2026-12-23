@@ -5,6 +5,11 @@ if exist "%USERPROFILE%\.cargo\bin\cargo.exe" set "PATH=%USERPROFILE%\.cargo\bin
 if exist "%ALLUSERSPROFILE%\.cargo\bin\cargo.exe" set "PATH=%ALLUSERSPROFILE%\.cargo\bin;%PATH%"
 set "NRO_CHILL_COMMAND=%~1"
 if not defined NRO_CHILL_COMMAND goto menu
+if not defined NRO_RES_CHECKED for %%C in (start vps check test) do if /i "%NRO_CHILL_COMMAND%"=="%%C" (
+    call "%~dp0DownloadRes.bat" ensure
+    if errorlevel 1 exit /b 1
+    set "NRO_RES_CHECKED=1"
+)
 for %%C in (start vps web admin check migrate) do if /i "%NRO_CHILL_COMMAND%"=="%%C" (
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start_mongodb.ps1"
     if errorlevel 1 exit /b 1
