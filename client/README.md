@@ -4,7 +4,7 @@ Giữ hai thư mục `client` và `server` cạnh nhau. Cargo dùng các thư vi
 
 ## Windows
 
-Cài Rust và Visual Studio Build Tools với thành phần Desktop development with C++. Chạy [RunClientRust.bat](RunClientRust.bat) để mở game hoặc [RunClientLocal.bat](RunClientLocal.bat) để thử với server tại `127.0.0.1:14445`. Cả hai sẽ biên dịch nếu chưa có bản chạy.
+Cài Rust và Visual Studio Build Tools với thành phần Desktop development with C++. Để chơi thử trên máy này, chạy [TestLocal.bat](../server/TestLocal.bat) theo [hướng dẫn server](../server/README.md) rồi mở [RunClientLocal.bat](RunClientLocal.bat). Dùng [RunClientRust.bat](RunClientRust.bat) cho cấu hình thông thường. Cả hai sẽ biên dịch nếu chưa có bản chạy.
 
 ```powershell
 cargo check --locked --all-targets
@@ -19,4 +19,12 @@ File chạy nằm trong `target/release`. Bộ tài nguyên trong `assets` và `
 - [Web](web_preview/README.md) dùng `scripts/build_web_preview.ps1`.
 - [Quản lý tài khoản](CuongBro_QLTK/) dùng Tauri. Chạy `cargo build --release --locked` từ `CuongBro_QLTK/src-tauri`.
 
-Một số bài kiểm thử cần tài nguyên trong `../server/data` và danh mục vật phẩm ngoại tuyến. Đặt `NRO_TEST_CATALOG_DIR` trỏ tới thư mục chứa `item_template.json` cùng các bảng liên quan trước khi chạy `cargo test --locked --all-targets`.
+## Kiểm thử ngoại tuyến
+
+Dùng Python 3 để tạo danh mục từ file EJSON có sẵn. Các lệnh PowerShell này chạy trong thư mục `client` và không cần MongoDB.
+
+```powershell
+python ../server/scripts/export_test_catalog.py
+$env:NRO_TEST_CATALOG_DIR = (Resolve-Path ../server/target/test-catalog).Path
+cargo test --locked --all-targets
+```

@@ -1,0 +1,3 @@
+# Game packets and images include files without extensions.
+data/** binary
+test-data/game.ejson text eol=lf

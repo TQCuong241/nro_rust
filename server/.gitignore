@@ -1,5 +1,14 @@
-# Local game assets, database, backups and process state
-/data/
+# Track only public game resources. Keep database files and runtime state local.
+/data/*
+!/data/effdata/
+!/data/effect/
+!/data/icon/
+!/data/img_by_name/
+!/data/item_bg_temp/
+!/data/map/
+!/data/mob/
+!/data/res/
+!/data/update_data/
 /data-test/
 /runtime/
 /backups/
@@ -11,6 +20,7 @@ logs/
 *.log
 *.wt
 *.ejson
+!/test-data/game.ejson
 *.bson
 *.dump
 *.db

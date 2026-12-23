@@ -225,7 +225,7 @@ if not exist "%~dp0data" (
         echo ====================================================================
         echo [X] LOI: KHONG TIM THAY THU MUC 'data' TRONG THU MUC SERVER!
         echo ====================================================================
-        echo [*] Thu muc 'data' chua tai nguyen game khong nam tren Git.
+        echo [*] Tai lai thu muc server/data tu GitHub de khoi phuc tai nguyen game.
         echo [*] Ban vui long copy thu muc 'data' vao cung thu muc voi file nay:
         echo     %~dp0data
         echo ====================================================================
@@ -500,7 +500,7 @@ if not exist "%~dp0data" (
         echo ====================================================================
         echo [X] LOI: KHONG TIM THAY THU MUC 'data' TRONG THU MUC SERVER!
         echo ====================================================================
-        echo [*] Thu muc 'data' chua tai nguyen game khong nam tren Git.
+        echo [*] Tai lai thu muc server/data tu GitHub de khoi phuc tai nguyen game.
         echo [*] Ban vui long copy thu muc 'data' vao cung thu muc voi file nay:
         echo     %~dp0data
         echo ====================================================================
