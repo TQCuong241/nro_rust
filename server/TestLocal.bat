@@ -38,13 +38,15 @@ if /i "%MODE%"=="update" (
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\restore_mongodb.ps1" -BackupFile "%SEED%" -GameDataOnly
     if errorlevel 1 goto failed
 )
-if /i "%MODE%"=="start" (
-    call "%~dp0NroChill.bat" start
-) else (
-    cargo run --locked -p nro-server --bin nro-server -- --check
-)
+if /i "%MODE%"=="start" goto start
+cargo run --locked -p nro-server --bin nro-server -- --check
 if errorlevel 1 goto failed
 exit /b 0
+
+:start
+rem The launcher reports its own runtime failures and handles shutdown.
+call "%~dp0NroChill.bat" start
+exit /b %errorlevel%
 
 :failed
 echo [X] Local test setup failed. See server\README.md.

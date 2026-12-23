@@ -327,7 +327,7 @@ if errorlevel 1 (
 
 echo [1/3] Starting NRO Data Studio [http://127.0.0.1:8080]...
 set NRO_ADMIN_BIND_ADDR=127.0.0.1:8080
-set NRO_ADMIN_OPEN_BROWSER=true
+if not defined NRO_ADMIN_OPEN_BROWSER set "NRO_ADMIN_OPEN_BROWSER=true"
 if not defined NRO_ADMIN_TOKEN (
     for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$bytes=New-Object byte[] 24; $rng=[Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($bytes); $rng.Dispose(); [Convert]::ToBase64String($bytes)"`) do set "NRO_ADMIN_TOKEN=%%T"
 )
@@ -336,8 +336,8 @@ if not defined NRO_ADMIN_TOKEN (
     pause
     exit /b 1
 )
-echo [*] Admin token da duoc ghi vao: %NRO_ADMIN_DATA_DIR%\runtime\admin_token.txt
-echo [*] Copy token tren vao hop thoai dang nhap cua trinh duyet.
+echo [*] Admin token da duoc ghi vao: %NRO_DATA_DIR%\runtime\admin_token.txt
+echo [*] Copy token tu file tren vao hop thoai dang nhap cua trinh duyet.
 if exist "target\release\admin_web.exe" (
     for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "(Start-Process -FilePath 'target\release\admin_web.exe' -WindowStyle Hidden -PassThru).Id"`) do set "ADMIN_PID=%%P"
 ) else (
@@ -389,13 +389,13 @@ if not exist "target\release\nro-server.exe" (
 for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "(Start-Process -FilePath 'target\release\nro-server.exe' -WindowStyle Hidden -PassThru).Id"`) do set "GAME_PID=%%P"
 echo [+] All services started successfully.
 echo [*] Game Server PID: %GAME_PID%, Admin PID: %ADMIN_PID%, Account PID: %ACCOUNT_PID%
-echo [*] Monitoring processes. Press Ctrl+C to stop all services.
+echo [*] Monitoring processes. Press Q to stop the game and both websites.
 
-powershell -NoProfile -Command "$g=$env:GAME_PID; $a=$env:ADMIN_PID; $c=$env:ACCOUNT_PID; while ($true) { foreach ($p in @($g, $a, $c)) { if ($p -and -not (Get-Process -Id $p -ErrorAction SilentlyContinue)) { Write-Host \"[X] Service process with PID $p stopped.\"; exit 1 } } Start-Sleep -Seconds 2 }"
+powershell -NoProfile -Command "$g=$env:GAME_PID; $a=$env:ADMIN_PID; $c=$env:ACCOUNT_PID; while ($true) { foreach ($p in @($g, $a, $c)) { if ($p -and -not (Get-Process -Id $p -ErrorAction SilentlyContinue)) { Write-Host \"[X] Service process with PID $p stopped.\"; exit 1 } } if (-not [Console]::IsInputRedirected -and [Console]::KeyAvailable -and [Console]::ReadKey($true).Key -eq 'Q') { exit 0 } Start-Sleep -Milliseconds 500 }"
 set "SUPERVISOR_EXIT=%ERRORLEVEL%"
 
 echo.
-echo [*] Mot tien trinh da dung hoat dong. Dang don dep cac process con...
+echo [*] Dang dung game server va hai trang web...
 call :start_cleanup
 pause
 exit /b %SUPERVISOR_EXIT%
@@ -584,7 +584,7 @@ if not defined NRO_ADMIN_TOKEN (
     pause
     exit /b 1
 )
-echo [*] Admin token da duoc ghi vao: %NRO_ADMIN_DATA_DIR%\runtime\admin_token.txt
+echo [*] Admin token da duoc ghi vao: %NRO_DATA_DIR%\runtime\admin_token.txt
 echo [*] Token cua phien nay: %NRO_ADMIN_TOKEN%
 if exist "target\release\admin_web.exe" (
     for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "(Start-Process -FilePath 'target\release\admin_web.exe' -WindowStyle Hidden -PassThru).Id"`) do set "ADMIN_PID=%%P"
