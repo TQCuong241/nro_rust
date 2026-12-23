@@ -1,0 +1,19 @@
+﻿[package]
+name = "nro-persistence"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1"
+argon2 = "0.5.3"
+getrandom = "0.3.3"
+nro-database = { path = "../nro-database" }
+nro-data = { path = "../nro-data" }
+nro-domain = { path = "../nro-domain" }
+
+[dev-dependencies]
+
+[lints]
+workspace = true

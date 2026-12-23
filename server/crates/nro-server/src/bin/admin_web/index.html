@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngọc Rồng Chill · Quản trị</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/admin.css?v=20261216">
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng quản trị">
+      <div class="brand-header">
+        <svg class="brand-orb" aria-hidden="true" viewBox="0 0 48 48" width="42" height="42">
+          <defs>
+            <radialGradient id="sun" cx=".39" cy=".28" r=".75"><stop stop-color="#ffef91"/><stop offset=".51" stop-color="#ffb414"/><stop offset=".82" stop-color="#ff7300"/><stop offset="1" stop-color="#fb4b08"/></radialGradient>
+            <path id="star" d="M0-5 1.35-1.6 5-1.55 2.1.9 3.05 4.4 0 2.35-3.05 4.4-2.1.9-5-1.55-1.35-1.6Z"/>
+          </defs>
+          <circle fill="url(#sun)" stroke="#e85c08" stroke-width="1.1" cx="24" cy="24" r="22.5"/>
+          <path d="M6 18Q11 1 29 5Q15 6 6 18" fill="white"/>
+          <path d="M12 39Q29 49 41 33Q32 51 12 39" fill="#ffcf4b"/>
+          <g fill="#d7290d"><use href="#star" x="18" y="18"/><use href="#star" x="30" y="18"/><use href="#star" x="18" y="30"/><use href="#star" x="30" y="30"/></g>
+        </svg>
+        <div class="brand-meta">
+          <strong class="brand-title">NRO <span>Chill</span></strong>
+          <span class="brand-sub">Quản trị viên</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <div class="sidebar-runtime-card" id="sidebarRuntimeCard">
+        <div class="sr-top">
+          <span id="sidebarEngineDot" class="pulse-dot dot-warn"></span>
+          <strong id="sidebarEngineText">Đang kết nối...</strong>
+        </div>
+        <div class="sr-rates" id="sidebarRatesRow">
+          <span class="rate-chip" title="TNSM Sư phụ">EXP <b id="sbRateExp">--</b></span>
+          <span class="rate-chip" title="Tỷ lệ Vàng">Vàng <b id="sbRateGold">--</b></span>
+          <span class="rate-chip" title="Tỷ lệ Rơi đồ">Drop <b id="sbRateDrop">--</b></span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Danh mục chính">
+        <div class="nav-group-label">Điều hành</div>
+        <button class="nav-item active" type="button" data-view="overview" aria-label="Tổng quan" title="Tổng quan">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3ZM14 4h7v5h-7ZM3 15h7v6H3ZM14 13h7v8h-7Z"/></svg></span>
+          <span class="nav-label">Tổng quan</span>
+          <span class="nav-badge" id="navOnlineBadge">--</span>
+        </button>
+        <button class="nav-item nav-highlight" type="button" data-view="buff" aria-label="Buff nhân vật" title="Buff nhân vật">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3ZM5 13v8h14v-8M12 9v12m0-12q-9 0-6-5 3-3 6 5 3-8 6-5 3 5-6 5"/></svg></span>
+          <span class="nav-label">Buff nhân vật</span>
+          
+        </button>
+        <button class="nav-item nav-highlight" type="button" data-view="events" aria-label="Quản lý sự kiện" title="Quản lý sự kiện">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m-6 3h1"/></svg></span>
+          <span class="nav-label">Quản lý sự kiện</span>
+          <span class="nav-badge badge-cyan" id="navEventsBadge" hidden>0</span>
+        </button>
+
+        <div class="nav-group-label">Quản lý game</div>
+        <button class="nav-item" type="button" data-view="accounts" aria-label="Tài khoản" title="Tài khoản">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM3 20a8 7 0 0 1 16 0M17 4a4 4 0 0 1 0 7m2 3q3 1 3 5"/></svg></span>
+          <span class="nav-label">Tài khoản</span>
+          <span class="nav-badge" id="navAccountsBadge">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="bosses" aria-label="Boss & quái" title="Boss & quái">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 4 4-6 4 6 5-4-2 12H5ZM6 21h12"/></svg></span>
+          <span class="nav-label">Boss & quái</span>
+          <span class="nav-badge" id="navBossesBadge">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="drops" aria-label="Bản đồ & rơi đồ" title="Bản đồ & rơi đồ">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg></span>
+          <span class="nav-label">Bản đồ & rơi đồ</span>
+          <span class="nav-badge" id="navDropsBadge">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="economy" aria-label="Cửa hàng & BXH" title="Cửa hàng & BXH">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M2 9l3-6h14l3 6q-2 5-5 1-2 4-5 0-3 4-5 0-3 4-5-1ZM9 21v-6h6v6"/></svg></span>
+          <span class="nav-label">Cửa hàng & BXH</span>
+        </button>
+        <button class="nav-item" type="button" data-view="rewards" aria-label="Giftcode & vòng quay" title="Giftcode & vòng quay">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2"/></svg></span>
+          <span class="nav-label">Giftcode</span>
+          <span class="nav-badge" id="navSpinBadge">0</span>
+        </button>
+
+        <div class="nav-group-label">Hệ thống</div>
+        <button class="nav-item" type="button" data-view="system" aria-label="Dữ liệu & nhật ký" title="Dữ liệu & nhật ký">
+          <span class="nav-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 1 0 16 0V6M4 12a8 3 0 1 0 16 0"/></svg></span>
+          <span class="nav-label">Dữ liệu & nhật ký</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="openTokenDialogBtn" aria-label="Đổi mã quản trị" class="btn btn-ghost btn-full" type="button">
+          <span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg></span><span>Đổi mã quản trị</span>
+        </button>
+        <div class="sidebar-version">
+          <span id="serverServiceMeta">NRO Chill</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="navShade" aria-hidden="true"></div>
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" aria-controls="sidebar" aria-expanded="false" class="icon-btn mobile-only" type="button" aria-label="Mở menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          <button id="collapseSidebarBtn" class="icon-btn desktop-only" type="button" title="Thu gọn thanh bên (Ctrl+B)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16"/></svg></button>
+          <div class="topbar-titles">
+            <h1 id="topbarTitle">Tổng quan máy chủ</h1>
+            <span id="topbarSubtitle" class="topbar-sub">Ngọc Rồng Chill</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="maintenanceBannerPill" class="pill pill-danger" hidden>
+            <span>🚧</span><span id="maintenanceBannerText">Đang bảo trì</span>
+          </div>
+          <div id="connectionPill" class="pill pill-muted">
+            <span id="connectionDot" class="pulse-dot dot-warn"></span>
+            <span id="connectionLabel">Chưa xác thực</span>
+          </div>
+          <button id="refreshAllBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Làm mới" title="Làm mới dữ liệu hiện tại">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg><span>Làm mới</span>
+          </button>
+          <button id="openActivityBtn" class="icon-btn notif-btn" type="button" title="Nhật ký phiên làm việc" aria-label="Nhật ký phiên làm việc">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11q0-7 7-7t7 7v3l2 4H3l2-4ZM10 21h4M12 2v2"/></svg>
+            <span id="activityBadge" class="notif-badge" hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ================================================================ -->
+        <!-- VIEW 1: OVERVIEW & LIVE TELEMETRY                                -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="overview">
+          <div class="runtime-line">
+            <span id="ovEnginePill" class="status-pill pill-warn">Đang chờ kết nối</span>
+            <span id="ovUpdatedText" class="muted-text">Chưa có dữ liệu</span>
+          </div>
+          <div class="kpi-grid kpi-4">
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Đang trực tuyến</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM3 20a8 7 0 0 1 16 0M17 4a4 4 0 0 1 0 7m2 3q3 1 3 5"/></svg></span></div>
+              <strong class="kpi-val text-emerald" id="ovOnlinePlayers">--</strong>
+              <small class="kpi-sub" id="ovSessionsSub">Phiên kết nối: -- • Uptime: --</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>World Tick · P99</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span></div>
+              <strong class="kpi-val text-cyan" id="ovTickP99">-- µs</strong>
+              <small class="kpi-sub" id="ovTickSub">P95: -- µs • Max: -- µs • Overruns: 0</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Cảnh báo Anti-Cheat</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm-3.5 9.5 2.5 2.4 4.8-5"/></svg></span></div>
+              <strong class="kpi-val text-gold" id="ovAcAlerts">0</strong>
+              <small class="kpi-sub" id="ovAcSub">Kick: 0 • Chặn di chuyển/đánh: 0</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Bản ghi MongoDB</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 1 0 16 0V6M4 12a8 3 0 1 0 16 0"/></svg></span></div>
+              <strong class="kpi-val" id="ovDbDocs">--</strong>
+              <small class="kpi-sub" id="ovDbSub">-- collections • -- • Trạng thái --</small>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel-card chart-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Người chơi trực tuyến</h3>
+                  <p id="trendSummary" class="panel-sub">Chờ dữ liệu từ máy chủ</p>
+                </div>
+                <select id="trendRange" aria-label="Khoảng thời gian hiển thị" class="input select-sm">
+                  <option value="5">5 phút qua</option>
+                  <option value="15">15 phút qua</option>
+                  <option value="30">30 phút qua</option>
+                </select>
+              </div>
+              <div id="playerTrend" class="trend" role="img" aria-label="Chưa có dữ liệu"></div>
+            </article>
+            <article class="panel-card rates-panel">
+              <div class="panel-head">
+                <h3>Tỷ lệ máy chủ</h3>
+                <button class="btn btn-ghost btn-sm" type="button" data-jump-view="events"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1ZM14 6l4 4"/></svg> Chỉnh sửa</button>
+              </div>
+              <div class="rate-list">
+                <div class="rate-row"><span>TNSM sư phụ</span><strong id="ovExpRate">--</strong></div>
+                <div class="rate-row"><span>TNSM đệ tử</span><strong id="ovDiscipleRate">--</strong></div>
+                <div class="rate-row"><span>Vàng rơi</span><strong id="ovGoldRate">--</strong></div>
+                <div class="rate-row"><span>Rơi vật phẩm</span><strong id="ovDropRate">--</strong></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel-card shortcuts">
+            <h3>Truy cập nhanh</h3>
+            <div class="shortcut-links">
+              <button type="button" data-jump-view="buff"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3ZM5 13v8h14v-8M12 9v12m0-12q-9 0-6-5 3-3 6 5 3-8 6-5 3 5-6 5"/></svg><span>Buff nhân vật</span></button>
+              <button type="button" data-jump-view="events"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m-6 3h1"/></svg><span>Sự kiện</span></button>
+              <button type="button" data-jump-view="bosses"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 4 4-6 4 6 5-4-2 12H5ZM6 21h12"/></svg><span>Radar Boss</span></button>
+              <button type="button" data-jump-view="rewards"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2"/></svg><span>Giftcode</span></button>
+              <button type="button" id="ovHotReloadBtn" title="Nạp lại cấu hình LiveOps"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg><span>Nạp lại cấu hình</span></button>
+            </div>
+          </article>
+          <div class="overview-grid">
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Hiệu năng &amp; kết nối</h3>
+                  <p class="panel-sub">Tự cập nhật mỗi 10 giây</p>
+                </div>
+                <button id="ovToggleAcStrictBtn" class="btn btn-sm btn-secondary" type="button">🛡️ Strict Mode: --</button>
+              </div>
+              <div class="telemetry-grid">
+                <div class="tele-item"><span>CPU / Workers</span><strong id="teleCpu">--</strong></div>
+                <div class="tele-item"><span>World Ticks</span><strong id="teleTicks">--</strong></div>
+                <div class="tele-item"><span>World Commands</span><strong id="teleCmds">--</strong></div>
+                <div class="tele-item"><span>Queue Depth / Max</span><strong id="teleQueue">--</strong></div>
+                <div class="tele-item"><span>Autosave Runs / Saved</span><strong id="teleAutosave">--</strong></div>
+                <div class="tele-item"><span>Dirty Players / Failed</span><strong id="teleDirty">--</strong></div>
+                <div class="tele-item"><span>Quà chờ giao (Pending)</span><strong id="telePending">--</strong></div>
+                <div class="tele-item"><span>Luật rơi / Shop / Boss tùy chỉnh</span><strong id="teleLiveCounts">--</strong></div>
+                <div class="tele-item"><span>Mạng: Chặn Flood / Rate-limit</span><strong id="teleNetBlocks">--</strong></div>
+                <div class="tele-item"><span>Mạng: IP Banned / Slow Drop</span><strong id="teleNetBanned">--</strong></div>
+                <div class="tele-item"><span>AC: Bỏ gói Di chuyển</span><strong id="teleAcMoves">--</strong></div>
+                <div class="tele-item"><span>AC: Bỏ gói Tấn công</span><strong id="teleAcAttacks">--</strong></div>
+              </div>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Hoạt động gần đây</h3>
+                  <p class="panel-sub">Trong phiên quản trị này</p>
+                </div>
+                <button class="btn btn-xs btn-ghost" type="button" data-jump-view="system">Xem tất cả →</button>
+              </div>
+              <div id="ovActivityList" class="activity-list">
+                <div class="empty-inline">Chưa có thao tác nào trong phiên làm việc.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 2: BUFF ĐỒ & NHÂN VẬT (FLAGSHIP STUDIO)                     -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="buff" hidden>
+          <div class="panel-card lookup-bar-card">
+            <form id="playerLookupForm" class="lookup-form">
+              <div class="lookup-input-wrap">
+                <span class="search-ico"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6"/></svg></span>
+                <input id="buffTargetInput" type="text" class="input input-lg" placeholder="Tên nhân vật hoặc ID…" autocomplete="off" required>
+              </div>
+              <button class="btn btn-gold btn-lg" type="submit">Tra cứu nhân vật</button>
+              <button id="buffRefreshPlayerBtn" class="btn btn-secondary btn-lg" type="button" title="Đọc lại dữ liệu nhân vật đang chọn">↻ Tải lại</button>
+            </form>
+            <div id="recentPlayersRow" class="chip-row" hidden></div>
+          </div>
+
+          <!-- Warrior Profile Card -->
+          <div id="warriorProfileCard" class="panel-card warrior-card">
+            <div class="empty-state-compact">
+              <div class="empty-ico">🥋</div>
+              <strong>Chưa chọn nhân vật</strong>
+              <p>Nhập tên hoặc ID để xem chỉ số và túi đồ. Bạn cũng có thể chọn nhân vật từ danh sách tài khoản.</p>
+            </div>
+          </div>
+
+          <div class="buff-studio-grid">
+            <!-- LEFT: VISUAL ITEM BUFF STUDIO -->
+            <div class="studio-col">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Buff vật phẩm &amp; tùy chỉnh chỉ số</h3>
+                    <p class="panel-sub">Tìm theo tên hoặc ID, xem icon thật, ghép chỉ số từ 277 option gốc và gửi đơn lẻ hoặc theo lô.</p>
+                  </div>
+                  <span id="buffCatalogCount" class="pill pill-muted">0 vật phẩm</span>
+                </div>
+
+                <!-- Favorite quick items -->
+                <div class="form-section">
+                  <div class="section-mini-label">Vật phẩm hay buff nhanh</div>
+                  <div id="buffQuickItemChips" class="chip-row">
+                    <button type="button" class="chip chip-gold" data-quick-item="457">🪙 Thỏi vàng (#457)</button>
+                    <button type="button" class="chip chip-gold" data-quick-item="14">🐉 NRO 1 sao (#14)</button>
+                    <button type="button" class="chip chip-gold" data-quick-item="15">🐉 NRO 2 sao (#15)</button>
+                    <button type="button" class="chip chip-cyan" data-quick-item="454">💎 Bông tai Porata (#454)</button>
+                    <button type="button" class="chip chip-cyan" data-quick-item="987">🌈 Đá ngũ sắc (#987)</button>
+                    <button type="button" class="chip chip-purple" data-quick-item="1228">🎭 Cải trang VIP (#1228)</button>
+                    <button type="button" class="chip" data-quick-item="595">🫘 Đậu thần 10 (#595)</button>
+                    <button type="button" class="chip" data-quick-item="381">⚡ Cuồng nộ (#381)</button>
+                  </div>
+                </div>
+
+                <!-- Search & Category Filter -->
+                <div class="picker-toolbar">
+                  <input id="buffItemSearch" type="search" class="input" placeholder="Tìm tên vật phẩm hoặc ID (VD: thỏi vàng, thần linh, 457)...">
+                  <select id="buffItemCategory" class="input select-sm">
+                    <option value="all">Tất cả loại</option>
+                    <option value="gear">Trang bị (Áo/Quần/Găng/Giày/Rada)</option>
+                    <option value="disguise">Cải trang (Loại 5)</option>
+                    <option value="dragonball">Ngọc rồng (Loại 12)</option>
+                    <option value="consumable">Đậu thần &amp; Tiêu hao</option>
+                    <option value="other">Vật phẩm khác</option>
+                  </select>
+                </div>
+
+                <!-- Visual Item Grid -->
+                <div id="buffItemGrid" class="item-picker-grid">
+                  <div class="empty-inline">Đang tải danh mục vật phẩm...</div>
+                </div>
+
+                <!-- Selected Item & Quantity -->
+                <div id="buffSelectedBox" class="selected-item-box">
+                  <div class="sel-item-left">
+                    <div id="buffSelectedIcon" class="item-icon-lg">?</div>
+                    <div>
+                      <strong id="buffSelectedName">Chưa chọn vật phẩm</strong>
+                      <small id="buffSelectedMeta" class="muted-text">Nhấn vào một vật phẩm ở danh sách trên để chọn</small>
+                    </div>
+                  </div>
+                  <div class="sel-qty-wrap">
+                    <label class="field-inline">
+                      <span>Số lượng</span>
+                      <input id="buffItemQty" type="number" class="input input-sm" min="1" max="2000000000" value="1">
+                    </label>
+                    <div class="qty-presets">
+                      <button type="button" class="btn-chip" data-set-qty="1">1</button>
+                      <button type="button" class="btn-chip" data-set-qty="10">10</button>
+                      <button type="button" class="btn-chip" data-set-qty="99">99</button>
+                      <button type="button" class="btn-chip" data-set-qty="999">999</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visual Option Builder -->
+                <div class="option-builder-box">
+                  <div class="ob-head">
+                    <strong>✨ Bộ ghép Chỉ Số (Item Options)</strong>
+                    <button id="buffClearOptionsBtn" type="button" class="btn btn-xs btn-ghost">Xóa hết option</button>
+                  </div>
+                  <div class="chip-row ob-presets">
+                    <button type="button" class="chip chip-purple" data-buff-preset="random_10">🎲 10 Dòng ngẫu nhiên (Goku Blue)</button>
+                    <button type="button" class="chip chip-purple" data-buff-preset="random_5">🎲 5 Dòng ngẫu nhiên</button>
+                    <button type="button" class="chip chip-cyan" data-buff-preset="goku_blue">🔵 Combo Goku Blue</button>
+                    <button type="button" class="chip chip-gold" data-buff-preset="than_linh">⚡ Thần Linh (+15% SD/HP, +5% CM)</button>
+                    <button type="button" class="chip chip-gold" data-buff-preset="full_8_sao">⭐ 8 Sao Pha Lê (107:8)</button>
+                    <button type="button" class="chip chip-cyan" data-buff-preset="hut_hp_ki">🩸 Hút HP/KI 15%</button>
+                    <button type="button" class="chip chip-purple" data-buff-preset="phan_sat_thuong">🛡️ Phản ST 20%</button>
+                    <button type="button" class="chip chip-purple" data-buff-preset="set_songoku">🔥 Set Songoku</button>
+                    <button type="button" class="chip chip-purple" data-buff-preset="set_beerus">💥 Set Beerus</button>
+                    <button type="button" class="chip" data-buff-preset="khoa_gd">🔒 Khóa GD</button>
+                    <button type="button" class="chip" data-buff-preset="hsd_7">⏳ HSD 7 ngày</button>
+                    <button type="button" class="chip" data-buff-preset="hsd_30">⏳ HSD 30 ngày</button>
+                  </div>
+
+                  <div class="ob-add-row">
+                    <div class="ob-search-wrap">
+                      <input id="buffOptSearch" type="search" class="input input-sm" placeholder="Tìm chỉ số (VD: sức đánh, HP, chí mạng, sao, 50)...">
+                      <select id="buffOptSelect" class="input input-sm">
+                        <option value="">Chọn option từ 277 mẫu...</option>
+                      </select>
+                    </div>
+                    <input id="buffOptParam" type="number" class="input input-sm ob-param" value="15" placeholder="Giá trị">
+                    <button id="buffAddOptBtn" type="button" class="btn btn-sm btn-cyan">＋ Thêm</button>
+                  </div>
+
+                  <div id="buffOptionsChips" class="opt-pills-wrap">
+                    <span class="muted-text">Mặc định không có option (server tự gắn option 73:0).</span>
+                  </div>
+
+                  <label class="field-stack">
+                    <span>Chuỗi Option thô (có thể gõ tay dạng <code>50:20,77:20,107:8</code>)</span>
+                    <input id="buffOptionsRaw" type="text" class="input input-mono input-sm" placeholder="VD: 50:20,77:20,14:10,107:8,30:0">
+                  </label>
+                </div>
+
+                <div class="action-bar-split">
+                  <button id="buffAddToQueueBtn" type="button" class="btn btn-secondary">＋ Thêm vào hàng đợi lô</button>
+                  <button id="buffSendSingleBtn" type="button" class="btn btn-gold">⚡ Buff ngay món này</button>
+                </div>
+
+                <!-- Batch Buff Queue -->
+                <div class="queue-box">
+                  <div class="queue-head">
+                    <strong>📦 Hàng đợi Buff nhiều món (<span id="buffQueueCount">0</span>)</strong>
+                    <div class="btn-group">
+                      <button id="buffClearQueueBtn" type="button" class="btn btn-xs btn-ghost">Xóa hàng đợi</button>
+                      <button id="buffSendQueueBtn" type="button" class="btn btn-sm btn-emerald" disabled>🚀 Gửi toàn bộ hàng đợi</button>
+                    </div>
+                  </div>
+                  <div id="buffQueueList" class="queue-list">
+                    <div class="empty-inline">Thêm nhiều vật phẩm vào đây để phát 1 lần duy nhất cho nhân vật.</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- RIGHT: STAT EDITOR + PLAYER INVENTORY -->
+            <div class="studio-col">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Chỉnh Tiền Tệ &amp; Chỉ Số Gốc</h3>
+                    <p class="panel-sub">Cộng thêm (<code>add</code>) hoặc đặt trực tiếp (<code>set</code>) — lưu ngay xuống DB &amp; đồng bộ client.</p>
+                  </div>
+                  <select id="buffAdjustMode" class="input select-sm">
+                    <option value="add">Cộng thêm (+)</option>
+                    <option value="set">Đặt cố định (=)</option>
+                  </select>
+                </div>
+                <form id="buffStatsForm" class="stats-form-grid">
+                  <label class="field-stack"><span>Vàng (Gold)</span><input id="adjGold" type="number" class="input input-sm" placeholder="VD: 100000000"></label>
+                  <label class="field-stack"><span>Ngọc xanh (Gems)</span><input id="adjGems" type="number" class="input input-sm" placeholder="VD: 1000"></label>
+                  <label class="field-stack"><span>Hồng ngọc (Ruby)</span><input id="adjRuby" type="number" class="input input-sm" placeholder="VD: 1000"></label>
+                  <label class="field-stack"><span>Sức mạnh (Power)</span><input id="adjPower" type="number" class="input input-sm" placeholder="VD: 1000000000"></label>
+                  <label class="field-stack"><span>Tiềm năng (Potential)</span><input id="adjPotential" type="number" class="input input-sm" placeholder="VD: 1000000000"></label>
+                  <label class="field-stack"><span>HP gốc (base_hp)</span><input id="adjBaseHp" type="number" class="input input-sm" placeholder="VD: 500000"></label>
+                  <label class="field-stack"><span>KI gốc (base_mp)</span><input id="adjBaseMp" type="number" class="input input-sm" placeholder="VD: 500000"></label>
+                  <label class="field-stack"><span>Sức đánh gốc</span><input id="adjBaseDamage" type="number" class="input input-sm" placeholder="VD: 25000"></label>
+                  <label class="field-stack"><span>Giáp gốc</span><input id="adjBaseDefense" type="number" class="input input-sm" placeholder="VD: 1000"></label>
+                  <label class="field-stack"><span>Chí mạng gốc (0–100)</span><input id="adjBaseCrit" type="number" class="input input-sm" min="0" max="100" placeholder="VD: 25"></label>
+                  <label class="field-stack"><span>HP hiện tại</span><input id="adjHp" type="number" class="input input-sm" placeholder="Tùy chọn"></label>
+                  <label class="field-stack"><span>KI hiện tại</span><input id="adjMp" type="number" class="input input-sm" placeholder="Tùy chọn"></label>
+                  <div class="stats-form-actions">
+                    <button type="reset" class="btn btn-ghost btn-sm">Xóa ô nhập</button>
+                    <button type="submit" class="btn btn-cyan">💾 Áp dụng chỉ số</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Hành Trang Nhân Vật (Live Bag)</h3>
+                    <p class="panel-sub" id="buffBagMeta">Chưa có dữ liệu túi đồ</p>
+                  </div>
+                  <input id="buffBagSearch" type="search" class="input input-sm" style="max-width: 190px;" placeholder="Lọc túi đồ...">
+                </div>
+                <div id="buffBagGrid" class="bag-grid">
+                  <div class="empty-inline">Tra cứu nhân vật để xem toàn bộ vật phẩm &amp; chỉ số trong túi.</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 3: SỰ KIỆN, TỶ LỆ & BẢO TRÌ (FLAGSHIP EVENT CENTER)         -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="events" hidden>
+          <!-- Dynamic Game Events Registry -->
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Chỉnh sửa sự kiện</h3>
+                <p class="panel-sub">Đổi lịch, bật hoặc tắt sự kiện trong game theo giờ Việt Nam.</p>
+              </div>
+              <button id="refreshEventsBtn" class="btn btn-secondary btn-sm" type="button">↻ Tải lại sự kiện</button>
+            </div>
+            <div id="eventsCardsGrid" class="events-grid">
+              <div class="empty-inline">Đang nạp danh sách sự kiện từ runtime...</div>
+            </div>
+          </article>
+          <article class="panel-card" id="eventEditor">
+            <div class="panel-head"><div><h3>Thông báo trên web người chơi</h3>
+              <p class="panel-sub">Thông báo dùng lịch Noel ở trên. Ẩn bài viết vẫn giữ nguyên hoạt động trong game.</p></div>
+              <button id="newsPreviewBtn" class="btn btn-secondary" type="button">Xem trước</button>
+            </div>
+            <form id="newsEditForm" class="event-edit-form">
+              <label class="field-stack">Tiêu đề<input id="eventTitle" class="input" maxlength="100" required></label>
+              <label class="field-stack">Tóm tắt<textarea id="eventSummary" rows="2" class="input" maxlength="350" required></textarea></label>
+              <label class="field-stack">Nội dung<textarea id="eventBody" class="input" rows="10" maxlength="16000" required></textarea></label>
+              <small class="muted-text">Để một dòng trống giữa các mục. Đặt tên mục ở dòng đầu, viết nội dung ở dòng tiếp theo.</small>
+              <div class="news-edit-actions">
+                <label><input type="checkbox" id="eventPublished"> Hiện trong mục Sự kiện của web người chơi</label>
+                <button type="submit" class="btn btn-primary" id="saveNews" disabled>Lưu thông báo</button>
+              </div>
+              <div id="newsFeedback" role="status"></div>
+              <article id="newsPreview" hidden><h3></h3><p></p><div></div></article>
+            </form>
+          </article>
+          <!-- Live Server Rates -->
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Tỷ lệ máy chủ</h3>
+                <p class="panel-sub">Các thay đổi có hiệu lực ngay trong game và trên web người chơi.</p>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="chip" data-rate-preset="1,1,100,100,100">Mặc định (x1)</button>
+                <button type="button" class="chip chip-cyan" data-rate-preset="2,2,150,150,200">Cuối tuần (x2)</button>
+                <button type="button" class="chip chip-gold" data-rate-preset="3,3,200,200,300">Đại Lễ (x3)</button>
+                <button type="button" class="chip chip-gold" data-rate-preset="5,5,300,300,500">Siêu Event (x5)</button>
+                <button type="button" class="chip chip-purple" data-rate-preset="10,10,500,500,1000">Bùng Nổ (x10)</button>
+              </div>
+            </div>
+            <form id="ratesForm" class="rates-editor-grid">
+              <label class="rate-field">
+                <span>TNSM Sư phụ (x lần)</span>
+                <input id="rateExpInput" type="number" class="input input-lg" min="1" max="1000" value="1" required>
+                <small>Hệ số tiềm năng &amp; sức mạnh sư phụ</small>
+              </label>
+              <label class="rate-field">
+                <span>TNSM Đệ tử (x lần)</span>
+                <input id="rateDiscipleInput" type="number" class="input input-lg" min="1" max="1000" value="1" required>
+                <small>Hệ số tiềm năng &amp; sức mạnh đệ tử</small>
+              </label>
+              <label class="rate-field">
+                <span>Tỷ lệ Vàng rơi (%)</span>
+                <input id="rateGoldInput" type="number" class="input input-lg" min="1" max="10000" value="100" required>
+                <small>100% = gốc, 200% = x2 vàng</small>
+              </label>
+              <label class="rate-field">
+                <span>Tỷ lệ Rơi vật phẩm (%)</span>
+                <input id="rateDropInput" type="number" class="input input-lg" min="1" max="10000" value="100" required>
+                <small>100% = gốc, 300% = x3 tỷ lệ drop</small>
+              </label>
+              <label class="rate-field rate-field-skh">
+                <span>✨ Tỷ lệ Rơi Set Kích Hoạt (%)</span>
+                <input id="rateActivationInput" type="number" class="input input-lg" min="0" max="10000" value="100" required>
+                <small>100% = gốc, 500% = x5 SKH, 0% = tắt SKH</small>
+              </label>
+              <div class="rates-submit-cell">
+                <button type="submit" class="btn btn-gold btn-lg btn-full">💾 Áp dụng Tỷ lệ ngay</button>
+              </div>
+            </form>
+          </article>
+
+          <div class="split-2">
+            <!-- Instant Server Announcement -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Phát Thông Báo Toàn Server</h3>
+                  <p class="panel-sub">Hiển thị ngay trên màn hình tất cả chiến binh đang online (<code>broadcast.announce</code>).</p>
+                </div>
+              </div>
+              <div class="chip-row" style="margin-bottom: 12px;">
+                <button type="button" class="chip" data-announce-tpl="🔥 Sự kiện X2 Tiềm năng &amp; Rơi đồ đã chính thức bắt đầu! Chúc các chiến binh farm vui vẻ!">Sự kiện X2</button>
+                <button type="button" class="chip" data-announce-tpl="🐉 Boss siêu cấp vừa xuất hiện! Mau tập hợp anh em đi săn ngay!">Thông báo Boss</button>
+                <button type="button" class="chip" data-announce-tpl="⚠️ Máy chủ sẽ bảo trì cập nhật sau 5 phút. Anh em vui lòng thoát game an toàn!">Báo bảo trì</button>
+              </div>
+              <form id="announceForm" class="stack-form">
+                <textarea id="announceMessage" class="input textarea" rows="3" maxlength="300" placeholder="Nhập nội dung thông báo hệ thống (tối đa 300 ký tự)..." required></textarea>
+                <div class="form-footer-right">
+                  <button type="submit" class="btn btn-cyan">📣 Gửi thông báo toàn server</button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Maintenance Gate & Safe Countdown -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Bảo Trì &amp; Đếm Ngược An Toàn</h3>
+                  <p class="panel-sub">Khóa đăng nhập mới, báo đếm ngược, tự động flush autosave tránh rollback đồ.</p>
+                </div>
+                <span id="mtCountdownPill" class="pill pill-danger" hidden>Đếm ngược: --s</span>
+              </div>
+              <form id="maintenanceForm" class="stack-form">
+                <div class="switch-row">
+                  <label class="toggle-label">
+                    <input id="mtEnabledCheck" type="checkbox">
+                    <span>Bật chế độ Bảo trì ngay (chặn đăng nhập mới)</span>
+                  </label>
+                </div>
+                <label class="field-stack">
+                  <span>Thông báo bảo trì hiển thị cho người chơi</span>
+                  <input id="mtMessageInput" type="text" class="input" maxlength="200" placeholder="Máy chủ đang bảo trì nâng cấp, vui lòng quay lại sau...">
+                </label>
+                <div class="btn-group-wrap">
+                  <button type="submit" class="btn btn-gold btn-sm">💾 Lưu trạng thái bảo trì</button>
+                  <button id="mtHotReloadBtn" type="button" class="btn btn-secondary btn-sm">⚡ Hot-Reload LiveOps</button>
+                  <button id="mtCatalogReloadBtn" type="button" class="btn btn-secondary btn-sm">📚 Nạp lại Catalog</button>
+                </div>
+              </form>
+              <div class="divider"></div>
+              <div class="countdown-box">
+                <div class="section-mini-label">Đếm ngược bảo trì tự động (tự thông báo + lưu dữ liệu)</div>
+                <div class="countdown-row">
+                  <input id="mtCountdownSecs" type="number" class="input input-sm" min="10" max="3600" value="60" style="width: 100px;">
+                  <span class="muted-text">giây</span>
+                  <button type="button" class="btn-chip" data-mt-secs="30">30s</button>
+                  <button type="button" class="btn-chip" data-mt-secs="60">1 phút</button>
+                  <button type="button" class="btn-chip" data-mt-secs="180">3 phút</button>
+                  <button type="button" class="btn-chip" data-mt-secs="300">5 phút</button>
+                  <button id="mtStartCountdownBtn" type="button" class="btn btn-danger btn-sm">⏳ Bắt đầu đếm ngược</button>
+                  <button id="mtCancelCountdownBtn" type="button" class="btn btn-ghost btn-sm">Hủy</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Broadcast Reward to All Online Players -->
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Phát Quà Toàn Server (Broadcast Reward)</h3>
+                <p class="panel-sub">Gửi vàng, ngọc, hồng ngọc và/hoặc vật phẩm kèm option tới tất cả người chơi đang online. Tự xếp hàng chờ an toàn nếu túi đầy.</p>
+              </div>
+            </div>
+            <form id="broadcastRewardForm" class="stack-form">
+              <div class="form-grid-4">
+                <label class="field-stack"><span>Vàng tặng mỗi người</span><input id="bcGold" type="number" class="input" min="0" value="0"></label>
+                <label class="field-stack"><span>Ngọc xanh tặng</span><input id="bcGems" type="number" class="input" min="0" value="0"></label>
+                <label class="field-stack"><span>Hồng ngọc tặng</span><input id="bcRuby" type="number" class="input" min="0" value="0"></label>
+                <label class="field-stack"><span>Lời nhắn đính kèm</span><input id="bcMessage" type="text" class="input" placeholder="Quà sự kiện từ Admin NRO Chill!"></label>
+              </div>
+              <div class="form-grid-3">
+                <label class="field-stack">
+                  <span>Tìm &amp; chọn Vật phẩm đính kèm (tùy chọn)</span>
+                  <input id="bcItemSearch" type="search" class="input input-sm" placeholder="Lọc vật phẩm nhanh...">
+                  <select id="bcItemSelect" class="input">
+                    <option value="">Không gửi kèm vật phẩm</option>
+                  </select>
+                </label>
+                <label class="field-stack">
+                  <span>Số lượng vật phẩm</span>
+                  <input id="bcQty" type="number" class="input" min="1" value="1">
+                </label>
+                <label class="field-stack">
+                  <span>Options (VD: <code>50:15,210:10,30:0</code>)</span>
+                  <input id="bcOptions" type="text" class="input input-mono" placeholder="Để trống nếu không cần">
+                  <div class="chip-row" style="margin-top:4px">
+                    <button type="button" class="chip chip-purple" data-append-opt-input="bcOptions" data-append-opt-val="210:10">🎲 +10 Dòng ngẫu nhiên (Goku Blue)</button>
+                    <button type="button" class="chip chip-purple" data-append-opt-input="bcOptions" data-append-opt-val="210:5">🎲 +5 Dòng ngẫu nhiên</button>
+                  </div>
+                </label>
+              </div>
+              <div class="form-footer-right">
+                <button type="submit" class="btn btn-gold">🚀 Phát quà cho toàn bộ người chơi Online</button>
+              </div>
+            </form>
+          </article>
+
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 4: TÀI KHOẢN & BẢO MẬT                                      -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="accounts" hidden>
+          <div class="kpi-grid kpi-4">
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Tổng tài khoản</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM3 20a8 7 0 0 1 16 0M17 4a4 4 0 0 1 0 7m2 3q3 1 3 5"/></svg></span></div>
+              <strong class="kpi-val" id="accTotalMetric">0</strong>
+              <small class="kpi-sub" id="accActiveSub">0 đã kích hoạt</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Đang trực tuyến</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span></div>
+              <strong class="kpi-val text-emerald" id="accOnlineMetric">0</strong>
+              <small class="kpi-sub" id="accDauSub">DAU: 0 • WAU: 0</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Tài khoản bị khóa</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg></span></div>
+              <strong class="kpi-val text-danger" id="accBannedMetric">0</strong>
+              <small class="kpi-sub" id="accAdminSub">0 Admin / Founder</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Tổng doanh thu nạp</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0ZM6 12h.1m11.9 0h.1"/></svg></span></div>
+              <strong class="kpi-val text-gold" id="accRevenueMetric">0 đ</strong>
+              <small class="kpi-sub" id="accTodayRevSub">Hôm nay: 0 đ</small>
+            </article>
+          </div>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Danh sách tài khoản</h3>
+                <p class="panel-sub" id="accResultMeta">Đang tải danh sách tài khoản...</p>
+              </div>
+              <div class="toolbar-inline">
+                <input id="accSearchInput" type="search" class="input input-sm" placeholder="Tìm tài khoản, nhân vật, IP…">
+                <select id="accStatusFilter" class="input select-sm">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="active">Đã kích hoạt</option>
+                  <option value="inactive">Chưa kích hoạt</option>
+                  <option value="banned">Đang bị khóa</option>
+                  <option value="admin">Admin / Founder</option>
+                </select>
+                <button id="openCreateAccBtn" class="btn btn-gold btn-sm" type="button">＋ Tạo tài khoản</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Tài khoản</th>
+                    <th>Nhân vật</th>
+                    <th>Quyền</th>
+                    <th>Số dư / Đã nạp</th>
+                    <th>IP cuối</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="accTableBody">
+                  <tr><td colspan="8" class="empty-cell">Đang tải dữ liệu...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pager">
+              <span id="accRangeText" class="muted-text">--</span>
+              <div class="btn-group">
+                <button id="accPrevBtn" class="btn btn-secondary btn-sm" type="button">← Trước</button>
+                <span id="accPageText" class="pager-label">Trang 1 / 1</span>
+                <button id="accNextBtn" class="btn btn-secondary btn-sm" type="button">Sau →</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="grid-3">
+            <article class="panel-card">
+              <div class="panel-head"><div><h3>Nạp / Trừ Số Dư Cash</h3><p class="panel-sub">Nhập số dương để cộng, số âm để trừ.</p></div></div>
+              <form id="accBalanceForm" class="stack-form">
+                <label class="field-stack"><span>Tên tài khoản</span><input id="accBalUser" type="text" class="input" required placeholder="username"></label>
+                <label class="field-stack"><span>Số tiền VNĐ (+/-)</span><input id="accBalAmount" type="number" class="input" required placeholder="VD: 100000 hoặc -50000"></label>
+                <button type="submit" class="btn btn-gold btn-full">Cập nhật số dư</button>
+              </form>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head"><div><h3>Khóa Tài Khoản Theo IP</h3><p class="panel-sub">Khóa hàng loạt tài khoản dùng chung IP nghi vấn.</p></div></div>
+              <form id="accBanIpForm" class="stack-form">
+                <label class="field-stack"><span>Địa chỉ IP</span><input id="accBanIpInput" type="text" class="input input-mono" required placeholder="VD: 113.161.x.x"></label>
+                <button type="submit" class="btn btn-danger btn-full">Khóa toàn bộ IP này</button>
+              </form>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head"><div><h3>Quét &amp; Khóa Clone IP</h3><p class="panel-sub">Tự động khóa các nhóm IP có từ N tài khoản trở lên.</p></div></div>
+              <form id="accCloneForm" class="stack-form">
+                <label class="field-stack"><span>Ngưỡng số tài khoản / IP</span><input id="accCloneThreshold" type="number" class="input" min="2" max="1000" value="5" required></label>
+                <label class="field-stack"><span>Gõ <code>KHOA CLONE</code> để xác nhận</span><input id="accCloneConfirm" type="text" class="input" required placeholder="KHOA CLONE"></label>
+                <button type="submit" class="btn btn-danger btn-full">Quét &amp; Khóa Clone</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 5: BOSS & QUÁI RUNTIME                                      -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="bosses" hidden>
+          <div class="kpi-grid kpi-4">
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Boss đang sống</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 4 4-6 4 6 5-4-2 12H5ZM6 21h12"/></svg></span></div>
+              <strong class="kpi-val text-emerald" id="bossAliveMetric">0</strong>
+              <small class="kpi-sub" id="bossRegSub">Tổng đăng ký: 0</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Boss dưới 30% HP</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span></div>
+              <strong class="kpi-val text-gold" id="bossLowMetric">0</strong>
+              <small class="kpi-sub">Đang bị chiến binh giao tranh</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Bản đồ có Boss</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg></span></div>
+              <strong class="kpi-val text-cyan" id="bossMapsMetric">0</strong>
+              <small class="kpi-sub" id="bossUpdatedSub">Chưa có snapshot</small>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Boss / quái tùy chỉnh</span><span class="kpi-ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m-6 3h1"/></svg></span></div>
+              <strong class="kpi-val text-purple" id="bossCustomMetric">0 / 0</strong>
+              <small class="kpi-sub">Boss tùy chỉnh / Map chỉnh quái</small>
+            </article>
+          </div>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Radar Boss</h3>
+                <p class="panel-sub" id="bossResultMeta">Đang theo dõi boss...</p>
+              </div>
+              <div class="toolbar-inline">
+                <input id="bossSearchInput" type="search" class="input input-sm" placeholder="Tìm tên Boss, Map, ID...">
+                <select id="bossFilterSelect" class="input select-sm">
+                  <option value="all">Tất cả Boss</option>
+                  <option value="alive">Đang sống</option>
+                  <option value="dead">Đã hạ / Chờ hồi sinh</option>
+                </select>
+                <button id="bossRespawnAllBtn" class="btn btn-cyan btn-sm" type="button">🔄 Hồi sinh tất cả</button>
+                <button id="openCreateBossBtn" class="btn btn-gold btn-sm" type="button">＋ Tạo Boss sự kiện</button>
+              </div>
+            </div>
+            <div id="bossRadarGrid" class="boss-grid">
+              <div class="empty-inline">Đang đọc dữ liệu Boss...</div>
+            </div>
+          </article>
+
+          <!-- Mob Override Manager -->
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Tùy Chỉnh Quái Theo Bản Đồ (Mob Overrides)</h3>
+                <p class="panel-sub">Chỉnh HP, % sát thương, % tiềm năng và % phần thưởng quái trực tiếp trên từng bản đồ (<code>mob.configure</code>).</p>
+              </div>
+            </div>
+            <form id="mobOverrideForm" class="form-grid-6">
+              <label class="field-stack">
+                <span>Bản đồ (Map)</span>
+                <select id="mobOverrideMapSelect" class="input input-sm" required></select>
+              </label>
+              <label class="field-stack">
+                <span>Quái (để trống = cả map)</span>
+                <select id="mobOverrideMobSelect" class="input input-sm"><option value="">Tất cả quái trong map</option></select>
+              </label>
+              <label class="field-stack"><span>HP tối đa mới</span><input id="mobOverrideHp" type="number" class="input input-sm" min="1" placeholder="Giữ nguyên"></label>
+              <label class="field-stack"><span>Sát thương (%)</span><input id="mobOverrideDmg" type="number" class="input input-sm" min="1" max="10000" placeholder="100"></label>
+              <label class="field-stack"><span>Tiềm năng (%)</span><input id="mobOverridePot" type="number" class="input input-sm" min="1" max="10000" placeholder="100"></label>
+              <label class="field-stack"><span>Rate thưởng (%)</span><input id="mobOverrideRate" type="number" class="input input-sm" min="1" max="10000" value="100"></label>
+              <div class="form-grid-full-action">
+                <button type="submit" class="btn btn-cyan btn-sm">💾 Áp dụng cấu hình Quái</button>
+              </div>
+            </form>
+            <div id="mobOverridesList" class="override-list" style="margin-top: 14px;"></div>
+          </article>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 6: BẢN ĐỒ & RƠI ĐỒ (DROP ATLAS)                             -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="drops" hidden>
+          <div class="drops-layout">
+            <aside class="panel-card drops-sidebar">
+              <div class="panel-head">
+                <div>
+                  <h3>Danh sách Bản đồ</h3>
+                  <p class="panel-sub" id="dropMapCountMeta">0 bản đồ</p>
+                </div>
+              </div>
+              <input id="dropMapSearch" type="search" class="input input-sm" placeholder="Tìm tên map hoặc ID..." style="margin-bottom: 10px;">
+              <div id="dropMapList" class="map-list-scroll"></div>
+            </aside>
+
+            <div class="panel-card drops-detail">
+              <div class="panel-head">
+                <div>
+                  <div class="drop-map-title-row">
+                    <span id="dropSelMapId" class="pill pill-gold">#0</span>
+                    <h3 id="dropSelMapName">Chọn một bản đồ</h3>
+                  </div>
+                  <p class="panel-sub" id="dropSelMapMeta">Chọn bản đồ bên trái để xem và cấu hình vật phẩm rơi.</p>
+                </div>
+                <button id="openAddDropBtn" class="btn btn-gold btn-sm" type="button">＋ Thêm luật rơi mới</button>
+              </div>
+              <div id="dropSelMapMobs" class="chip-row" style="margin-bottom: 16px;"></div>
+
+              <!-- Per-Map Gold Drop Editor -->
+              <div id="mapGoldCard" class="map-gold-box">
+                <div class="map-gold-head">
+                  <div>
+                    <h4>Vàng Rơi Tại Bản Đồ Này</h4>
+                    <small id="mapGoldDefaultMeta" class="muted-text">Chọn bản đồ bên trái để xem và chỉnh lượng vàng rơi.</small>
+                  </div>
+                  <span id="mapGoldStatusPill" class="pill pill-muted">Mặc định gốc</span>
+                </div>
+                <form id="mapGoldForm" class="map-gold-form">
+                  <label class="field-stack">
+                    <span>Vàng tối thiểu / bãi</span>
+                    <input id="mapGoldMinInput" type="number" class="input input-sm input-mono" min="1" max="2000000000" value="1000" required>
+                  </label>
+                  <label class="field-stack">
+                    <span>Vàng tối đa / bãi</span>
+                    <input id="mapGoldMaxInput" type="number" class="input input-sm input-mono" min="1" max="2000000000" value="5000" required>
+                  </label>
+                  <label class="field-stack">
+                    <span>Tỷ lệ rơi / quái (0–100%)</span>
+                    <input id="mapGoldChanceInput" type="number" class="input input-sm input-mono" min="0" max="100" value="20" required>
+                  </label>
+                  <div class="btn-group map-gold-actions">
+                    <button type="submit" class="btn btn-gold btn-sm">💾 Lưu vàng rơi Map</button>
+                    <button id="mapGoldResetBtn" type="button" class="btn btn-ghost btn-sm" hidden>↩ Trả gốc</button>
+                  </div>
+                </form>
+                <div class="chip-row">
+                  <span class="quick-strip-label">Mẫu nhanh:</span>
+                  <button type="button" class="chip" data-map-gold-preset="10000,50000,25">10K–50K (25%)</button>
+                  <button type="button" class="chip chip-cyan" data-map-gold-preset="50000,200000,35">50K–200K (35%)</button>
+                  <button type="button" class="chip chip-gold" data-map-gold-preset="200000,1000000,50">200K–1M (50%)</button>
+                  <button type="button" class="chip chip-gold" data-map-gold-preset="1000000,5000000,100">1M–5M (100%)</button>
+                  <button type="button" class="chip chip-purple" data-map-gold-preset="5000000,20000000,100">5M–20M VIP (100%)</button>
+                  <button type="button" class="chip" data-map-gold-preset="1000,5000,0">🚫 Tắt rơi vàng (0%)</button>
+                </div>
+                <div id="mapGoldOverridesSummary" class="map-gold-summary" hidden></div>
+              </div>
+
+              <div id="dropRulesContainer" class="drop-rules-sections">
+                <div class="empty-inline">Chọn một bản đồ bên trái để quản lý tỷ lệ rơi đồ.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 7: SHOP, COMBINE 8 SAO, SET KÍCH HOẠT & BXH                 -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="economy" hidden>
+          <div class="subtab-bar" data-tab-group="economy">
+            <button type="button" class="subtab-btn active" data-tab="shop">🏪 Cửa hàng Live</button>
+            <button type="button" class="subtab-btn" data-tab="combine">⭐ Combine 8 Sao &amp; Migration</button>
+            <button type="button" class="subtab-btn" data-tab="sets">✨ Set Kích Hoạt (21)</button>
+            <button type="button" class="subtab-btn" data-tab="rankings">🏆 Bảng Xếp Hạng (5 BXH)</button>
+          </div>
+
+          <!-- Subtab: Shop -->
+          <div class="subtab-panel" data-tab-panel="economy:shop">
+            <div class="split-2">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Thêm &amp; Quản Lý Sản Phẩm Shop Live</h3>
+                    <p class="panel-sub">Thêm sản phẩm mới bất kỳ (kèm dòng chỉ số, Set Kích Hoạt, giá bán) hoặc chỉnh giá/ẩn món đang bán — áp dụng tức thì khi người chơi mở Shop!</p>
+                  </div>
+                </div>
+                <form id="shopOverrideForm" class="stack-form">
+                  <div class="form-grid-2">
+                    <label class="field-stack"><span>NPC Shop</span><select id="shopSelect" class="input"></select></label>
+                    <label class="field-stack"><span>Tab Shop</span><select id="shopTabSelect" class="input"></select></label>
+                  </div>
+
+                  <div id="shopTypeNotice" class="shop-type-notice" hidden></div>
+
+                  <!-- Mode Switcher: Add New Product vs Edit Existing Offer -->
+                  <div class="shop-mode-bar">
+                    <button id="shopModeAddBtn" type="button" class="btn btn-sm btn-emerald" data-shop-mode="add">➕ Thêm sản phẩm mới vào Shop</button>
+                    <button id="shopModeEditBtn" type="button" class="btn btn-sm btn-secondary" data-shop-mode="edit">✏️ Sửa món có sẵn trong Tab</button>
+                  </div>
+
+                  <!-- MODE ADD: Pick ANY item from full catalog -->
+                  <div id="shopAddPickerWrap" class="stack-form">
+                    <div class="quick-strip">
+                      <span class="quick-strip-label">Chọn nhanh:</span>
+                      <div class="chip-row">
+                        <button type="button" class="chip chip-purple" data-shop-pick-new="1228">🎭 Cải trang VIP (#1228)</button>
+                        <button type="button" class="chip chip-gold" data-shop-pick-new="457">🪙 Thỏi vàng (#457)</button>
+                        <button type="button" class="chip chip-cyan" data-shop-pick-new="454">💎 Porata (#454)</button>
+                        <button type="button" class="chip chip-cyan" data-shop-pick-new="987">🌈 Đá ngũ sắc (#987)</button>
+                        <button type="button" class="chip chip-gold" data-shop-pick-new="14">🐉 NRO 1 sao (#14)</button>
+                        <button type="button" class="chip" data-shop-pick-new="381">⚡ Cuồng nộ (#381)</button>
+                      </div>
+                    </div>
+                    <div class="picker-toolbar">
+                      <input id="shopNewItemSearch" type="search" class="input input-sm" placeholder="Tìm sản phẩm bất kỳ theo tên hoặc ID (VD: cải trang, thần linh, pet, 1228)...">
+                      <select id="shopNewItemCategory" class="input select-sm">
+                        <option value="all">Tất cả loại</option>
+                        <option value="disguise">🎭 Cải trang (Loại 5)</option>
+                        <option value="gear">🛡️ Trang bị (Áo/Quần/Găng/Giày/Rada)</option>
+                        <option value="dragonball">🐉 Ngọc rồng (Loại 12)</option>
+                        <option value="consumable">🫘 Đậu thần &amp; Tiêu hao</option>
+                        <option value="other">📦 Vật phẩm khác</option>
+                      </select>
+                    </div>
+                    <div id="shopNewItemGrid" class="item-picker-grid compact-grid">
+                      <div class="empty-inline">Đang tải danh mục vật phẩm...</div>
+                    </div>
+                  </div>
+
+                  <!-- MODE EDIT: Pick existing offer in selected tab -->
+                  <div id="shopEditPickerWrap" class="stack-form" hidden>
+                    <label class="field-stack">
+                      <span>Chọn vật phẩm đang có trong Tab</span>
+                      <select id="shopItemSelect" class="input"></select>
+                    </label>
+                  </div>
+
+                  <!-- Selected Product Preview -->
+                  <div id="shopOfferPreview" class="selected-item-box" hidden>
+                    <div class="sel-item-left">
+                      <div id="shopOfferIcon" class="item-icon-lg">?</div>
+                      <div>
+                        <strong id="shopOfferName">--</strong>
+                        <small id="shopOfferMeta" class="muted-text">--</small>
+                      </div>
+                    </div>
+                    <span id="shopOfferStatusPill" class="pill pill-online">➕ Sản phẩm mới</span>
+                  </div>
+
+                  <!-- Pricing Controls -->
+                  <div class="form-grid-3">
+                    <label id="shopCurrencyWrap" class="field-stack">
+                      <span>Loại tiền tệ</span>
+                      <select id="shopCurrencySelect" class="input">
+                        <option value="0">0 — Vàng</option>
+                        <option value="1">1 — Ngọc xanh</option>
+                        <option value="3">3 — Hồng ngọc</option>
+                        <option value="4">4 — Coupon</option>
+                      </select>
+                    </label>
+                    <label class="field-stack">
+                      <span id="shopCostLabel">Giá bán</span>
+                      <input id="shopCostInput" type="number" class="input input-mono" min="0" value="100" required>
+                    </label>
+                    <label id="shopIconItemWrap" class="field-stack">
+                      <span id="shopIconItemLabel">Icon / Item đổi (Shop 3)</span>
+                      <input id="shopIconItemInput" type="number" class="input input-mono" placeholder="ID vật phẩm thanh toán">
+                    </label>
+                  </div>
+
+                  <div id="shopCostQuickRow" class="chip-row">
+                    <span class="quick-strip-label">Giá nhanh:</span>
+                    <button type="button" class="chip" data-shop-cost="10">10</button>
+                    <button type="button" class="chip" data-shop-cost="100">100</button>
+                    <button type="button" class="chip chip-cyan" data-shop-cost="500">500</button>
+                    <button type="button" class="chip chip-cyan" data-shop-cost="1000">1.000</button>
+                    <button type="button" class="chip chip-gold" data-shop-cost="10000000">10M</button>
+                    <button type="button" class="chip chip-gold" data-shop-cost="100000000">100M</button>
+                  </div>
+
+                  <div id="shopPayItemQuickRow" class="chip-row" hidden>
+                    <span class="quick-strip-label">Đổi bằng:</span>
+                    <button type="button" class="chip chip-gold" data-shop-pay-item="457">🪙 Thỏi vàng (#457)</button>
+                    <button type="button" class="chip chip-purple" data-shop-pay-item="861">♦️ Hồng ngọc (#861)</button>
+                    <button type="button" class="chip chip-cyan" data-shop-pay-item="1705">🟡 Xu NRO Chill (#1705)</button>
+                    <button type="button" class="chip" data-shop-pay-item="76">🪙 Vàng rơi (#76)</button>
+                  </div>
+
+                  <!-- Visual Item Option Builder for Shop Products -->
+                  <div class="option-builder-box">
+                    <div class="ob-head">
+                      <strong>✨ Gắn dòng chỉ số cho sản phẩm Shop (tùy chọn)</strong>
+                      <div class="btn-group">
+                        <button id="shopCopyBuffOptsBtn" type="button" class="btn btn-xs btn-secondary">📋 Copy từ Buff Đồ</button>
+                        <button id="shopClearOptsBtn" type="button" class="btn btn-xs btn-ghost">Xóa hết dòng</button>
+                      </div>
+                    </div>
+                    <div class="chip-row">
+                      <button type="button" class="chip chip-purple" data-shop-preset="random_10">🎲 10 Dòng ngẫu nhiên (Goku Blue)</button>
+                      <button type="button" class="chip chip-purple" data-shop-preset="random_5">🎲 5 Dòng ngẫu nhiên</button>
+                      <button type="button" class="chip chip-cyan" data-shop-preset="goku_blue">🔵 Combo Goku Blue</button>
+                      <button type="button" class="chip chip-gold" data-shop-preset="ct_vip">🎭 Combo Cải Trang VIP</button>
+                      <button type="button" class="chip chip-gold" data-shop-preset="sd_25">⚔️ SĐ +25%</button>
+                      <button type="button" class="chip chip-gold" data-shop-preset="hp_25">❤️ HP +25%</button>
+                      <button type="button" class="chip chip-cyan" data-shop-preset="ki_25">💧 KI +25%</button>
+                      <button type="button" class="chip chip-purple" data-shop-preset="hut_mau">🩸 Hút máu &amp; KI 15%</button>
+                      <button type="button" class="chip chip-gold" data-shop-preset="crit_combo">💥 CM + SĐCM</button>
+                      <button type="button" class="chip chip-gold" data-shop-preset="full_8_sao">⭐ 8 Sao Pha Lê</button>
+                      <button type="button" class="chip" data-shop-preset="khoa_gd">🔒 Khóa GD</button>
+                      <button type="button" class="chip" data-shop-preset="hsd_7">⏳ HSD 7 ngày</button>
+                      <button type="button" class="chip" data-shop-preset="hsd_30">⏳ HSD 30 ngày</button>
+                    </div>
+                    <div class="gc-set-row">
+                      <select id="shopSetSelect" class="input input-sm">
+                        <option value="">✨ Gắn nhanh Set Kích Hoạt...</option>
+                      </select>
+                      <button id="shopSetAddBtn" type="button" class="btn btn-xs btn-secondary">＋ Gắn Set KH</button>
+                    </div>
+                    <div class="ob-add-row">
+                      <div class="ob-search-wrap">
+                        <input id="shopOptSearch" type="search" class="input input-sm" placeholder="Tìm chỉ số (hút máu, sức đánh, HP, sao, 50, 95)...">
+                        <select id="shopOptSelect" class="input input-sm">
+                          <option value="">Chọn dòng chỉ số...</option>
+                        </select>
+                      </div>
+                      <input id="shopOptParam" type="number" class="input input-sm ob-param" value="15" placeholder="Giá trị">
+                      <button id="shopAddOptBtn" type="button" class="btn btn-sm btn-cyan">＋ Thêm dòng</button>
+                    </div>
+                    <div id="shopOptionsChips" class="opt-pills-wrap">
+                      <span class="muted-text">Chưa gắn dòng phụ (server dùng mặc định).</span>
+                    </div>
+                    <label class="field-stack">
+                      <span>Chuỗi Option thô (VD: <code>50:30,77:30,95:15,96:15,30:0</code>)</span>
+                      <input id="shopOptionsInput" type="text" class="input input-mono input-sm" placeholder="Giữ trống hoặc gõ dạng id:giá_trị">
+                    </label>
+                  </div>
+
+                  <div class="switch-row">
+                    <label class="toggle-label"><input id="shopIsNewCheck" type="checkbox" checked><span>Nhãn NEW</span></label>
+                    <label class="toggle-label"><input id="shopIsSellCheck" type="checkbox" checked><span>Đang mở bán</span></label>
+                  </div>
+                  <div class="btn-group-wrap">
+                    <button id="shopSubmitBtn" type="submit" class="btn btn-gold">➕ Thêm sản phẩm vào Shop ngay</button>
+                    <button id="shopHideItemBtn" type="button" class="btn btn-danger btn-sm" hidden>🙈 Ẩn khỏi Shop</button>
+                    <button id="shopResetItemBtn" type="button" class="btn btn-ghost btn-sm" hidden>↩ Trả về gốc / Gỡ</button>
+                  </div>
+                </form>
+              </article>
+
+              <div class="studio-col">
+                <article class="panel-card">
+                  <div class="panel-head">
+                    <div>
+                      <h3>Sản Phẩm Đã Thêm / Chỉnh Sửa Live</h3>
+                      <p class="panel-sub" id="shopOverridesMeta">Các sản phẩm mới thêm, đổi giá hoặc ẩn khỏi Shop.</p>
+                    </div>
+                  </div>
+                  <div id="shopOverridesList" class="override-list">
+                    <div class="empty-inline">Chưa có tùy chỉnh shop nào.</div>
+                  </div>
+                </article>
+
+                <article class="panel-card">
+                  <div class="panel-head">
+                    <div>
+                      <h3>Mặt Hàng Hiện Có Trong Tab Đang Chọn</h3>
+                      <p class="panel-sub" id="shopTabGridMeta">Nhấn vào bất kỳ món nào để sửa giá, dòng chỉ số hoặc ẩn.</p>
+                    </div>
+                    <input id="shopTabGridSearch" type="search" class="input input-sm gc-hist-search" placeholder="Lọc món trong tab...">
+                  </div>
+                  <div id="shopTabLiveGrid" class="shop-live-grid">
+                    <div class="empty-inline">Chọn NPC Shop và Tab để xem danh sách mặt hàng đang bán.</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: Combine 8 Star -->
+          <div class="subtab-panel" data-tab-panel="economy:combine" hidden>
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Cấu Hình Ép Sao Pha Lê (Chuẩn 8 Sao)</h3>
+                  <p class="panel-sub">Lưu bền vững &amp; Hot-Reload trực tiếp cho NPC Bà Hạt Mít.</p>
+                </div>
+                <button id="reloadCombineBtn" type="button" class="btn btn-secondary btn-sm">↻ Tải lại</button>
+              </div>
+              <form id="combineConfigForm" class="stack-form">
+                <label class="toggle-label">
+                  <input id="combineReq228Check" type="checkbox">
+                  <span>Yêu cầu Option 228 khi nâng cấp sao cao</span>
+                </label>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Mốc Sao</th>
+                        <th>Tỷ lệ thành công (%)</th>
+                        <th>Chi phí Vàng</th>
+                        <th>Chi phí Ngọc</th>
+                        <th>Ngọc Ép Sao</th>
+                      </tr>
+                    </thead>
+                    <tbody id="combineTableBody"></tbody>
+                  </table>
+                </div>
+                <div class="form-footer-right">
+                  <button type="submit" class="btn btn-gold">💾 Lưu &amp; Hot-Reload Combine</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="panel-card" style="margin-top: 16px;">
+              <div class="panel-head">
+                <div>
+                  <h3>Công Cụ Quét &amp; Chuẩn Hóa Trang Bị &gt; 8 Sao</h3>
+                  <p class="panel-sub">Tự động quét vật phẩm vượt 8 sao của người chơi đang online và hạ về đúng chuẩn 8 sao kèm backup an toàn.</p>
+                </div>
+                <div class="btn-group">
+                  <button id="scan9StarBtn" type="button" class="btn btn-cyan btn-sm">🔍 Quét Dry-Run</button>
+                  <button id="apply9StarBtn" type="button" class="btn btn-danger btn-sm">⚡ Chuẩn hóa về 8 Sao</button>
+                </div>
+              </div>
+              <div id="starMigrationResult" class="result-box">Nhấn <b>Quét Dry-Run</b> để kiểm tra trước khi áp dụng.</div>
+            </article>
+          </div>
+
+          <!-- Subtab: Activation Sets -->
+          <div class="subtab-panel" data-tab-panel="economy:sets" hidden>
+            <article class="panel-card" style="margin-bottom: 14px;">
+              <div class="panel-head">
+                <div>
+                  <h3>Chỉnh Tỷ Lệ Rơi Set Kích Hoạt (Live)</h3>
+                  <p class="panel-sub">Áp dụng tức thì cho toàn bộ map rơi trang bị (100% = mặc định 1%/quái; 500% = x5; 1000% = x10; 0% = tắt SKH).</p>
+                </div>
+                <span id="setsLiveRatePill" class="pill pill-purple">Hiện tại: 100% (x1)</span>
+              </div>
+              <form id="skhRateForm" class="skh-rate-bar">
+                <label class="field-stack">
+                  <span>Tỷ lệ rơi Set Kích Hoạt (%)</span>
+                  <input id="skhRateInput" type="number" class="input input-mono" min="0" max="10000" value="100" required>
+                </label>
+                <div class="chip-row skh-rate-chips">
+                  <button type="button" class="chip" data-skh-preset="0">Tắt (0%)</button>
+                  <button type="button" class="chip" data-skh-preset="50">Khó (50%)</button>
+                  <button type="button" class="chip chip-cyan" data-skh-preset="100">Gốc (100%)</button>
+                  <button type="button" class="chip chip-gold" data-skh-preset="200">x2 (200%)</button>
+                  <button type="button" class="chip chip-gold" data-skh-preset="500">x5 (500%)</button>
+                  <button type="button" class="chip chip-purple" data-skh-preset="1000">x10 (1000%)</button>
+                  <button type="button" class="chip chip-purple" data-skh-preset="5000">Siêu VIP (5000%)</button>
+                </div>
+                <button type="submit" class="btn btn-gold">💾 Áp dụng tỷ lệ SKH</button>
+              </form>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Bảng Tra Cứu Set Kích Hoạt (21 Set)</h3>
+                  <p class="panel-sub">Xem mã Option của từng Set để dùng nhanh khi Buff Đồ, tạo Giftcode hoặc thêm vào Shop.</p>
+                </div>
+                <input id="setsSearchInput" type="search" class="input input-sm" style="max-width: 240px;" placeholder="Tìm tên Set hoặc mã option...">
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tên Set</th>
+                      <th>Mã Option</th>
+                      <th>Hiệu ứng kích hoạt</th>
+                      <th>Trạng thái Engine</th>
+                      <th class="text-right">Dùng nhanh</th>
+                    </tr>
+                  </thead>
+                  <tbody id="setsTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subtab: Live Rankings -->
+          <div class="subtab-panel" data-tab-panel="economy:rankings" hidden>
+            <div class="panel-head" style="margin-bottom: 14px;">
+              <div>
+                <h3>Bảng Xếp Hạng Trực Tiếp</h3>
+                <p class="panel-sub">Dữ liệu live từ <code>rankings.inspect</code> — nhấn tên người chơi để nhảy tới Buff Đồ.</p>
+              </div>
+              <button id="refreshRankingsBtn" type="button" class="btn btn-secondary btn-sm">↻ Cập nhật BXH</button>
+            </div>
+            <div class="rankings-grid">
+              <article class="panel-card"><h4>Top Sức Mạnh Sư Phụ</h4><div id="rankMasterPower" class="ranking-list"></div></article>
+              <article class="panel-card"><h4>Top Sức Mạnh Đệ Tử</h4><div id="rankDisciplePower" class="ranking-list"></div></article>
+              <article class="panel-card"><h4>Top Nhiệm Vụ Chính</h4><div id="rankMissions" class="ranking-list"></div></article>
+              <article class="panel-card"><h4>Top Tiêu Thỏi Vàng</h4><div id="rankGoldBars" class="ranking-list"></div></article>
+              <article class="panel-card"><h4>Top Săn Boss</h4><div id="rankBossKills" class="ranking-list"></div></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 8: GIFTCODE & VÒNG QUAY MAY MẮN                             -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="rewards" hidden>
+          <div class="subtab-bar" data-tab-group="rewards">
+            <button type="button" class="subtab-btn active" data-tab="giftcodes">🎟️ Giftcode Studio</button>
+            <button type="button" class="subtab-btn" data-tab="luckyspin">🎰 Vòng Quay May Mắn</button>
+          </div>
+
+          <!-- Subtab: Giftcodes -->
+          <div class="subtab-panel" data-tab-panel="rewards:giftcodes">
+            <div class="split-2">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Tạo giftcode</h3>
+                    <p class="panel-sub">Chọn vật phẩm &amp; gắn dòng chỉ số (Hút máu, Sức đánh, HP/KI, Sao pha lê, Set Kích Hoạt, HSD...) — áp dụng ngay khi server Online!</p>
+                  </div>
+                </div>
+                <div id="gcEditBanner" class="gc-edit-banner" hidden>
+                  <span>✏️ Đang chỉnh sửa Giftcode: <code id="gcEditCodeLabel"></code></span>
+                  <button id="gcCancelEditBtn" type="button" class="btn btn-xs btn-ghost">Hủy sửa (tạo mới)</button>
+                </div>
+                <form id="giftcodeForm" class="stack-form">
+                  <div class="form-grid-4">
+                    <label class="field-stack">
+                      <span>Mã Giftcode</span>
+                      <div class="input-with-btn">
+                        <input id="gcCodeInput" type="text" class="input input-mono" maxlength="40" required placeholder="VD: NROCHILL2026">
+                        <button id="gcRandomBtn" type="button" class="btn btn-secondary btn-sm" title="Tạo mã ngẫu nhiên">🎲</button>
+                      </div>
+                    </label>
+                    <label class="field-stack">
+                      <span>Số lượt (-1 = vô hạn)</span>
+                      <input id="gcCountInput" type="number" class="input" min="-1" value="100" required>
+                    </label>
+                    <label class="field-stack">
+                      <span>Hạn sử dụng</span>
+                      <input id="gcExpiryInput" type="datetime-local" class="input" required>
+                    </label>
+                    <label class="field-stack">
+                      <span>Đối tượng nhận</span>
+                      <select id="gcTypeSelect" class="input">
+                        <option value="0">Tất cả người chơi</option>
+                        <option value="1">Chỉ Thành Viên (VIP)</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="quick-strip">
+                    <span class="quick-strip-label">Thêm nhanh:</span>
+                    <div class="chip-row">
+                      <button type="button" class="chip chip-gold" data-gc-add="-1" data-gc-default-qty="100000000">🪙 Vàng (+100M)</button>
+                      <button type="button" class="chip chip-cyan" data-gc-add="-2" data-gc-default-qty="1000">💎 Ngọc xanh (+1K)</button>
+                      <button type="button" class="chip chip-purple" data-gc-add="-3" data-gc-default-qty="1000">♦️ Hồng ngọc (+1K)</button>
+                      <button type="button" class="chip chip-gold" data-gc-add="457">🪙 Thỏi vàng (#457)</button>
+                      <button type="button" class="chip chip-purple" data-gc-add="1228">🎭 Cải trang VIP (#1228)</button>
+                      <button type="button" class="chip chip-gold" data-gc-add="14">🐉 NRO 1 sao (#14)</button>
+                    </div>
+                  </div>
+
+                  <div class="section-mini-label">Chọn vật phẩm thêm vào gói quà</div>
+                  <div class="picker-toolbar">
+                    <input id="gcItemSearch" type="search" class="input input-sm" placeholder="Tìm cải trang, trang bị, vật phẩm theo tên hoặc ID...">
+                    <select id="gcItemCategory" class="input select-sm">
+                      <option value="all">Tất cả loại</option>
+                      <option value="disguise">🎭 Cải trang (Loại 5)</option>
+                      <option value="gear">🛡️ Trang bị (Áo/Quần/Găng/Giày/Rada)</option>
+                      <option value="dragonball">🐉 Ngọc rồng (Loại 12)</option>
+                      <option value="consumable">🫘 Đậu thần &amp; Tiêu hao</option>
+                      <option value="other">📦 Vật phẩm khác</option>
+                    </select>
+                  </div>
+                  <div id="gcItemBrowser" class="item-picker-grid compact-grid"></div>
+
+                  <div class="gc-selected-bar">
+                    <div class="section-mini-label">Gói quà đã chọn (<span id="gcRewardCount">0</span> món • <span id="gcOptionTotalCount">0</span> dòng chỉ số)</div>
+                    <button id="gcClearRewardsBtn" type="button" class="btn btn-xs btn-ghost">Xóa hết món</button>
+                  </div>
+                  <div id="gcRewardList" class="gc-reward-list"></div>
+
+                  <div class="form-footer-right">
+                    <button id="gcSubmitBtn" type="submit" class="btn btn-gold" disabled>🚀 Phát hành Giftcode</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Danh sách Giftcode hiện có</h3>
+                    <p class="panel-sub" id="gcHistoryMeta">0 mã</p>
+                  </div>
+                  <div class="btn-group">
+                    <input id="gcHistorySearch" type="search" class="input input-sm gc-hist-search" placeholder="Lọc mã hoặc tên món...">
+                    <button id="gcRefreshBtn" type="button" class="btn btn-secondary btn-sm">↻ Tải lại</button>
+                  </div>
+                </div>
+                <div id="gcHistoryList" class="gift-history-list"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Subtab: Lucky Spin -->
+          <div class="subtab-panel" data-tab-panel="rewards:luckyspin" hidden>
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Cấu Hình Vòng Quay May Mắn</h3>
+                  <p class="panel-sub">Chỉnh chi phí quay, lượt miễn phí mỗi ngày và tỷ lệ trúng từng ô phần thưởng.</p>
+                </div>
+                <div class="btn-group">
+                  <button id="spinResetBtn" type="button" class="btn btn-ghost btn-sm">↩ Mặc định</button>
+                  <button id="spinSaveBtn" type="button" class="btn btn-gold btn-sm">💾 Lưu cấu hình Vòng quay</button>
+                </div>
+              </div>
+              <div class="form-grid-5" style="margin-bottom: 16px;">
+                <label class="toggle-label" style="align-self: end; padding-bottom: 8px;">
+                  <input id="spinEnabledCheck" type="checkbox" checked>
+                  <span>Bật Vòng Quay</span>
+                </label>
+                <label class="field-stack"><span>Phí Vàng / lượt</span><input id="spinGoldCost" type="number" class="input input-sm" min="0" value="5000000"></label>
+                <label class="field-stack"><span>Phí Ngọc / lượt</span><input id="spinGemCost" type="number" class="input input-sm" min="0" value="5"></label>
+                <label class="field-stack"><span>Lượt Free / ngày</span><input id="spinDailyFree" type="number" class="input input-sm" min="0" value="1"></label>
+                <label class="field-stack"><span>Ngưỡng thông báo (%)</span><input id="spinThreshold" type="number" class="input input-sm" min="1" max="100" value="5"></label>
+              </div>
+
+              <div class="panel-head" style="margin-top: 8px;">
+                <div>
+                  <h4>Danh sách Ô Phần Thưởng (<span id="spinSlotCount">0</span> ô • Tổng trọng số: <span id="spinTotalWeight">0</span>)</h4>
+                </div>
+                <div class="toolbar-inline">
+                  <select id="spinAddItemSelect" class="input input-sm" style="max-width: 260px;"></select>
+                  <button id="spinAddSlotBtn" type="button" class="btn btn-cyan btn-sm">＋ Thêm ô thưởng</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Vật phẩm</th>
+                      <th>Số lượng</th>
+                      <th>Trọng số (Weight)</th>
+                      <th>Tỷ lệ trúng</th>
+                      <th>Thông báo Server</th>
+                      <th class="text-right">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="spinRewardsBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 9: DATABASE, TRADES, ITEM RECALL, DANGER ZONE & AUDIT       -->
+        <!-- ================================================================ -->
+        <section class="view-page" data-page="system" hidden>
+          <div class="subtab-bar" data-tab-group="system">
+            <button type="button" class="subtab-btn active" data-tab="db">🗄️ Collections Explorer</button>
+            <button type="button" class="subtab-btn" data-tab="trades">🤝 Lịch sử Giao dịch</button>
+            <button type="button" class="subtab-btn" data-tab="recall">🧹 Thu hồi Vật phẩm</button>
+            <button type="button" class="subtab-btn" data-tab="danger">🚨 Danger Zone</button>
+            <button type="button" class="subtab-btn" data-tab="audit">📜 Nhật ký Phiên</button>
+          </div>
+
+          <!-- Subtab: DB Explorer -->
+          <div class="subtab-panel" data-tab-panel="system:db">
+            <div class="drops-layout">
+              <aside class="panel-card drops-sidebar">
+                <div class="panel-head">
+                  <div>
+                    <h3>Collections</h3>
+                    <p class="panel-sub" id="dbColSummary">0 bảng</p>
+                  </div>
+                  <button id="dbNewColBtn" type="button" class="btn btn-xs btn-gold">＋ Mới</button>
+                </div>
+                <input id="dbColSearch" type="search" class="input input-sm" placeholder="Lọc tên collection..." style="margin-bottom: 10px;">
+                <div id="dbColList" class="map-list-scroll"></div>
+              </aside>
+
+              <div class="panel-card drops-detail">
+                <div class="panel-head">
+                  <div>
+                    <h3 id="dbCurColTitle">Chọn một collection</h3>
+                    <p class="panel-sub" id="dbCurColMeta">--</p>
+                  </div>
+                  <div class="toolbar-inline">
+                    <input id="dbDocSearch" type="search" class="input input-sm" placeholder="Tìm trong document...">
+                    <select id="dbHealthFilter" class="input select-sm">
+                      <option value="all">Tất cả</option>
+                      <option value="valid">JSON Hợp lệ</option>
+                      <option value="invalid">JSON Lỗi</option>
+                    </select>
+                    <button id="dbExportBtn" type="button" class="btn btn-secondary btn-sm">⬇ Xuất NDJSON</button>
+                    <button id="dbAddDocBtn" type="button" class="btn btn-gold btn-sm">＋ Thêm Doc</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 56px;">#</th>
+                        <th>ID</th>
+                        <th>Dữ liệu tóm tắt</th>
+                        <th>Trạng thái</th>
+                        <th class="text-right" style="width: 130px;">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dbTableBody">
+                      <tr><td colspan="5" class="empty-cell">Đang tải dữ liệu...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-pager">
+                  <span id="dbRangeText" class="muted-text">--</span>
+                  <div class="btn-group">
+                    <button id="dbPrevBtn" class="btn btn-secondary btn-sm" type="button">← Trước</button>
+                    <span id="dbPageText" class="pager-label">Trang 1 / 1</span>
+                    <button id="dbNextBtn" class="btn btn-secondary btn-sm" type="button">Sau →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: Trades -->
+          <div class="subtab-panel" data-tab-panel="system:trades" hidden>
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Lịch Sử Giao Dịch Người Chơi</h3>
+                  <p class="panel-sub">Tra cứu nhanh chống gian lận, chuyển đồ clone hoặc kiểm tra khiếu nại.</p>
+                </div>
+                <div class="toolbar-inline">
+                  <input id="tradeSearchInput" type="search" class="input input-sm" placeholder="Tìm tên nhân vật hoặc ID...">
+                  <button id="refreshTradesBtn" type="button" class="btn btn-cyan btn-sm">🔍 Tra cứu</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Thời gian</th>
+                      <th>Người chơi A</th>
+                      <th>Người chơi B</th>
+                      <th>Vàng A ↔ B</th>
+                      <th>Vật phẩm trao đổi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tradesTableBody">
+                    <tr><td colspan="5" class="empty-cell">Nhấn Tra cứu để tải lịch sử giao dịch.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subtab: Item Recall -->
+          <div class="subtab-panel" data-tab-panel="system:recall" hidden>
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Thu Hồi Vật Phẩm Khẩn Cấp (Item Recall)</h3>
+                  <p class="panel-sub">Thu hồi vật phẩm lỗi / dupe từ người chơi online, tự động lưu DB và đồng bộ lại túi đồ ngay lập tức.</p>
+                </div>
+              </div>
+              <form id="recallForm" class="stack-form">
+                <div class="form-grid-4">
+                  <label class="field-stack"><span>Player ID (tùy chọn)</span><input id="recallPlayerId" type="number" class="input" placeholder="VD: 10001"></label>
+                  <label class="field-stack"><span>Template ID vật phẩm</span><input id="recallTemplateId" type="number" class="input" placeholder="VD: 457"></label>
+                  <label class="field-stack"><span>Ô túi (Slot)</span><input id="recallSlot" type="number" class="input" placeholder="VD: 0"></label>
+                  <label class="field-stack"><span>Created At (ms)</span><input id="recallCreatedAt" type="number" class="input" placeholder="Tùy chọn"></label>
+                </div>
+                <div class="form-grid-2">
+                  <label class="field-stack"><span>Lý do thu hồi (ghi audit log)</span><input id="recallReason" type="text" class="input" value="Thu hồi vật phẩm theo lệnh quản trị viên"></label>
+                  <label class="toggle-label" style="align-self: end; padding-bottom: 10px;">
+                    <input id="recallDryRun" type="checkbox" checked>
+                    <span>Chế độ Kiểm tra thử (Dry-Run — chưa xóa thật)</span>
+                  </label>
+                </div>
+                <div class="form-footer-right">
+                  <button type="submit" class="btn btn-danger">🧹 Thực thi Thu hồi</button>
+                </div>
+              </form>
+              <div id="recallResultBox" class="result-box" hidden></div>
+            </article>
+          </div>
+
+          <!-- Subtab: Danger Zone -->
+          <div class="subtab-panel" data-tab-panel="system:danger" hidden>
+            <div class="grid-3">
+              <article class="panel-card danger-card">
+                <h3>Ngắt kết nối Toàn Bộ (Kick All)</h3>
+                <p class="panel-sub">Tự động lưu toàn bộ dữ liệu người chơi đang online xuống MongoDB trước khi ngắt kết nối an toàn.</p>
+                <button id="dangerKickAllBtn" type="button" class="btn btn-danger btn-full" style="margin-top: 14px;">🚨 Kick All Người Chơi</button>
+              </article>
+              <article class="panel-card danger-card">
+                <h3>Bảo Trì Khẩn Cấp + Kick All</h3>
+                <p class="panel-sub">Bật chế độ bảo trì khóa đăng nhập mới đồng thời lưu và ngắt kết nối toàn bộ người chơi ngay lập tức.</p>
+                <button id="dangerMtKickBtn" type="button" class="btn btn-danger btn-full" style="margin-top: 14px;">🚧 Bảo Trì &amp; Kick All</button>
+              </article>
+              <article class="panel-card danger-card">
+                <h3>Chỉ Khóa Đăng Nhập Mới</h3>
+                <p class="panel-sub">Bật cờ bảo trì khẩn cấp ngay lập tức nhưng giữ nguyên các phiên đang chơi để họ tự thoát.</p>
+                <button id="dangerMtOnlyBtn" type="button" class="btn btn-secondary btn-full" style="margin-top: 14px;">🔒 Bật Bảo Trì Ngay</button>
+              </article>
+            </div>
+          </div>
+
+          <!-- Subtab: Audit Log -->
+          <div class="subtab-panel" data-tab-panel="system:audit" hidden>
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Nhật Ký Thao Tác Phiên Quản Trị</h3>
+                  <p class="panel-sub" id="auditCountMeta">0 thao tác</p>
+                </div>
+                <div class="toolbar-inline">
+                  <input id="auditSearchInput" type="search" class="input input-sm" placeholder="Tìm thao tác...">
+                  <select id="auditFilterSelect" class="input select-sm">
+                    <option value="all">Tất cả</option>
+                    <option value="buff">Buff Đồ / Nhân vật</option>
+                    <option value="event">Sự kiện / Tỷ lệ</option>
+                    <option value="account">Tài khoản</option>
+                    <option value="boss">Boss / Quái</option>
+                    <option value="data">Dữ liệu / Hệ thống</option>
+                  </select>
+                  <button id="auditClearBtn" type="button" class="btn btn-ghost btn-sm">Xóa nhật ký</button>
+                </div>
+              </div>
+              <div id="auditFullList" class="activity-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+  <!-- 1. Token Auth Dialog -->
+  <div id="tokenModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-sm" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
+      <div class="modal-head">
+        <h3 id="tokenModalTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm-3.5 9.5 2.5 2.4 4.8-5"/></svg> Xác thực quản trị</h3>
+      </div>
+      <form id="tokenForm" class="stack-form">
+        <p class="panel-sub">Dùng mã <code>NRO_ADMIN_TOKEN</code> trong <code>admin.env</code> để truy cập trang quản trị Ngọc Rồng Chill.</p>
+        <div id="tokenErrorBox" class="alert-danger" hidden></div>
+        <label class="field-stack">
+          <span>Mã quản trị</span>
+          <div class="input-with-btn">
+            <input id="tokenInput" type="password" class="input input-mono" placeholder="Nhập mã quản trị" required autocomplete="off">
+            <button id="toggleTokenEyeBtn" type="button" class="btn btn-secondary btn-sm" aria-label="Hiện mã quản trị"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+          </div>
+        </label>
+        <label class="toggle-label">
+          <input id="tokenRememberCheck" type="checkbox" checked>
+          <span>Ghi nhớ trên trình duyệt này</span>
+        </label>
+        <div class="modal-actions">
+          <button id="tokenCancelBtn" type="button" class="btn btn-ghost">Đóng</button>
+          <button type="submit" class="btn btn-gold">Kết nối</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Create Account Modal -->
+  <div id="createAccModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Tạo Tài Khoản Mới (Argon2id)</h3>
+        <button type="button" class="icon-btn" data-close-modal="createAccModal">✕</button>
+      </div>
+      <form id="createAccForm" class="stack-form">
+        <label class="field-stack">
+          <span>Tên đăng nhập (5–20 ký tự thường &amp; số)</span>
+          <input id="newAccUser" type="text" class="input" minlength="5" maxlength="20" pattern="[a-zA-Z0-9]{5,20}" required placeholder="vd: chienbinh01">
+        </label>
+        <label class="field-stack">
+          <span>Mật khẩu (8–64 ký tự, không khoảng trắng)</span>
+          <input id="newAccPass" type="password" class="input" minlength="8" maxlength="64" required placeholder="Nhập mật khẩu mạnh">
+        </label>
+        <label class="toggle-label">
+          <input id="newAccActive" type="checkbox" checked>
+          <span>Kích hoạt thành viên ngay lập tức</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="createAccModal">Hủy</button>
+          <button type="submit" class="btn btn-gold">Tạo tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Reset Password Modal -->
+  <div id="resetPassModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Đặt Lại Mật Khẩu (Argon2id)</h3>
+        <button type="button" class="icon-btn" data-close-modal="resetPassModal">✕</button>
+      </div>
+      <form id="resetPassForm" class="stack-form">
+        <label class="field-stack">
+          <span>Tài khoản</span>
+          <input id="rpUsername" type="text" class="input" readonly>
+        </label>
+        <label class="field-stack">
+          <span>Mật khẩu mới (8–64 ký tự)</span>
+          <input id="rpPassword" type="password" class="input" minlength="8" maxlength="64" required placeholder="Nhập mật khẩu mới">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="resetPassModal">Hủy</button>
+          <button type="submit" class="btn btn-cyan">Đổi mật khẩu ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Create Custom Event Boss Modal -->
+  <div id="createBossModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-md" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Tạo &amp; Gọi Boss Sự Kiện Mới</h3>
+        <button type="button" class="icon-btn" data-close-modal="createBossModal">✕</button>
+      </div>
+      <form id="createBossForm" class="stack-form">
+        <div class="form-grid-3">
+          <label class="field-stack"><span>Boss ID (riêng biệt)</span><input id="cbId" type="number" class="input" value="9001" required></label>
+          <label class="field-stack"><span>Tên Boss</span><input id="cbName" type="text" class="input" placeholder="VD: Broly Siêu Cấp" required></label>
+          <label class="field-stack"><span>Hành tinh</span><select id="cbGender" class="input"><option value="0">Trái Đất</option><option value="1">Namếc</option><option value="2" selected>Xayda</option></select></label>
+        </div>
+        <div class="form-grid-3">
+          <label class="field-stack"><span>Head ID</span><input id="cbHead" type="number" class="input" value="291" required></label>
+          <label class="field-stack"><span>Body ID</span><input id="cbBody" type="number" class="input" value="292" required></label>
+          <label class="field-stack"><span>Leg ID</span><input id="cbLeg" type="number" class="input" value="293" required></label>
+        </div>
+        <div class="form-grid-4">
+          <label class="field-stack"><span>Bản đồ (Map)</span><select id="cbMapSelect" class="input" required></select></label>
+          <label class="field-stack"><span>Khu (tùy chọn)</span><input id="cbZone" type="number" class="input" placeholder="Auto"></label>
+          <label class="field-stack"><span>Tọa độ X</span><input id="cbX" type="number" class="input" value="250"></label>
+          <label class="field-stack"><span>Tọa độ Y</span><input id="cbY" type="number" class="input" value="336"></label>
+        </div>
+        <div class="form-grid-3">
+          <label class="field-stack"><span>HP Tối đa</span><input id="cbHp" type="number" class="input" value="50000000" min="1" required></label>
+          <label class="field-stack"><span>Sức đánh</span><input id="cbAttack" type="number" class="input" value="25000" min="1" required></label>
+          <label class="field-stack"><span>Hồi sinh (ms)</span><input id="cbRespawn" type="number" class="input" value="300000" min="5000"></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="createBossModal">Hủy</button>
+          <button type="submit" class="btn btn-gold">🐉 Tạo &amp; Gọi Boss ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Add / Edit Drop Rule Modal -->
+  <div id="dropRuleModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-md" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="dropModalTitle">Thêm Luật Rơi Vật Phẩm</h3>
+        <button type="button" class="icon-btn" data-close-modal="dropRuleModal">✕</button>
+      </div>
+      <form id="dropRuleForm" class="stack-form">
+        <input id="drId" type="hidden">
+        <div class="form-grid-3">
+          <label class="field-stack">
+            <span>Phạm vi bản đồ</span>
+            <select id="drScope" class="input">
+              <option value="specific">Chỉ Map đang chọn</option>
+              <option value="global">Toàn bộ Server</option>
+            </select>
+          </label>
+          <label class="field-stack">
+            <span>Map ID</span>
+            <input id="drMapId" type="number" class="input">
+          </label>
+          <label class="field-stack">
+            <span>Nguồn rơi</span>
+            <select id="drSource" class="input">
+              <option value="mob">Quái thường (Mob)</option>
+              <option value="boss">Boss</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label id="drMobWrap" class="field-stack">
+            <span>Chỉ định Quái (để trống = mọi quái)</span>
+            <select id="drMobSelect" class="input"><option value="">Mọi quái trong map</option></select>
+          </label>
+          <label id="drBossWrap" class="field-stack" hidden>
+            <span>Chỉ định Boss (để trống = mọi Boss)</span>
+            <select id="drBossSelect" class="input"><option value="">Mọi Boss</option></select>
+          </label>
+          <label class="field-stack">
+            <span>Tìm &amp; Chọn Vật phẩm rơi</span>
+            <input id="drItemSearch" type="search" class="input input-sm" placeholder="Lọc nhanh vật phẩm...">
+            <select id="drItemSelect" class="input" required></select>
+          </label>
+        </div>
+        <div class="form-grid-3">
+          <label class="field-stack">
+            <span>Tỷ lệ rơi (%)</span>
+            <input id="drRate" type="number" step="0.0001" min="0.0001" max="100" class="input" value="10" required>
+            <div class="qty-presets">
+              <button type="button" class="btn-chip" data-dr-rate="0.1">0.1%</button>
+              <button type="button" class="btn-chip" data-dr-rate="1">1%</button>
+              <button type="button" class="btn-chip" data-dr-rate="10">10%</button>
+              <button type="button" class="btn-chip" data-dr-rate="50">50%</button>
+              <button type="button" class="btn-chip" data-dr-rate="100">100%</button>
+            </div>
+          </label>
+          <label class="field-stack"><span>SL tối thiểu</span><input id="drMinQty" type="number" class="input" min="1" value="1" required></label>
+          <label class="field-stack"><span>SL tối đa</span><input id="drMaxQty" type="number" class="input" min="1" value="1" required></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field-stack">
+            <span>Profile chỉ số ngẫu nhiên (tùy chọn)</span>
+            <select id="drProfile" class="input">
+              <option value="">Chỉ số cố định (dùng chuỗi bên phải)</option>
+              <option value="random_gear">🎲 Trang bị Random theo cấp</option>
+              <option value="random_star">⭐ Random 1–3 sao pha lê</option>
+              <option value="heavenly">✨ Đồ Thiên Sứ</option>
+              <option value="raiti_doc_12">🔮 Raiti Độc Lạ 12</option>
+            </select>
+          </label>
+          <label class="field-stack">
+            <span>Chuỗi Option cố định (VD: <code>50:15,210:10,30:0</code>)</span>
+            <input id="drOptions" type="text" class="input input-mono" placeholder="Để trống nếu không có">
+            <div class="chip-row" style="margin-top:4px">
+              <button type="button" class="chip chip-purple" data-append-opt-input="drOptions" data-append-opt-val="210:10">🎲 +10 Dòng ngẫu nhiên (Goku Blue)</button>
+              <button type="button" class="chip chip-purple" data-append-opt-input="drOptions" data-append-opt-val="210:5">🎲 +5 Dòng ngẫu nhiên</button>
+            </div>
+          </label>
+        </div>
+        <label class="field-stack">
+          <span>Mô tả hiển thị trên Cẩm nang Farm</span>
+          <input id="drDesc" type="text" class="input" placeholder="VD: Săn vật phẩm sự kiện...">
+        </label>
+        <div class="switch-row">
+          <label class="toggle-label"><input id="drPublic" type="checkbox"><span>Công khai trên Cẩm nang Farm</span></label>
+          <label class="toggle-label"><input id="drEnabled" type="checkbox" checked><span>Kích hoạt luật rơi</span></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="dropRuleModal">Hủy</button>
+          <button type="submit" class="btn btn-gold">💾 Lưu &amp; Áp dụng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Danger 2-Step Verification Modal -->
+  <div id="dangerModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="dangerTitle">Xác nhận thao tác nguy hiểm</h3>
+        <button type="button" class="icon-btn" data-close-modal="dangerModal">✕</button>
+      </div>
+      <div class="stack-form">
+        <p id="dangerDesc" class="panel-sub"></p>
+        <label class="field-stack">
+          <span>Nhập chính xác chữ <code>XAC NHAN</code> để tiếp tục</span>
+          <input id="dangerConfirmInput" type="text" class="input input-mono" placeholder="XAC NHAN" autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="dangerModal">Hủy bỏ</button>
+          <button id="dangerExecuteBtn" type="button" class="btn btn-danger" disabled>Thực thi ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. New Collection Modal -->
+  <div id="newColModal" class="modal-backdrop" hidden>
+    <div class="modal-box modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Tạo Collection Mới</h3>
+        <button type="button" class="icon-btn" data-close-modal="newColModal">✕</button>
+      </div>
+      <form id="newColForm" class="stack-form">
+        <label class="field-stack">
+          <span>Tên collection (chữ, số, <code>_</code> hoặc <code>-</code>)</span>
+          <input id="newColName" type="text" class="input input-mono" required placeholder="vd: custom_events">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="newColModal">Hủy</button>
+          <button type="submit" class="btn btn-gold">Tạo Collection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. JSON Document Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="jsonDrawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3 id="jsonDrawerTitle">Chỉnh sửa Document</h3>
+        <small id="jsonDrawerSub" class="muted-text">--</small>
+      </div>
+      <button id="closeJsonDrawerBtn" type="button" class="icon-btn">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-toolbar">
+        <button id="formatJsonBtn" type="button" class="btn btn-xs btn-secondary">✨ Định dạng JSON</button>
+        <button id="copyJsonBtn" type="button" class="btn btn-xs btn-ghost">📋 Sao chép</button>
+        <span id="jsonStatusLabel" class="muted-text"></span>
+      </div>
+      <textarea id="jsonEditorArea" class="json-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="drawer-foot">
+      <button id="cancelJsonBtn" type="button" class="btn btn-ghost">Đóng</button>
+      <button id="saveJsonBtn" type="button" class="btn btn-gold">💾 Lưu Document</button>
+    </div>
+  </aside>
+
+  <!-- 9. Quick Activity Drawer -->
+  <aside id="activityDrawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Nhật Ký Hoạt Động</h3>
+        <small class="muted-text">Các thao tác gần nhất trong phiên</small>
+      </div>
+      <button id="closeActivityDrawerBtn" type="button" class="icon-btn">✕</button>
+    </div>
+    <div id="activityDrawerList" class="drawer-body activity-list"></div>
+  </aside>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/assets/admin.js?v=20261216"></script>
+</body>
+</html>

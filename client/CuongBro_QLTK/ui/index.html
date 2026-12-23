@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngọc Rồng Chill — Quản Lý Tài Khoản & Tài Sản</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="logo.png" alt="Ngọc Rồng Chill" />
+        <div>
+          <div class="brand-title">NRO CHILL QLTK</div>
+          <div class="brand-sub">Quản lý tài sản & dàn acc</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="accounts">
+          <span class="nav-icon">💰</span> Tài Khoản & Tài Sản
+        </button>
+        <button class="nav-btn" data-tab="fleet">
+          <span class="nav-icon">🗺️</span> Khu Up & Di Chuyển
+        </button>
+        <button class="nav-btn" data-tab="farm">
+          <span class="nav-icon">⚔️</span> Tàn Sát & Bò Mộng
+        </button>
+        <button class="nav-btn" data-tab="boss">
+          <span class="nav-icon">🐉</span> Săn Boss & Combo
+        </button>
+        <button class="nav-btn" data-tab="inventory">
+          <span class="nav-icon">🎒</span> Hành Trang & Vứt Đồ
+        </button>
+        <button class="nav-btn" data-tab="windows">
+          <span class="nav-icon">🖥️</span> Cửa Sổ & Cài Đặt
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ipc-pill">
+          <span class="dot green"></span>
+          <span id="ipc-status">IPC Local: Đang chạy</span>
+        </div>
+        <div id="selection-summary">Đang chọn: 0 tài khoản</div>
+        <div class="toolbar" style="margin-top:4px;">
+          <button class="btn btn-sm" id="btn-select-all-online" style="flex:1;">Chọn Online</button>
+          <button class="btn btn-sm" id="btn-clear-select" style="flex:1;">Bỏ chọn</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Portfolio Summary Bar -->
+      <section class="summary-strip">
+        <div class="stat-card">
+          <span class="stat-label">Trạng Thái Dàn Acc</span>
+          <span class="stat-value emerald" id="sum-online">0 / 0 online</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng Vàng</span>
+          <span class="stat-value gold" id="sum-gold">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng Thỏi Vàng (#457)</span>
+          <span class="stat-value gold" id="sum-bars">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng Ngọc Xanh</span>
+          <span class="stat-value emerald" id="sum-gems">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng Hồng Ngọc</span>
+          <span class="stat-value rose" id="sum-ruby">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng Sức Mạnh</span>
+          <span class="stat-value cyan" id="sum-power">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Bí Kíp Yadrat (#590)</span>
+          <span class="stat-value violet" id="sum-yadrat">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Kho SKH / Thần Linh</span>
+          <span class="stat-value gold" id="sum-skh">0 / 0</span>
+        </div>
+      </section>
+
+      <!-- TAB 1: ACCOUNTS & ASSETS -->
+      <section class="tab-view active" id="tab-accounts">
+        <div class="card">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-add-account">+ Thêm Tài Khoản</button>
+            <button class="btn" id="btn-bulk-import">📋 Nhập Loạt (user|pass)</button>
+            <button class="btn btn-violet" id="btn-show-all-warehouse">📦 Show Full Đồ All Acc</button>
+            <input type="text" id="search-accounts" placeholder="Tìm tài khoản, tên nhân vật, ghi chú..." style="min-width:210px;" />
+            <div class="spacer"></div>
+            <button class="btn btn-green" id="btn-batch-login">▶ Đăng Nhập Chọn</button>
+            <button class="btn btn-cyan" id="btn-batch-setup-go">🧭 Đi Khu Setup</button>
+            <button class="btn btn-primary" id="btn-batch-goback-on">🔁 Goback 24/24</button>
+            <button class="btn" id="btn-batch-farm-on">⚔️ Bật Tàn Sát</button>
+            <button class="btn" id="btn-batch-farm-off">⏹ Tắt Farm</button>
+            <button class="btn" id="btn-batch-grid">⊞ Xếp Lưới</button>
+            <button class="btn btn-danger" id="btn-batch-close">✕ Đóng Chọn</button>
+          </div>
+          <div class="chip-row" id="group-filter-chips"></div>
+        </div>
+
+        <div class="table-wrap" style="flex:1;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32px;"><input type="checkbox" id="chk-select-all" /></th>
+                <th>Trạng Thái</th>
+                <th>Tài Khoản / Nhân Vật</th>
+                <th>Nhóm</th>
+                <th>Vị Trí Hiện Tại</th>
+                <th>HP / KI</th>
+                <th>Tài Sản (Vàng • Thỏi • Ngọc)</th>
+                <th>Sức Mạnh</th>
+                <th>Khu Up Setup</th>
+                <th style="text-align:right;">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: FLEET NAVIGATION & PER-ACCOUNT FARM ZONE SETUP -->
+      <section class="tab-view" id="tab-fleet">
+        <div class="grid-2">
+          <!-- Group GoTo Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧭 Gọi Cả Nhóm Tới 1 Vị Trí (XMap + Đổi Khu)</div>
+              <span class="badge badge-group" id="fleet-target-badge">0 acc đã chọn</span>
+            </div>
+
+            <div class="chip-row" id="planet-filter-chips"></div>
+
+            <div class="form-row">
+              <div class="field" style="flex:2;">
+                <label>Tìm / Chọn Bản Đồ (Map)</label>
+                <input type="text" id="fleet-map-search" placeholder="Gõ tên map hoặc ID (vd: Rừng xương, 4, Đảo Kamê...)" />
+              </div>
+              <div class="field" style="flex:2;">
+                <label>Bản Đồ Mục Tiêu</label>
+                <select id="fleet-map-select"></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Khu Vực (bỏ trống = giữ khu)</label>
+                <input type="number" id="fleet-zone-input" min="0" max="50" placeholder="VD: 5" />
+              </div>
+              <div class="field">
+                <label>Tọa Độ X (tùy chọn)</label>
+                <input type="number" id="fleet-x-input" placeholder="VD: 450" />
+              </div>
+              <div class="field">
+                <label>Tọa Độ Y (tùy chọn)</label>
+                <input type="number" id="fleet-y-input" placeholder="VD: 336" />
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <label class="toggle-item" style="flex:1;">
+                <span>Khóa vị trí khi tới</span>
+                <input type="checkbox" id="fleet-lock-pos" />
+              </label>
+              <label class="toggle-item" style="flex:1;">
+                <span>Tự bật Tàn Sát khi tới</span>
+                <input type="checkbox" id="fleet-autofarm-after" checked />
+              </label>
+            </div>
+
+            <div class="toolbar">
+              <button class="btn btn-primary" id="btn-fleet-goto" style="flex:1;">🚀 Gửi Lệnh Di Chuyển Cho Nhóm</button>
+              <button class="btn btn-danger" id="btn-fleet-stop">⏹ Dừng XMap</button>
+            </div>
+          </div>
+
+          <!-- Quick Zone & Actions Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">⚡ Chuyển Khu & Thao Tác Nhanh Hàng Loạt</div>
+            </div>
+            <div>
+              <div class="stat-label" style="margin-bottom:6px;">Đổi nhanh sang Khu (áp dụng cho acc đã chọn)</div>
+              <div class="zone-grid" id="quick-zone-grid"></div>
+            </div>
+
+            <div class="toolbar">
+              <button class="btn btn-green" id="btn-quick-empty-zone">🌿 Đổi Khu Vắng</button>
+              <button class="btn btn-primary" id="btn-quick-goback-on">🔁 Bật Goback</button>
+              <button class="btn" id="btn-quick-goback-off">⏹ Tắt Goback</button>
+              <button class="btn" id="btn-quick-home">🏠 Về Nhà</button>
+              <button class="btn" id="btn-quick-revive">💚 Hồi Sinh Ngọc</button>
+              <button class="btn" id="btn-quick-pet-follow">🐾 Đệ Đi Theo</button>
+              <button class="btn" id="btn-quick-pet-attack">🔥 Đệ Tấn Công</button>
+              <button class="btn" id="btn-quick-pet-protect">🛡️ Đệ Bảo Vệ</button>
+              <button class="btn" id="btn-quick-pet-home">🏡 Đệ Về Nhà</button>
+            </div>
+
+            <div class="form-row">
+              <div class="field" style="flex:3;">
+                <label>Chat Khu Hàng Loạt</label>
+                <input type="text" id="fleet-chat-input" placeholder="Nhập câu chat gửi từ tất cả acc đã chọn..." />
+              </div>
+              <button class="btn btn-cyan" id="btn-fleet-chat">💬 Gửi Chat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Account Setup Table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📍 Set Up Khu Up Riêng Cho Từng Tài Khoản</div>
+            <div class="toolbar">
+              <button class="btn btn-primary" id="btn-run-selected-setups">🚀 Cho Các Acc Đã Chọn Đi Đúng Khu Riêng</button>
+              <button class="btn btn-green" id="btn-run-all-online-setups">🌟 Chạy Toàn Bộ Acc Online Về Khu Riêng</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tài Khoản</th>
+                  <th>Map Up Riêng</th>
+                  <th style="width:78px;">Khu</th>
+                  <th style="width:82px;">X</th>
+                  <th style="width:82px;">Y</th>
+                  <th>Tự Tàn Sát</th>
+                  <th>Xoay Skill</th>
+                  <th>Tự Nhặt</th>
+                  <th>Goback 24/24</th>
+                  <th>Treo Nhẹ</th>
+                  <th style="text-align:right;">Lưu & Chạy</th>
+                </tr>
+              </thead>
+              <tbody id="setup-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUTO FARM & MOD CONTROL -->
+      <section class="tab-view" id="tab-farm">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚔️ Điều Khiển Tàn Sát, Auto Nhặt & Giảm Lag Hàng Loạt</div>
+            <div class="toolbar">
+              <button class="btn btn-green" id="btn-preset-farm-lite">⚡ Preset: Tàn Sát + Tự Nhặt + Treo Siêu Nhẹ</button>
+              <button class="btn btn-danger" id="btn-preset-farm-stop">⏹ Preset: Tắt Toàn Bộ Auto</button>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-item"><span>⚔️ Tàn sát (Auto Attack)</span><input type="checkbox" id="mod-auto-attack" /></label>
+            <label class="toggle-item"><span>🌀 Tàn sát VIP (Xoay nhiều skill)</span><input type="checkbox" id="mod-skill-rot" checked /></label>
+            <label class="toggle-item"><span>👊 Tự đánh liên tục (AK)</span><input type="checkbox" id="mod-auto-ak" /></label>
+            <label class="toggle-item"><span>⚡ Dịch chuyển pem quái</span><input type="checkbox" id="mod-dich-chuyen" /></label>
+            <label class="toggle-item"><span>🧲 Tự nhặt vật phẩm</span><input type="checkbox" id="mod-auto-pick" /></label>
+            <label class="toggle-item"><span>🎯 Chỉ nhặt đồ của mình</span><input type="checkbox" id="mod-pick-mine" /></label>
+            <label class="toggle-item"><span>🛡️ Né siêu quái</span><input type="checkbox" id="mod-avoid-super" /></label>
+            <label class="toggle-item"><span>🐉 Auto Né Boss (Đổi khu)</span><input type="checkbox" id="mod-dodge-boss" /></label>
+            <label class="toggle-item"><span>🌿 Auto Đổi khu vắng người</span><input type="checkbox" id="mod-empty-zone" /></label>
+            <label class="toggle-item"><span>🔁 Auto Goback 24/24</span><input type="checkbox" id="mod-auto-goback" /></label>
+            <label class="toggle-item"><span>🗑️ Vứt trang bị không KH</span><input type="checkbox" id="mod-discard-non-skh" /></label>
+            <label class="toggle-item"><span>👑 Vứt cả Đồ Thần Linh (không KH)</span><input type="checkbox" id="mod-discard-god" /></label>
+            <label class="toggle-item"><span>🌱 Tự động thu đậu tại nhà</span><input type="checkbox" id="mod-harvest-beans" /></label>
+            <label class="toggle-item"><span>🤝 Tự động cho đậu bang hội</span><input type="checkbox" id="mod-donate-beans" /></label>
+            <label class="toggle-item"><span>🐾 Tự đánh quái khi đệ hỏi</span><input type="checkbox" id="mod-pet-call" /></label>
+            <label class="toggle-item"><span>🏦 Tự cất đồ 4★+/SPL/ĐTL/SKH vào rương</span><input type="checkbox" id="mod-store-vip" /></label>
+            <label class="toggle-item"><span>💰 Tự bán rác trang bị dưới 4★</span><input type="checkbox" id="mod-sell-under4" /></label>
+            <label class="toggle-item"><span>🔄 Tự kết nối lại khi dis</span><input type="checkbox" id="mod-auto-reconnect" checked /></label>
+            <label class="toggle-item"><span>🪶 Chế độ treo siêu nhẹ (Ẩn nền + Giảm FX + Ẩn người)</span><input type="checkbox" id="mod-lite-mode" /></label>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Chế Độ Tự Hồi Sinh</label>
+              <select id="mod-revive-mode">
+                <option value="0">Tắt</option>
+                <option value="1">Về nhà khi chết</option>
+                <option value="2">Hồi sinh bằng ngọc</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Auto Ăn Đậu khi HP &lt;= (%)</label>
+              <input type="number" id="mod-bean-hp" min="0" max="95" value="35" />
+            </div>
+            <div class="field">
+              <label>Auto Ăn Đậu khi KI &lt;= (%)</label>
+              <input type="number" id="mod-bean-mp" min="0" max="95" value="25" />
+            </div>
+            <button class="btn btn-primary" id="btn-apply-mods" style="height:36px;">✔ Áp Dụng Cho Các Acc Đã Chọn</button>
+          </div>
+        </div>
+
+        <!-- Auto Bò Mộng 24/24 Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🐂 Auto Nhiệm Vụ Bò Mộng Hằng Ngày 24/24</div>
+            <div class="toolbar">
+              <button class="btn btn-green" id="btn-bomong-on">▶ Bật Auto Bò Mộng</button>
+              <button class="btn btn-danger" id="btn-bomong-off">⏹ Tắt Bò Mộng</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Độ Khó Ưu Tiên</label>
+              <select id="bm-difficulty">
+                <option value="0">Dễ</option>
+                <option value="1">Bình thường</option>
+                <option value="2">Khó</option>
+                <option value="3">Siêu khó</option>
+                <option value="4">Địa ngục</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tự Hủy Nếu Số Quái &gt; (con)</label>
+              <input type="number" id="bm-max-mobs" min="10" max="5000" value="150" />
+            </div>
+            <label class="toggle-item" style="flex:1;"><span>🚫 Hủy NV chưa qua map</span><input type="checkbox" id="bm-cancel-map" checked /></label>
+            <label class="toggle-item" style="flex:1;"><span>👹 Hủy NV 1 con (Drum, Akkuman...)</span><input type="checkbox" id="bm-cancel-single" checked /></label>
+            <label class="toggle-item" style="flex:1;"><span>🚪 Làm xong full NV tự Out</span><input type="checkbox" id="bm-auto-quit" checked /></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Trạng Thái Farm Real-Time</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tài Khoản</th>
+                  <th>Map / Khu</th>
+                  <th>Tàn Sát</th>
+                  <th>Tự Nhặt</th>
+                  <th>Treo Nhẹ</th>
+                  <th>Đậu HP/KI</th>
+                  <th>Quái Đã Hạ</th>
+                </tr>
+              </thead>
+              <tbody id="farm-status-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BOSS HUNT & COMBO ALL TAB -->
+      <section class="tab-view" id="tab-boss">
+        <div class="grid-2">
+          <!-- Multi-Tab Zone Partition Boss Scanner -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔍 Dò Boss Theo Dàn Siêu VIP (Không Sót 1 Khu)</div>
+            </div>
+            <div class="form-row">
+              <div class="field" style="flex:2;">
+                <label>Map Dò Boss</label>
+                <select id="boss-map-select"></select>
+              </div>
+              <div class="field">
+                <label>Tổng Số Khu (0..N)</label>
+                <input type="number" id="boss-total-zones" min="1" max="50" value="20" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" style="flex:2;">
+                <label>Lọc Tên Boss (bỏ trống = dò mọi Boss)</label>
+                <input type="text" id="boss-name-filter" placeholder="VD: Broly, Fide, Cooler, Black..." />
+              </div>
+              <label class="toggle-item" style="flex:2;">
+                <span>🚀 Auto kéo cả dàn vào khu Boss khi 1 acc gặp Boss</span>
+                <input type="checkbox" id="boss-auto-pull" checked />
+              </label>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-primary" id="btn-boss-scan-start" style="flex:1;">🔍 Bắt Đầu Dò Chia Khu Cho Dàn</button>
+              <button class="btn btn-danger" id="btn-boss-scan-stop">⏹ Dừng Dò</button>
+            </div>
+          </div>
+
+          <!-- Auto Combo Boss & Skill All Tab -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔥 Bám Boss, Focus Boss & Combo All Tab</div>
+            </div>
+            <div class="toggle-grid">
+              <label class="toggle-item"><span>🎯 Auto Focus Boss</span><input type="checkbox" id="boss-focus-chk" checked /></label>
+              <label class="toggle-item"><span>🧲 Auto Bám Boss</span><input type="checkbox" id="boss-stick-chk" checked /></label>
+              <label class="toggle-item"><span>⌨️ Đồng bộ phím 1-5 Skill All Tab</span><input type="checkbox" id="boss-hotkey-sync" /></label>
+            </div>
+            <div class="form-row">
+              <div class="field" style="flex:2;">
+                <label>Chế Độ Auto Combo Boss</label>
+                <select id="boss-combo-mode">
+                  <option value="0">Tắt Auto Combo</option>
+                  <option value="1">Combo Toàn Chiêu (Xoay Skill Boss)</option>
+                  <option value="2">Combo Sốc Dame (Buff/Stun → Ultimate)</option>
+                  <option value="3">Spam Skill Chính (1-2-3 Siêu Nhanh)</option>
+                </select>
+              </div>
+              <button class="btn btn-green" id="btn-boss-apply-hunt" style="height:36px;">✔ Áp Dụng Dàn</button>
+              <button class="btn btn-danger" id="btn-boss-combo-1click" style="height:36px;">🔥 COMBO 1 NÚT</button>
+            </div>
+            <div>
+              <div class="stat-label" style="margin-bottom:6px;">Auto Skill All Tab Siêu Nhạy (bấm hoặc nhấn phím 1-5 khi bật đồng bộ phím)</div>
+              <div class="toolbar" id="boss-skill-bar">
+                <button class="btn btn-cyan" data-cast-slot="0" style="flex:1;">Skill 1</button>
+                <button class="btn btn-cyan" data-cast-slot="1" style="flex:1;">Skill 2</button>
+                <button class="btn btn-cyan" data-cast-slot="2" style="flex:1;">Skill 3</button>
+                <button class="btn btn-cyan" data-cast-slot="3" style="flex:1;">Skill 4</button>
+                <button class="btn btn-cyan" data-cast-slot="4" style="flex:1;">Skill 5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spotted Bosses Live Radar Table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📡 Khu Boss Đang Xuất Hiện (Realtime Từ Toàn Dàn Acc)</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tên Boss</th>
+                  <th>HP Boss</th>
+                  <th>Bản Đồ (Map)</th>
+                  <th>Khu Xuất Hiện</th>
+                  <th>Phát Hiện Bởi Acc</th>
+                  <th style="text-align:right;">Kéo Dàn</th>
+                </tr>
+              </thead>
+              <tbody id="spotted-bosses-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: INVENTORY & BULK DROP -->
+      <section class="tab-view" id="tab-inventory">
+        <div class="grid-2">
+          <!-- Inspect Account Bag / Equipment / Box -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎒 Soi Hành Trang / Trang Bị / Rương</div>
+              <select id="inv-account-select" style="min-width:190px;"></select>
+            </div>
+            <div class="chip-row" id="inv-container-tabs">
+              <button class="chip active" data-container="inventory">Hành Trang</button>
+              <button class="chip" data-container="equipment">Trang Bị</button>
+              <button class="chip" data-container="box_items">Rương Đồ</button>
+              <button class="chip" data-container="all">Tất Cả (Túi+Mặc+Rương)</button>
+            </div>
+            <div class="chip-row" id="inv-filter-chips">
+              <button class="chip active" data-inv-filter="all">Tất cả</button>
+              <button class="chip" data-inv-filter="skh">✨ Set Kích Hoạt</button>
+              <button class="chip" data-inv-filter="god">👑 Đồ Thần Linh</button>
+              <button class="chip" data-inv-filter="star4">⭐ Từ 4★ trở lên</button>
+              <button class="chip" data-inv-filter="spl">💎 Có SPL</button>
+              <button class="chip" data-inv-filter="yadrat">⚡ Yadrat</button>
+            </div>
+            <div id="inv-skh-summary" class="skh-summary-box"></div>
+            <input type="text" id="inv-item-search" placeholder="Lọc nhanh vật phẩm theo tên, Set SKH hoặc #ID..." />
+            <div class="item-list" id="inv-item-list"></div>
+          </div>
+
+          <!-- Bulk Drop Panel -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗑️ Vứt Đồ & Dọn Rác Hàng Loạt</div>
+            </div>
+
+            <div>
+              <div class="stat-label" style="margin-bottom:6px;">Bộ Lọc Vứt Đồ Đã Lưu (bấm để nạp)</div>
+              <div class="chip-row" id="drop-preset-chips"></div>
+            </div>
+
+            <div class="field">
+              <label>Danh Sách ID Vật Phẩm Cần Vứt (cách nhau bằng dấu phẩy)</label>
+              <input type="text" id="drop-ids-input" placeholder="VD: 0, 1, 2, 6, 7, 8, 220, 221" />
+            </div>
+
+            <div class="field">
+              <label>Hoặc Tên Vật Phẩm Chứa Từ Khóa (cách nhau bằng dấu phẩy)</label>
+              <input type="text" id="drop-names-input" placeholder="VD: vải thô, vải sợi, đá lục bảo" />
+            </div>
+
+            <div class="toolbar">
+              <button class="btn btn-danger" id="btn-drop-now" style="flex:1;">🗑️ Vứt Ngay Cho Acc Đã Chọn</button>
+              <button class="btn btn-primary" id="btn-autodrop-on">♻️ Bật Auto Vứt (5s)</button>
+              <button class="btn" id="btn-autodrop-off">⏹ Tắt Auto Vứt</button>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border);" />
+
+            <div class="form-row">
+              <div class="field" style="flex:2;">
+                <label>Lưu Bộ Lọc Thành Preset Mới</label>
+                <input type="text" id="drop-preset-name" placeholder="VD: Vứt rác up Nappa" />
+              </div>
+              <button class="btn btn-cyan" id="btn-save-drop-preset">💾 Lưu Preset</button>
+              <button class="btn btn-primary" id="btn-sell-trash-now">💰 Bán Rác &lt;4★ Ngay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto Trade Collect Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🤝 Auto Giao Dịch Gom Đồ Về Acc Nhận (Tự Về Map Cũ Up)</div>
+          </div>
+          <div class="form-row">
+            <div class="field" style="flex:2;">
+              <label>Chọn Acc Nhận Đồ</label>
+              <select id="trade-receiver-select"></select>
+            </div>
+            <div class="field">
+              <label>Map Giao Dịch (≠ 21-23)</label>
+              <input type="number" id="trade-map-input" value="5" min="0" />
+            </div>
+            <div class="field">
+              <label>Khu Giao Dịch</label>
+              <input type="number" id="trade-zone-input" value="2" min="0" max="50" />
+            </div>
+            <div class="field">
+              <label>Giữ Lại Vàng</label>
+              <input type="number" id="trade-keep-gold" value="10000000" min="0" />
+            </div>
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle-item"><span>🪙 Gom Thỏi Vàng (#457)</span><input type="checkbox" id="trade-inc-bars" checked /></label>
+            <label class="toggle-item"><span>✨ Gom Đồ SKH</span><input type="checkbox" id="trade-inc-skh" checked /></label>
+            <label class="toggle-item"><span>👑 Gom Đồ Thần Linh</span><input type="checkbox" id="trade-inc-god" checked /></label>
+            <label class="toggle-item"><span>⭐ Gom Đồ 4★+ / SPL</span><input type="checkbox" id="trade-inc-star4" checked /></label>
+            <label class="toggle-item"><span>🐉 Gom Ngọc Rồng (1-7★)</span><input type="checkbox" id="trade-inc-db" checked /></label>
+            <label class="toggle-item"><span>💰 Gom Vàng Dư</span><input type="checkbox" id="trade-inc-gold" /></label>
+            <label class="toggle-item"><span>🔁 Gom xong tự quay về map cũ up</span><input type="checkbox" id="trade-return-after" checked /></label>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-green" id="btn-start-trade-collect" style="flex:1;">🚀 Bắt Đầu Gom Đồ Cho Các Acc Đã Chọn Về Acc Nhận</button>
+            <button class="btn btn-danger" id="btn-stop-trade">⏹ Dừng Giao Dịch</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: WINDOW MANAGER & SETTINGS -->
+      <section class="tab-view" id="tab-windows">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🖥️ Xếp Lưới & Quản Lý Cửa Sổ Game</div>
+            </div>
+            <div class="stat-label">Chọn bố cục xếp lưới trên màn hình (áp dụng cho acc đang chọn hoặc toàn bộ cửa sổ đang chạy)</div>
+            <div class="toolbar">
+              <button class="btn btn-primary" data-grid="auto">⊞ Tự Động</button>
+              <button class="btn" data-grid="2x2">2 × 2</button>
+              <button class="btn" data-grid="3x2">3 × 2</button>
+              <button class="btn" data-grid="4x2">4 × 2</button>
+              <button class="btn" data-grid="4x3">4 × 3</button>
+              <button class="btn" data-grid="5x2">5 × 2</button>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-cyan" id="btn-win-restore">🔼 Hiện Tất Cả Cửa Sổ</button>
+              <button class="btn" id="btn-win-minimize">🔽 Thu Nhỏ Tất Cả</button>
+              <button class="btn btn-danger" id="btn-win-close-all">✕ Đóng Toàn Bộ Game</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">⚙️ Cấu Hình Ứng Dụng QLTK</div>
+            </div>
+            <div class="field">
+              <label>Đường dẫn file cuongbro-client.exe</label>
+              <input type="text" id="cfg-client-path" placeholder="C:\...\client\Done_All\PC\cuongbro-client.exe" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Máy chủ mặc định</label>
+                <input type="text" id="cfg-default-host" placeholder="Để trống để dùng máy chủ của game" />
+              </div>
+              <div class="field">
+                <label>Port Mặc Định</label>
+                <input type="number" id="cfg-default-port" min="1" max="65535" value="14445" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Rộng Cửa Sổ (px)</label>
+                <input type="number" id="cfg-win-w" min="360" max="1920" value="720" />
+              </div>
+              <div class="field">
+                <label>Cao Cửa Sổ (px)</label>
+                <input type="number" id="cfg-win-h" min="240" max="1080" value="430" />
+              </div>
+              <div class="field">
+                <label>Delay Mở Loạt (ms)</label>
+                <input type="number" id="cfg-delay-ms" min="200" max="10000" value="1200" />
+              </div>
+            </div>
+            <label class="toggle-item">
+              <span>🛡️ Watchdog: Tự mở lại cửa sổ game nếu acc bị crash đột ngột</span>
+              <input type="checkbox" id="cfg-auto-restart" />
+            </label>
+            <button class="btn btn-primary" id="btn-save-settings">💾 Lưu Cài Đặt</button>
+          </div>
+        </div>
+
+        <!-- Wave 5: Auto Đập Đồ, Auto Nội Tại & Vòng Quay Thượng Đế -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚒️ Tiện Ích Nâng Cao: Auto Đập Đồ • Auto Nội Tại • Vòng Quay Thượng Đế</div>
+            <button class="btn btn-danger" id="btn-stop-advanced">⏹ Dừng Tiện Ích</button>
+          </div>
+          <div class="grid-2">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="stat-label">⚒️ Auto Đập Đồ (Bà Hạt Mít — Đảo Kamê)</div>
+              <div class="form-row">
+                <div class="field">
+                  <label>Chế Độ</label>
+                  <select id="upg-kind">
+                    <option value="0">Pha lê hóa (Đập sao)</option>
+                    <option value="1">Ép Sao Pha Lê (SPL)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Ô Túi (Slot 0..)</label>
+                  <input type="number" id="upg-slot" value="0" min="0" max="99" />
+                </div>
+                <div class="field">
+                  <label>Mục Tiêu ★</label>
+                  <input type="number" id="upg-stars" value="8" min="1" max="12" />
+                </div>
+                <div class="field">
+                  <label>ID SPL (nếu ép)</label>
+                  <input type="number" id="upg-spl-id" value="441" min="0" />
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btn-start-upgrade">⚒️ Chạy Auto Đập Đồ (Acc Chọn)</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="stat-label">✨ Auto Mở Nội Tại & 🎡 Vòng Quay Thượng Đế</div>
+              <div class="form-row">
+                <div class="field" style="flex:2;">
+                  <label>Từ Khóa Nội Tại (vd: Kamejoko, Sát thương...)</label>
+                  <input type="text" id="int-keyword" placeholder="VD: Kamejoko" />
+                </div>
+                <div class="field">
+                  <label>Chỉ Số &gt;=</label>
+                  <input type="number" id="int-min-val" value="130" min="0" />
+                </div>
+                <label class="toggle-item"><span>Mở VIP</span><input type="checkbox" id="int-vip" /></label>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-green" id="btn-start-intrinsic" style="flex:1;">✨ Chạy Auto Nội Tại</button>
+                <input type="number" id="wheel-spins" value="10" min="1" max="500" style="width:74px;" title="Số lượt quay" />
+                <button class="btn btn-cyan" id="btn-start-wheel">🎡 Quay Thượng Đế</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT ACCOUNT -->
+  <div class="modal-backdrop" id="modal-account">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-acc-title">Thêm Tài Khoản Mới</div>
+        <button class="btn btn-sm" id="btn-close-acc-modal">✕</button>
+      </div>
+      <input type="hidden" id="acc-id" />
+      <div class="form-row">
+        <div class="field">
+          <label>Tên đăng nhập *</label>
+          <input type="text" id="acc-username" placeholder="Tên đăng nhập game của bạn" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>Mật khẩu (bỏ trống khi sửa để giữ cũ)</label>
+          <input type="password" id="acc-password" placeholder="••••••" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Tên hiển thị / Gợi nhớ</label>
+          <input type="text" id="acc-label" placeholder="Acc Chính / Up Đệ 1" />
+        </div>
+        <div class="field">
+          <label>Nhóm tài khoản</label>
+          <input type="text" id="acc-group" placeholder="VD: Cày Vàng, Up Đệ, Boss" value="Mặc định" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Máy chủ (IP hoặc tên miền)</label>
+          <input type="text" id="acc-host" placeholder="Để trống để dùng máy chủ của game" />
+        </div>
+        <div class="field">
+          <label>Server Port</label>
+          <input type="number" id="acc-port" min="1" max="65535" value="14445" disabled />
+        </div>
+      </div>
+      <div class="field">
+        <label>Proxy riêng cho tab (tùy chọn: socks5://user:pass@ip:port, http://ip:port hoặc ip:port:user:pass)</label>
+        <input type="text" id="acc-proxy" placeholder="Để trống nếu kết nối trực tiếp..." />
+      </div>
+      <div class="field">
+        <label>Ghi chú</label>
+        <input type="text" id="acc-note" placeholder="Ghi chú riêng..." />
+      </div>
+      <div class="toolbar" style="justify-content:flex-end;">
+        <button class="btn" id="btn-cancel-acc-modal">Hủy</button>
+        <button class="btn btn-primary" id="btn-submit-acc">💾 Lưu Tài Khoản</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK IMPORT -->
+  <div class="modal-backdrop" id="modal-import">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📋 Nhập Hàng Loạt Tài Khoản</div>
+        <button class="btn btn-sm" id="btn-close-import-modal">✕</button>
+      </div>
+      <div class="acc-sub">Mỗi dòng 1 tài khoản theo định dạng: <code>taikhoan|matkhau</code> hoặc <code>taikhoan|matkhau|ten_hien_thi|nhom|proxy</code></div>
+      <textarea id="import-textarea" rows="8" placeholder="acc1|123456|Cày Vàng 1|Cày Vàng&#10;acc2|123456|Cày Vàng 2|Cày Vàng"></textarea>
+      <div class="form-row">
+        <div class="field">
+          <label>Nhóm mặc định</label>
+          <input type="text" id="import-group" value="Mặc định" />
+        </div>
+        <div class="field">
+          <label>Máy chủ (IP hoặc tên miền)</label>
+          <input type="text" id="import-host" placeholder="Để trống để dùng máy chủ của game" />
+        </div>
+        <div class="field">
+          <label>Port</label>
+          <input type="number" id="import-port" min="1" max="65535" value="14445" disabled />
+        </div>
+      </div>
+      <div class="toolbar" style="justify-content:flex-end;">
+        <button class="btn" id="btn-cancel-import-modal">Hủy</button>
+        <button class="btn btn-primary" id="btn-submit-import">📥 Nhập Danh Sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOW FULL WAREHOUSE (ALL ACCOUNT OR SINGLE ACCOUNT) -->
+  <div class="modal-backdrop" id="modal-warehouse">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-wh-title">📦 Kho Đồ Toàn Bộ Tài Khoản (Show Full Đồ All Account)</div>
+        <button class="btn btn-sm" id="btn-close-wh-modal">✕ Đóng</button>
+      </div>
+      <div class="toolbar">
+        <div class="chip-row" id="wh-filter-chips" style="flex:1;">
+          <button class="chip active" data-wh-filter="all">Tất cả</button>
+          <button class="chip" data-wh-filter="skh">✨ Set Kích Hoạt</button>
+          <button class="chip" data-wh-filter="god">👑 Đồ Thần Linh</button>
+          <button class="chip" data-wh-filter="star4">⭐ Từ 4★ trở lên</button>
+          <button class="chip" data-wh-filter="spl">💎 Đã ép SPL</button>
+          <button class="chip" data-wh-filter="yadrat">⚡ Bí kíp & CT Yadrat</button>
+        </div>
+        <input type="text" id="wh-search" placeholder="Tìm tên đồ, Set SKH, tên acc, #ID..." style="min-width:240px;" />
+      </div>
+      <div id="wh-skh-summary" class="skh-summary-box"></div>
+      <div class="item-list" id="wh-item-list" style="max-height:52vh;"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[package]
+name = "nro-server"
+default-run = "nro-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+autobins = false
+authors = ["Cường Bro"]
+
+[[bin]]
+name = "nro-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "admin_web"
+path = "src/bin/admin_web.rs"
+
+[[bin]]
+name = "account_web"
+path = "src/bin/account_web.rs"
+
+[[bin]]
+name = "test_gameplay"
+path = "src/bin/test_gameplay.rs"
+
+[[bin]]
+name = "soak_runner"
+path = "src/bin/soak_runner.rs"
+
+[dependencies]
+getrandom = "0.3.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+mongodb = { version = "3.9.1", features = ["sync"] }
+nro-content = { path = "../nro-content" }
+nro-data = { path = "../nro-data" }
+nro-database = { path = "../nro-database" }
+nro-domain = { path = "../nro-domain" }
+nro-network = { path = "../nro-network" }
+nro-persistence = { path = "../nro-persistence" }
+nro-protocol = { path = "../nro-protocol" }
+nro-services = { path = "../nro-services" }
+nro-world = { path = "../nro-world" }
+
+[lints]
+workspace = true

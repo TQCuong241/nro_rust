@@ -1,0 +1,31 @@
+# NRO protocol golden vectors
+# Hex bytes are separated by one ASCII space.
+
+[key-request]
+direction=client-to-server
+encrypted=false
+command=-27
+wire=E5 00 00
+
+[key-response]
+direction=server-to-client
+encrypted=false
+command=-27
+key_ascii=NguyenDucVuEntertainment
+payload=18 4E 29 12 0C 1C 0B 2A 31 16 35 23 30 2B 1A 11 17 06 15 08 07 03 08 0B 1A
+wire=E5 00 19 18 4E 29 12 0C 1C 0B 2A 31 16 35 23 30 2B 1A 11 17 06 15 08 07 03 08 0B 1A
+
+[login-test]
+direction=client-to-server
+encrypted=true
+command=-29
+username=test
+password=1234
+plain=E3 00 0D 00 00 04 74 65 73 74 00 04 31 32 33 34
+wire=AD 67 78 79 65 6A 30 10 10 22 75 41 5F 46 56 46
+
+[modified-utf8]
+# Java writeUTF encodes NUL as C0 80 and prefixes an unsigned u16 byte length.
+value_codepoints=0041 0000 20AC
+wire=00 06 41 C0 80 E2 82 AC
+

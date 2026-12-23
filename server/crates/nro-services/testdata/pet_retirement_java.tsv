@@ -1,0 +1,49 @@
+map_id	pet_id	overload	gender	fusion	limit_power	owner_packets	observer_packets	old_removed	old_zone_null	old_disposed	successor_id	successor_gender	successor_limit	steps
+5	-1	0	-1	0	0	-6:ffffffff	-6:ffffffff	true	true	true	-1	0	0	send:-6;send:-6;dispose;create
+5	-1	0	-1	0	7	-6:ffffffff	-6:ffffffff	true	true	true	-1	0	7	send:-6;send:-6;dispose;create
+5	-1	0	-1	4	0	-6:ffffffff	-6:ffffffff	true	true	true	-1	0	0	unfusion;send:-6;send:-6;dispose;create
+5	-1	0	-1	4	7	-6:ffffffff	-6:ffffffff	true	true	true	-1	0	7	unfusion;send:-6;send:-6;dispose;create
+5	-1	1	2	0	0	-6:ffffffff	-6:ffffffff	true	true	true	-1	2	0	send:-6;send:-6;dispose;create
+5	-1	1	2	0	7	-6:ffffffff	-6:ffffffff	true	true	true	-1	2	7	send:-6;send:-6;dispose;create
+5	-1	1	2	4	0	-6:ffffffff	-6:ffffffff	true	true	true	-1	2	0	unfusion;send:-6;send:-6;dispose;create
+5	-1	1	2	4	7	-6:ffffffff	-6:ffffffff	true	true	true	-1	2	7	unfusion;send:-6;send:-6;dispose;create
+5	-42	0	-1	0	0	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	0	0	send:-6;send:-6;dispose;create
+5	-42	0	-1	0	7	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	0	7	send:-6;send:-6;dispose;create
+5	-42	0	-1	4	0	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	0	0	unfusion;send:-6;send:-6;dispose;create
+5	-42	0	-1	4	7	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	0	7	unfusion;send:-6;send:-6;dispose;create
+5	-42	1	2	0	0	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	2	0	send:-6;send:-6;dispose;create
+5	-42	1	2	0	7	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	2	7	send:-6;send:-6;dispose;create
+5	-42	1	2	4	0	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	2	0	unfusion;send:-6;send:-6;dispose;create
+5	-42	1	2	4	7	-6:ffffffd6	-6:ffffffd6	true	true	true	-42	2	7	unfusion;send:-6;send:-6;dispose;create
+5	-2147483649	0	-1	0	0	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	0	0	send:-6;send:-6;dispose;create
+5	-2147483649	0	-1	0	7	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	0	7	send:-6;send:-6;dispose;create
+5	-2147483649	0	-1	4	0	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	0	0	unfusion;send:-6;send:-6;dispose;create
+5	-2147483649	0	-1	4	7	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	0	7	unfusion;send:-6;send:-6;dispose;create
+5	-2147483649	1	2	0	0	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	2	0	send:-6;send:-6;dispose;create
+5	-2147483649	1	2	0	7	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	2	7	send:-6;send:-6;dispose;create
+5	-2147483649	1	2	4	0	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	2	0	unfusion;send:-6;send:-6;dispose;create
+5	-2147483649	1	2	4	7	-6:7fffffff	-6:7fffffff	true	true	true	-2147483649	2	7	unfusion;send:-6;send:-6;dispose;create
+21	-1	0	-1	0	0			true	true	true	-1	0	0	dispose;create
+21	-1	0	-1	0	7			true	true	true	-1	0	7	dispose;create
+21	-1	0	-1	4	0			true	true	true	-1	0	0	unfusion;dispose;create
+21	-1	0	-1	4	7			true	true	true	-1	0	7	unfusion;dispose;create
+21	-1	1	2	0	0			true	true	true	-1	2	0	dispose;create
+21	-1	1	2	0	7			true	true	true	-1	2	7	dispose;create
+21	-1	1	2	4	0			true	true	true	-1	2	0	unfusion;dispose;create
+21	-1	1	2	4	7			true	true	true	-1	2	7	unfusion;dispose;create
+21	-42	0	-1	0	0			true	true	true	-42	0	0	dispose;create
+21	-42	0	-1	0	7			true	true	true	-42	0	7	dispose;create
+21	-42	0	-1	4	0			true	true	true	-42	0	0	unfusion;dispose;create
+21	-42	0	-1	4	7			true	true	true	-42	0	7	unfusion;dispose;create
+21	-42	1	2	0	0			true	true	true	-42	2	0	dispose;create
+21	-42	1	2	0	7			true	true	true	-42	2	7	dispose;create
+21	-42	1	2	4	0			true	true	true	-42	2	0	unfusion;dispose;create
+21	-42	1	2	4	7			true	true	true	-42	2	7	unfusion;dispose;create
+21	-2147483649	0	-1	0	0			true	true	true	-2147483649	0	0	dispose;create
+21	-2147483649	0	-1	0	7			true	true	true	-2147483649	0	7	dispose;create
+21	-2147483649	0	-1	4	0			true	true	true	-2147483649	0	0	unfusion;dispose;create
+21	-2147483649	0	-1	4	7			true	true	true	-2147483649	0	7	unfusion;dispose;create
+21	-2147483649	1	2	0	0			true	true	true	-2147483649	2	0	dispose;create
+21	-2147483649	1	2	0	7			true	true	true	-2147483649	2	7	dispose;create
+21	-2147483649	1	2	4	0			true	true	true	-2147483649	2	0	unfusion;dispose;create
+21	-2147483649	1	2	4	7			true	true	true	-2147483649	2	7	unfusion;dispose;create

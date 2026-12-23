@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NRO RES &amp; Part Studio — Chỉnh Layer, Toạ Độ &amp; Xuất JSON</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #11192c;
+    --panel2: #17223b;
+    --border: #263554;
+    --accent: #38bdf8;
+    --accent2: #f59e0b;
+    --good: #22c55e;
+    --warn: #fbbf24;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --head-col: #38bdf8;
+    --body-col: #f59e0b;
+    --leg-col: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+  }
+  button, input, select {
+    font-family: inherit; font-size: 12.5px; color: var(--text);
+  }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--panel2);
+    border-radius: 6px; padding: 5px 10px; transition: 0.12s;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); background: #1e2d4d; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: #0369a1; }
+  button.success { background: #15803d; border-color: #22c55e; color: #fff; font-weight: 600; }
+  button.success:hover:not(:disabled) { background: #166534; }
+  button.warn { background: #b45309; border-color: #f59e0b; color: #fff; font-weight: 600; }
+  input[type="number"], input[type="text"], select {
+    background: #0a1020; border: 1px solid var(--border); border-radius: 5px;
+    padding: 4px 7px; color: var(--text);
+  }
+  input[type="number"]:focus, input[type="text"]:focus, select:focus {
+    outline: none; border-color: var(--accent);
+  }
+
+  .app { display: flex; flex-direction: column; height: 100vh; }
+
+  /* Top bar */
+  .topbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px;
+    color: #fde047; margin-right: 6px; white-space: nowrap;
+  }
+  .costume-picker { display: flex; align-items: center; gap: 6px; }
+  .costume-picker select { min-width: 240px; max-width: 310px; }
+  .part-ids-quick { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+  .part-ids-quick input { width: 58px; text-align: center; }
+  .spacer { flex: 1; }
+  .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .status-pill {
+    font-size: 11.5px; padding: 3px 8px; border-radius: 99px;
+    background: #0f291e; border: 1px solid #166534; color: #86efac;
+  }
+  .status-pill.dirty { background: #3b2608; border-color: #d97706; color: #fde68a; }
+
+  /* Main 3-column workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 280px 1fr 376px;
+    flex: 1; min-height: 0;
+  }
+  .sidebar-left, .sidebar-right {
+    background: var(--panel); overflow-y: auto; display: flex; flex-direction: column;
+  }
+  .sidebar-left { border-right: 1px solid var(--border); }
+  .sidebar-right { border-left: 1px solid var(--border); }
+
+  .sec { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .sec-title {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    color: #93c5fd; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* Frame list / mini-grid */
+  .frame-filter { display: flex; gap: 4px; margin-bottom: 8px; }
+  .frame-filter button { flex: 1; padding: 4px; font-size: 11.5px; }
+  .frame-filter button.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .frames-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .frame-card {
+    background: var(--panel2); border: 1.5px solid var(--border); border-radius: 7px;
+    padding: 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    transition: 0.1s; position: relative;
+  }
+  .frame-card:hover { border-color: #60a5fa; }
+  .frame-card.active { border-color: #fde047; background: #1e2b4b; box-shadow: 0 0 0 1px #fde047; }
+  .frame-card.affected { border-color: var(--accent); }
+  .frame-card canvas {
+    width: 76px; height: 72px; border-radius: 4px; background: #1b2a44; image-rendering: pixelated;
+  }
+  .frame-card .fc-lbl {
+    margin-top: 3px; font-size: 10.5px; color: var(--muted); text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+  }
+  .frame-card.active .fc-lbl { color: #fde047; font-weight: 700; }
+  .frame-card .fc-badge {
+    position: absolute; top: 3px; left: 4px; font-size: 9.5px; font-weight: 700;
+    background: rgba(11, 17, 32, 0.8); padding: 1px 4px; border-radius: 4px; color: #cbd5e1;
+  }
+
+  /* Center Canvas Stage */
+  .stage-wrap {
+    display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #070b14;
+  }
+  .stage-bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 7px 12px; background: #0e1628; border-bottom: 1px solid var(--border);
+  }
+  .stage-bar label { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #cbd5e1; cursor: pointer; }
+  .canvas-host {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; user-select: none;
+  }
+  canvas#mainCanvas {
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.6);
+    border: 1px solid #334155; border-radius: 8px;
+    cursor: grab; image-rendering: pixelated;
+  }
+  canvas#mainCanvas.dragging { cursor: grabbing; }
+  .canvas-hint {
+    position: absolute; bottom: 10px; left: 12px; right: 12px; pointer-events: none;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; color: #cbd5e1;
+  }
+  .hint-chip {
+    background: rgba(11, 17, 32, 0.82); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 9px; backdrop-filter: blur(4px);
+  }
+
+  /* Animation bar under canvas */
+  .anim-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 7px 12px; background: #0e1628; border-top: 1px solid var(--border);
+  }
+  .anim-bar .frame-title { font-weight: 700; color: #fde047; margin-right: 4px; }
+
+  /* Right Inspector */
+  .mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: #0a1020; padding: 3px; border-radius: 7px; border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .mode-switch button { border: none; background: transparent; padding: 5px 6px; font-size: 11.5px; }
+  .mode-switch button.active { background: #1d4ed8; color: #fff; font-weight: 600; border-radius: 5px; }
+
+  .layer-list { display: flex; flex-direction: column; gap: 5px; }
+  .layer-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 8px; border-radius: 6px; background: var(--panel2);
+    border: 1.5px solid var(--border); cursor: pointer;
+  }
+  .layer-row.selected { border-color: #38bdf8; background: #172b4d; }
+  .layer-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .layer-name { flex: 1; font-weight: 600; }
+  .layer-sub { font-size: 11px; color: var(--muted); }
+  .layer-btns { display: flex; gap: 3px; }
+  .layer-btns button { padding: 2px 6px; font-size: 11px; }
+
+  .param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .param-box {
+    background: #0b1222; border: 1px solid var(--border); border-radius: 6px; padding: 6px; min-width: 0;
+  }
+  .param-box label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nudge-row { display: flex; align-items: center; gap: 3px; }
+  .nudge-row input[type="number"] { width: 46px; min-width: 0; flex: 1; text-align: center; font-weight: 700; font-size: 12.5px; padding: 3px 4px; }
+  .nudge-row button { padding: 3px 5px; font-size: 11px; flex-shrink: 0; }
+  .range-row { margin-top: 5px; }
+  .range-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+  .info-note {
+    background: #13213c; border: 1px solid #264275; border-radius: 6px;
+    padding: 7px 9px; font-size: 11.5px; line-height: 1.45; color: #bae6fd; margin-bottom: 8px;
+  }
+  .shared-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .shared-tag {
+    background: #0b1222; border: 1px solid #3b82f6; color: #93c5fd;
+    border-radius: 4px; padding: 1px 6px; font-size: 11px; cursor: pointer;
+  }
+  .shared-tag:hover { background: #1d4ed8; color: #fff; }
+
+  .sprite-preview-box {
+    display: flex; align-items: center; gap: 10px;
+    background: #0b1222; border: 1px solid var(--border); border-radius: 6px; padding: 8px;
+  }
+  .sprite-thumb {
+    width: 64px; height: 64px; background: #1a243d; border: 1px solid var(--border); border-radius: 5px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+  }
+  .sprite-thumb img { max-width: 100%; max-height: 100%; image-rendering: pixelated; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(820px, 92vw); max-height: 86vh; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--panel2); border-bottom: 1px solid var(--border);
+    font-weight: 700;
+  }
+  .modal-body { padding: 12px 14px; overflow: auto; flex: 1; }
+  .modal-body textarea {
+    width: 100%; height: 420px; background: #070b14; color: #a5f3fc;
+    border: 1px solid var(--border); border-radius: 6px; padding: 10px;
+    font-family: Consolas, monospace; font-size: 12px;
+  }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 80;
+    background: #0f172a; border: 1px solid var(--accent); color: #fff;
+    padding: 9px 14px; border-radius: 8px; font-weight: 600;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.55); opacity: 0; transform: translateY(10px);
+    transition: 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP TOOLBAR -->
+  <header class="topbar">
+    <div class="brand">🎨 NRO RES &amp; Part Studio</div>
+    <div class="costume-picker">
+      <select id="costumeSelect" title="Chọn cải trang từ DB / Server"></select>
+    </div>
+    <div class="part-ids-quick" title="Hoặc nhập tay ID Part (Head / Body / Leg)">
+      <span>H:</span><input id="inputHeadId" type="number" min="0" />
+      <span>B:</span><input id="inputBodyId" type="number" min="0" />
+      <span>L:</span><input id="inputLegId" type="number" min="0" />
+      <button id="btnLoadCustomIds">Nạp Part ID</button>
+    </div>
+    <span id="dirtyBadge" class="status-pill">Đã đồng bộ</span>
+    <div class="spacer"></div>
+    <div class="toolbar-actions">
+      <button id="btnReloadServer" title="Tải lại toàn bộ Part & ảnh PNG mới nhất từ Server/DB">🔄 Tải lại Server</button>
+      <button id="btnUndo" title="Hoàn tác (Ctrl+Z)" disabled>↩ Hoàn tác</button>
+      <button id="btnRedo" title="Làm lại (Ctrl+Y)" disabled>↪ Làm lại</button>
+      <button id="btnImportJson">📂 Nhập JSON</button>
+      <input id="fileImportJson" type="file" accept=".json,application/json" hidden />
+      <button id="btnViewJson">👁 Xem JSON</button>
+      <button id="btnExportJson" class="primary">⬇ Xuất file JSON</button>
+      <button id="btnSaveServer" class="success" title="Lưu Part vào game. Khi mảnh dùng chung có nhiều bản chỉnh, ưu tiên dáng đang xem.">💾 Lưu vào Server</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <!-- LEFT: FRAMES LIST & GHOST REFERENCE -->
+    <aside class="sidebar-left">
+      <div class="sec">
+        <div class="sec-title">
+          <span>Bóng mờ đối chiếu (Ghost)</span>
+          <label style="font-weight:400; text-transform:none; cursor:pointer;">
+            <input type="checkbox" id="chkGhost" /> Bật
+          </label>
+        </div>
+        <select id="ghostSelect" style="width:100%; margin-bottom:6px;"></select>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="font-size:11px; color:var(--muted);">Độ mờ:</span>
+          <input id="ghostOpacity" type="range" min="10" max="85" value="35" style="flex:1;" />
+          <span id="ghostOpacityVal" style="font-size:11px; width:32px; text-align:right;">35%</span>
+        </div>
+      </div>
+
+      <div class="sec" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+        <div class="sec-title">
+          <span>Danh sách Frame (<span id="frameCountLabel">24</span>)</span>
+        </div>
+        <div class="frame-filter">
+          <button id="btnShow24" class="active">24 khung chính</button>
+          <button id="btnShow33">Đủ 33 khung</button>
+        </div>
+        <div id="framesGrid" class="frames-grid"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER: INTERACTIVE WYSIWYG STAGE -->
+    <main class="stage-wrap">
+      <div class="stage-bar">
+        <label>Nền:
+          <select id="bgMode">
+            <option value="nro">Trời &amp; Cỏ NRO</option>
+            <option value="checker">Caro trong suốt</option>
+            <option value="dark">Tối (Dark Studio)</option>
+          </select>
+        </label>
+        <label>Phóng đại:
+          <select id="zoomScale">
+            <option value="1">1x (x4 gốc)</option>
+            <option value="1.5">1.5x</option>
+            <option value="2" selected>2x (Rõ nét)</option>
+            <option value="3">3x (Soi pixel)</option>
+            <option value="4">4x</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="chkFlip" /> Quay trái (dir = -1)</label>
+        <label><input type="checkbox" id="chkBoxes" checked /> Hiện khung &amp; tâm</label>
+        <label><input type="checkbox" id="chkGrid" /> Hiện lưới căn 1px</label>
+      </div>
+
+      <div class="canvas-host" id="canvasHost">
+        <canvas id="mainCanvas" width="760" height="540"></canvas>
+        <div class="canvas-hint">
+          <div class="hint-chip">👆 Click trực tiếp vào <b>Đầu / Thân / Chân</b> trên ảnh để chọn • Kéo chuột để dời vị trí • Phím mũi tên <b>↑↓←→</b> chỉnh ±1 (<b>Shift</b> ±4)</div>
+          <div class="hint-chip" id="cursorCoords">Chọn 1 bộ phận để chỉnh</div>
+        </div>
+      </div>
+
+      <div class="anim-bar">
+        <span class="frame-title" id="currentFrameTitle">cf=0: Đứng chờ 1</span>
+        <div class="spacer"></div>
+        <select id="animPreset">
+          <option value="idle">Animation: Đứng thở (0,1)</option>
+          <option value="run">Animation: Chạy (3..6)</option>
+          <option value="attack">Animation: Đấm đá (9..21)</option>
+          <option value="all24">Animation: Toàn bộ 0..23</option>
+        </select>
+        <button id="btnPlayAnim">▶ Chạy thử</button>
+        <label style="font-size:12px;">FPS: <input id="animFps" type="number" min="1" max="24" value="6" style="width:46px;" /></label>
+      </div>
+    </main>
+
+    <!-- RIGHT: LAYER ORDER, COORDINATES & SPRITE INSPECTOR -->
+    <aside class="sidebar-right">
+      <!-- 1. Layer Panel -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>1. Layer (Thứ tự vẽ — trên vẽ đè dưới)</span>
+          <button id="btnResetLayer" title="Trả thứ tự vẽ về chuẩn NRO: Thân → Chân → Đầu" style="padding:2px 6px; font-size:11px;">Mặc định NRO</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:11.5px;">
+          <span style="color:var(--muted);">Áp dụng chỉnh Layer cho:</span>
+          <label><input type="checkbox" id="chkLayerPerFrame" checked /> Riêng frame <b id="lblLayerCf">cf=0</b></label>
+        </div>
+        <div id="layerList" class="layer-list"></div>
+      </div>
+
+      <!-- 2. Selected Part Position Inspector -->
+      <div class="sec">
+        <div class="sec-title">
+          <span id="selectedPartTitle">2. Thông số: Đầu (Head)</span>
+          <button id="btnResetFrameOffsets" style="padding:2px 6px; font-size:11px;">Hoàn gốc</button>
+        </div>
+
+        <div class="mode-switch" title="Chọn cách kéo/sửa toạ độ">
+          <button id="modeSharedBtn" class="active">Sửa Part gốc (pi.dx, pi.dy)</button>
+          <button id="modePerCfBtn">Chỉnh riêng Frame cf</button>
+        </div>
+
+        <div id="sharedWarning" class="info-note"></div>
+
+        <!-- Active Coordinate Controls -->
+        <div class="param-grid">
+          <div class="param-box">
+            <label id="lblDx">Vị trí ngang (pi.dx)</label>
+            <div class="nudge-row">
+              <button data-nudge="dx:-4">-4</button>
+              <button data-nudge="dx:-1">-1</button>
+              <input id="numDx" type="number" min="-128" max="127" value="0" />
+              <button data-nudge="dx:1">+1</button>
+              <button data-nudge="dx:4">+4</button>
+            </div>
+            <div class="range-row"><input id="rngDx" type="range" min="-64" max="64" value="0" /></div>
+          </div>
+
+          <div class="param-box">
+            <label id="lblDy">Vị trí dọc (pi.dy)</label>
+            <div class="nudge-row">
+              <button data-nudge="dy:-4">-4</button>
+              <button data-nudge="dy:-1">-1</button>
+              <input id="numDy" type="number" min="-128" max="127" value="0" />
+              <button data-nudge="dy:1">+1</button>
+              <button data-nudge="dy:4">+4</button>
+            </div>
+            <div class="range-row"><input id="rngDy" type="range" min="-64" max="64" value="0" /></div>
+          </div>
+        </div>
+
+        <div style="font-size:11.5px; color:var(--muted); background:#0a1020; border:1px solid var(--border); border-radius:6px; padding:6px 8px;">
+          <div><b>Toạ độ tổng trên khung cf=<span id="dbgCf">0</span>:</b></div>
+          <div id="dbgFormula" style="color:#a5f3fc; font-family:Consolas,monospace; margin-top:2px;">-</div>
+        </div>
+      </div>
+
+      <!-- 3. Sprite / Icon Replacement -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>3. Mảnh ảnh &amp; Index Slot</span>
+        </div>
+        <div class="sprite-preview-box">
+          <div class="sprite-thumb"><img id="selectedSpriteImg" alt="sprite" /></div>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <label style="font-size:11px; color:var(--muted);">Slot Index:</label>
+              <select id="selSlotIdx" style="flex:1;" title="Khi lưu, mảnh này được áp vào slot gốc mà game dùng cho khung hiện tại"></select>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <label style="font-size:11px; color:var(--muted);">Icon ID:</label>
+              <input id="numIconId" type="number" style="width:74px;" />
+              <button id="btnApplyIconId" style="padding:3px 7px;">Đổi ID</button>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button id="btnUploadPng" style="flex:1;" title="Ghi ngay ảnh mới vào Icon ID hiện tại ở cả x1–x4">📷 Tải ảnh PNG thay mảnh này</button>
+              <input id="fileUploadPng" type="file" accept="image/png,image/*" hidden />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- JSON INSPECT MODAL -->
+<div id="jsonModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <span>📄 Xem trước dữ liệu JSON xuất ra</span>
+      <div style="display:flex; gap:6px;">
+        <button id="btnCopyJson" class="primary">📋 Copy JSON</button>
+        <button id="btnDownloadJsonModal" class="success">⬇ Tải file .json</button>
+        <button id="btnCloseJson">✖ Đóng</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <textarea id="jsonPreviewText" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const DEFAULT_LAYER_ORDER = ["head", "leg", "body"]; // draw order: index 0 = bottom, index 2 = top
+const SLOT_META = {
+  head: { idx: 0, label: "Đầu (Head)", color: "#38bdf8", partType: 0 },
+  leg:  { idx: 1, label: "Chân (Leg)", color: "#a855f7", partType: 2 },
+  body: { idx: 2, label: "Thân (Body)", color: "#f59e0b", partType: 1 },
+};
+
+const app = {
+  costumes: [],
+  parts: {},        // original deep copy keyed by string id
+  workParts: {},    // edited parts keyed by string id
+  charInfo: [],
+  frameNames: [],
+  currentCostume: null,
+  activeIds: { head: 2317, body: 2318, leg: 2319 },
+  ghostIds:  { head: 2287, body: 2276, leg: 2277 },
+  cf: 0,
+  showAll33: false,
+  selectedSlot: "head",
+  editMode: "shared", // "shared" -> part.data[pi_idx], "per_cf" -> cfOverrides[cf][slot]
+  cfOverrides: {},    // cf -> { layerOrder?: [...], offsets?: { head:{dx,dy}, body:{dx,dy}, leg:{dx,dy} }, imgIdx?: { head:n, ... } }
+  hiddenSlots: { head: false, body: false, leg: false },
+  lockedSlots: { head: false, body: false, leg: false },
+  dirty: false,
+  undoStack: [],
+  redoStack: [],
+  cacheBust: Date.now(),
+  imgCache: new Map(), // iconId -> { img, loaded, alphaCanvas, w, h }
+  hitBoxes: [],        // rendered boxes on mainCanvas top-to-bottom for hit test
+  drag: null,
+  animTimer: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const mainCanvas = $("mainCanvas");
+const ctx = mainCanvas.getContext("2d");
+
+function showToast(msg, isErr = false) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.borderColor = isErr ? "var(--danger)" : "var(--good)";
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function deepClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+function markDirty(val = true) {
+  app.dirty = val;
+  const b = $("dirtyBadge");
+  b.textContent = val ? "● Chưa lưu vào game" : "✓ Đã đồng bộ";
+  b.classList.toggle("dirty", val);
+}
+
+function snapshotState() {
+  const pIds = [app.activeIds.head, app.activeIds.body, app.activeIds.leg];
+  const snapParts = {};
+  for (const id of pIds) {
+    if (app.workParts[id]) snapParts[id] = deepClone(app.workParts[id]);
+  }
+  return {
+    activeIds: deepClone(app.activeIds),
+    parts: snapParts,
+    cfOverrides: deepClone(app.cfOverrides),
+  };
+}
+
+function pushUndo() {
+  app.undoStack.push(snapshotState());
+  if (app.undoStack.length > 80) app.undoStack.shift();
+  app.redoStack = [];
+  updateUndoButtons();
+}
+
+function restoreSnapshot(snap) {
+  app.activeIds = deepClone(snap.activeIds);
+  for (const [id, p] of Object.entries(snap.parts)) {
+    app.workParts[id] = deepClone(p);
+  }
+  app.cfOverrides = deepClone(snap.cfOverrides);
+  markDirty(true);
+  syncInputsFromState();
+  scheduleRenderAll();
+}
+
+function updateUndoButtons() {
+  $("btnUndo").disabled = app.undoStack.length === 0;
+  $("btnRedo").disabled = app.redoStack.length === 0;
+}
+
+function getIconRecord(iconId, bustCache = false) {
+  if (!iconId || iconId <= 0 || iconId === 2955) return null;
+  const key = String(iconId);
+  if (!app.imgCache.has(key) || bustCache) {
+    const rec = { iconId, loaded: false, img: new Image(), alphaData: null, w: 0, h: 0 };
+    rec.img.onload = () => {
+      rec.loaded = true;
+      rec.w = rec.img.naturalWidth;
+      rec.h = rec.img.naturalHeight;
+      // Extract pixel alpha buffer once for crisp alpha hit-testing
+      const c = document.createElement("canvas");
+      c.width = rec.w; c.height = rec.h;
+      const g = c.getContext("2d");
+      g.drawImage(rec.img, 0, 0);
+      rec.alphaData = g.getImageData(0, 0, rec.w, rec.h).data;
+      scheduleRenderAll();
+      if (getCurrentIconId() === iconId) updateSpritePreviewBox();
+    };
+    rec.img.src = `/api/icon/${iconId}.png?zoom=4&v=${bustCache ? Date.now() : app.cacheBust}`;
+    app.imgCache.set(key, rec);
+  }
+  return app.imgCache.get(key);
+}
+
+function getLayerOrder(cf) {
+  const ov = app.cfOverrides[cf];
+  return (ov && Array.isArray(ov.layerOrder) && ov.layerOrder.length === 3)
+    ? ov.layerOrder
+    : DEFAULT_LAYER_ORDER;
+}
+
+function getSlotBoneAndPart(partsMap, ids, cf, slotName, overridesMap = null) {
+  const meta = SLOT_META[slotName];
+  const frame = app.charInfo[cf] || app.charInfo[0];
+  const bone = frame[meta.idx] || [0, 0, 0];
+  const partObj = partsMap[String(ids[slotName])];
+  if (!partObj || !Array.isArray(partObj.data)) return null;
+
+  const ov = overridesMap ? overridesMap[cf] : null;
+  const rawIdx = (ov && ov.imgIdx && ov.imgIdx[slotName] !== undefined)
+    ? ov.imgIdx[slotName]
+    : Math.max(0, bone[0]);
+  const piIdx = Math.min(rawIdx, partObj.data.length - 1);
+  const pi = partObj.data[piIdx] || [2955, 0, 0];
+  const extra = (ov && ov.offsets && ov.offsets[slotName]) ? ov.offsets[slotName] : { dx: 0, dy: 0 };
+
+  return {
+    slotName,
+    partId: ids[slotName],
+    partObj,
+    piIdx,
+    iconId: pi[0],
+    piDx: pi[1],
+    piDy: pi[2],
+    boneFx: bone[1],
+    boneFy: bone[2],
+    cfDx: extra.dx || 0,
+    cfDy: extra.dy || 0,
+    totalX1: bone[1] + pi[1] + (extra.dx || 0),
+    totalY1: -bone[2] + pi[2] + (extra.dy || 0),
+  };
+}
+
+function drawCharacterToCanvas(targetCtx, width, height, options) {
+  const {
+    partsMap, ids, cf, baseX, baseY, scaleFactor,
+    flip, bgMode, showBoxes, showGrid, ghost, layerOrder, overridesMap, hiddenMap, selectedSlot
+  } = options;
+
+  // 1. Background
+  if (bgMode === "nro") {
+    const grassY = Math.round(baseY + 2 * scaleFactor);
+    const skyGrad = targetCtx.createLinearGradient(0, 0, 0, grassY);
+    skyGrad.addColorStop(0, "#2498ea");
+    skyGrad.addColorStop(1, "#79ccf8");
+    targetCtx.fillStyle = skyGrad;
+    targetCtx.fillRect(0, 0, width, grassY);
+    targetCtx.fillStyle = "#52a830";
+    targetCtx.fillRect(0, grassY, width, height - grassY);
+    targetCtx.fillStyle = "#80cc46";
+    targetCtx.fillRect(0, grassY, width, Math.max(4, Math.round(2.5 * scaleFactor)));
+    // Soft shadow under feet
+    targetCtx.fillStyle = "rgba(18, 52, 14, 0.42)";
+    targetCtx.beginPath();
+    targetCtx.ellipse(baseX, baseY - 2, 11 * scaleFactor, 3 * scaleFactor, 0, 0, Math.PI * 2);
+    targetCtx.fill();
+  } else if (bgMode === "checker") {
+    const sz = 16;
+    for (let y = 0; y < height; y += sz) {
+      for (let x = 0; x < width; x += sz) {
+        targetCtx.fillStyle = (((x / sz + y / sz) | 0) % 2 === 0) ? "#1e293b" : "#0f172a";
+        targetCtx.fillRect(x, y, sz, sz);
+      }
+    }
+  } else {
+    targetCtx.fillStyle = "#0b1120";
+    targetCtx.fillRect(0, 0, width, height);
+  }
+
+  if (showGrid && scaleFactor >= 4) {
+    targetCtx.save();
+    targetCtx.strokeStyle = "rgba(255,255,255,0.10)";
+    targetCtx.lineWidth = 1;
+    for (let x = baseX % scaleFactor; x < width; x += scaleFactor) {
+      targetCtx.beginPath(); targetCtx.moveTo(x, 0); targetCtx.lineTo(x, height); targetCtx.stroke();
+    }
+    for (let y = baseY % scaleFactor; y < height; y += scaleFactor) {
+      targetCtx.beginPath(); targetCtx.moveTo(0, y); targetCtx.lineTo(width, y); targetCtx.stroke();
+    }
+    targetCtx.restore();
+  }
+
+  // Helper to draw 1 complete character set
+  const drawSet = (setParts, setIds, setOrder, setOv, alpha, collectHits) => {
+    targetCtx.save();
+    targetCtx.globalAlpha = alpha;
+    targetCtx.imageSmoothingEnabled = false;
+    const hitList = [];
+
+    for (const slotName of setOrder) {
+      if (hiddenMap && hiddenMap[slotName]) continue;
+      const info = getSlotBoneAndPart(setParts, setIds, cf, slotName, setOv);
+      if (!info || info.iconId <= 0 || info.iconId === 2955) continue;
+      const rec = getIconRecord(info.iconId);
+      if (!rec || !rec.loaded) continue;
+
+      // x4 sprite pixel size -> 1 logical x1 unit = 4 x4 pixels; scaleFactor maps x1 logical -> canvas px
+      // Notice scaleFactor = 4 * viewZoom (e.g. viewZoom=2 => 8px per x1 unit => rec.w * 2)
+      const imgZoomRatio = scaleFactor / 4;
+      const drawW = rec.w * imgZoomRatio;
+      const drawH = rec.h * imgZoomRatio;
+      const dxPx = info.totalX1 * scaleFactor;
+      const dyPx = info.totalY1 * scaleFactor;
+
+      let screenX, screenY;
+      screenY = baseY + dyPx;
+      if (!flip) {
+        screenX = baseX + dxPx;
+        targetCtx.drawImage(rec.img, screenX, screenY, drawW, drawH);
+      } else {
+        screenX = baseX - dxPx - drawW;
+        targetCtx.save();
+        targetCtx.translate(screenX + drawW, screenY);
+        targetCtx.scale(-1, 1);
+        targetCtx.drawImage(rec.img, 0, 0, drawW, drawH);
+        targetCtx.restore();
+      }
+
+      if (collectHits) {
+        hitList.push({
+          slotName, rec, info,
+          x: screenX, y: screenY, w: drawW, h: drawH, flip,
+        });
+      }
+    }
+    targetCtx.restore();
+    return hitList;
+  };
+
+  // 2. Optional Ghost reference underneath
+  if (ghost && ghost.enabled) {
+    drawSet(app.workParts, ghost.ids, DEFAULT_LAYER_ORDER, null, ghost.opacity, false);
+  }
+
+  // 3. Active character
+  const hits = drawSet(partsMap, ids, layerOrder, overridesMap, 1.0, !!showBoxes || options.collectHits);
+
+  // 4. Crosshair & Selection Bounding Boxes
+  if (showBoxes) {
+    // Foot origin crosshair
+    targetCtx.save();
+    targetCtx.strokeStyle = "rgba(255,255,255,0.45)";
+    targetCtx.lineWidth = 1;
+    targetCtx.setLineDash([4, 4]);
+    targetCtx.beginPath();
+    targetCtx.moveTo(baseX, 0); targetCtx.lineTo(baseX, height);
+    targetCtx.moveTo(0, baseY); targetCtx.lineTo(width, baseY);
+    targetCtx.stroke();
+    targetCtx.restore();
+
+    targetCtx.fillStyle = "#fde047";
+    targetCtx.beginPath();
+    targetCtx.arc(baseX, baseY, 4, 0, Math.PI * 2);
+    targetCtx.fill();
+
+    for (const h of hits) {
+      const isSel = h.slotName === selectedSlot;
+      const col = SLOT_META[h.slotName].color;
+      targetCtx.save();
+      targetCtx.strokeStyle = isSel ? "#ffffff" : col;
+      targetCtx.lineWidth = isSel ? 2 : 1;
+      targetCtx.globalAlpha = isSel ? 0.95 : 0.45;
+      if (!isSel) targetCtx.setLineDash([3, 3]);
+      targetCtx.strokeRect(h.x, h.y, h.w, h.h);
+      if (isSel) {
+        targetCtx.strokeStyle = col;
+        targetCtx.lineWidth = 2;
+        targetCtx.setLineDash([5, 3]);
+        targetCtx.strokeRect(h.x - 2, h.y - 2, h.w + 4, h.h + 4);
+      }
+      targetCtx.restore();
+    }
+  }
+  return hits;
+}
+
+let renderQueued = false;
+function scheduleRenderAll() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    renderMainCanvas();
+    renderMiniFrames();
+  });
+}
+
+function renderMainCanvas() {
+  const viewZoom = parseFloat($("zoomScale").value) || 2;
+  const scaleFactor = 4 * viewZoom;
+  const bgMode = $("bgMode").value;
+  const flip = $("chkFlip").checked;
+  const showBoxes = $("chkBoxes").checked;
+  const ghost = {
+    enabled: $("chkGhost").checked,
+    ids: app.ghostIds,
+    opacity: (parseInt($("ghostOpacity").value, 10) || 35) / 100,
+  };
+
+  const w = mainCanvas.width;
+  const h = mainCanvas.height;
+  const baseX = Math.round(w * 0.5);
+  const baseY = Math.round(h * 0.78);
+
+  app.hitBoxes = drawCharacterToCanvas(ctx, w, h, {
+    partsMap: app.workParts,
+    ids: app.activeIds,
+    cf: app.cf,
+    baseX,
+    baseY,
+    scaleFactor,
+    flip,
+    bgMode,
+    showBoxes,
+    showGrid: $("chkGrid").checked,
+    ghost,
+    layerOrder: getLayerOrder(app.cf),
+    overridesMap: app.cfOverrides,
+    hiddenMap: app.hiddenSlots,
+    selectedSlot: app.selectedSlot,
+    collectHits: true,
+  });
+}
+
+function renderMiniFrames() {
+  const cards = document.querySelectorAll(".frame-card");
+  for (const card of cards) {
+    const f = parseInt(card.dataset.cf, 10);
+    const c = card.querySelector("canvas");
+    const cctx = c.getContext("2d");
+    drawCharacterToCanvas(cctx, c.width, c.height, {
+      partsMap: app.workParts,
+      ids: app.activeIds,
+      cf: f,
+      baseX: Math.round(c.width * 0.48),
+      baseY: Math.round(c.height * 0.78),
+      scaleFactor: 1.45,
+      flip: $("chkFlip").checked,
+      bgMode: "nro",
+      showBoxes: false,
+      ghost: null,
+      layerOrder: getLayerOrder(f),
+      overridesMap: app.cfOverrides,
+      hiddenMap: app.hiddenSlots,
+      selectedSlot: null,
+      collectHits: false,
+    });
+  }
+}
+
+function buildFramesGrid() {
+  const grid = $("framesGrid");
+  const count = app.showAll33 ? 33 : 24;
+  $("frameCountLabel").textContent = String(count);
+  grid.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const card = document.createElement("div");
+    card.className = "frame-card" + (i === app.cf ? " active" : "");
+    card.dataset.cf = String(i);
+    card.title = `cf=${i}: ${app.frameNames[i] || ""}`;
+    card.innerHTML = `
+      <span class="fc-badge">${i}</span>
+      <canvas width="88" height="84"></canvas>
+      <div class="fc-lbl">${(app.frameNames[i] || `cf=${i}`).replace(/\s*\([^)]*\)/, "")}</div>
+    `;
+    card.addEventListener("click", () => selectFrame(i));
+    grid.appendChild(card);
+  }
+  highlightSharedFrames();
+  renderMiniFrames();
+}
+
+function selectFrame(cf) {
+  app.cf = cf;
+  try { localStorage.setItem("nro_res_studio_last_cf", String(cf)); } catch (_) {}
+  document.querySelectorAll(".frame-card").forEach(el => {
+    el.classList.toggle("active", parseInt(el.dataset.cf, 10) === cf);
+  });
+  $("currentFrameTitle").textContent = `cf=${cf}: ${app.frameNames[cf] || ""}`;
+  $("lblLayerCf").textContent = `cf=${cf}`;
+  syncInputsFromState();
+  scheduleRenderAll();
+}
+
+function highlightSharedFrames() {
+  const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+  const shared = getSharedCfsForSlot(app.selectedSlot, info ? info.piIdx : -1);
+  document.querySelectorAll(".frame-card").forEach(el => {
+    const f = parseInt(el.dataset.cf, 10);
+    el.classList.toggle("affected", f !== app.cf && shared.includes(f));
+  });
+}
+
+function getSharedCfsForSlot(slotName, piIdx) {
+  const meta = SLOT_META[slotName];
+  const limit = app.showAll33 ? 33 : 24;
+  const list = [];
+  for (let f = 0; f < limit; f++) {
+    const ov = app.cfOverrides[f];
+    const idx = (ov && ov.imgIdx && ov.imgIdx[slotName] !== undefined)
+      ? ov.imgIdx[slotName]
+      : Math.max(0, app.charInfo[f][meta.idx][0]);
+    if (idx === piIdx) list.push(f);
+  }
+  return list;
+}
+
+function renderLayerList() {
+  const listEl = $("layerList");
+  listEl.innerHTML = "";
+  const order = getLayerOrder(app.cf);
+  // Display TOP layer first (reverse of draw order) just like Photoshop/Spine!
+  const displayOrder = [...order].reverse();
+  displayOrder.forEach((slotName, dispIdx) => {
+    const drawIdx = order.length - 1 - dispIdx;
+    const meta = SLOT_META[slotName];
+    const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, slotName, app.cfOverrides);
+    const row = document.createElement("div");
+    row.className = "layer-row" + (app.selectedSlot === slotName ? " selected" : "");
+    row.innerHTML = `
+      <span class="layer-dot" style="background:${meta.color}"></span>
+      <div style="flex:1; min-width:0;">
+        <div class="layer-name">${meta.label}</div>
+        <div class="layer-sub">Part #${info ? info.partId : "?"} • slot[${info ? info.piIdx : "?"}] • icon #${info ? info.iconId : "?"}</div>
+      </div>
+      <div class="layer-btns">
+        <button data-act="up" ${drawIdx >= 2 ? "disabled" : ""} title="Đưa lên trên (vẽ đè)">▲</button>
+        <button data-act="down" ${drawIdx <= 0 ? "disabled" : ""} title="Đưa xuống dưới">▼</button>
+        <button data-act="eye" title="Ẩn / Hiện">${app.hiddenSlots[slotName] ? "🚫" : "👁"}</button>
+        <button data-act="lock" title="Khóa kéo">${app.lockedSlots[slotName] ? "🔒" : "🔓"}</button>
+      </div>
+    `;
+    row.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button");
+      if (!btn) {
+        selectSlot(slotName);
+        return;
+      }
+      ev.stopPropagation();
+      const act = btn.dataset.act;
+      if (act === "eye") { app.hiddenSlots[slotName] = !app.hiddenSlots[slotName]; renderLayerList(); scheduleRenderAll(); }
+      else if (act === "lock") { app.lockedSlots[slotName] = !app.lockedSlots[slotName]; renderLayerList(); }
+      else if (act === "up" || act === "down") { moveLayer(slotName, act === "up" ? 1 : -1); }
+    });
+    listEl.appendChild(row);
+  });
+}
+
+function moveLayer(slotName, delta) {
+  pushUndo();
+  const perFrame = $("chkLayerPerFrame").checked;
+  const targets = perFrame ? [app.cf] : Array.from({ length: 33 }, (_, i) => i);
+  const current = [...getLayerOrder(app.cf)];
+  const idx = current.indexOf(slotName);
+  const nextIdx = idx + delta;
+  if (idx < 0 || nextIdx < 0 || nextIdx > 2) return;
+  [current[idx], current[nextIdx]] = [current[nextIdx], current[idx]];
+  for (const f of targets) {
+    app.cfOverrides[f] = app.cfOverrides[f] || {};
+    app.cfOverrides[f].layerOrder = [...current];
+  }
+  markDirty(true);
+  renderLayerList();
+  scheduleRenderAll();
+}
+
+function selectSlot(slotName) {
+  app.selectedSlot = slotName;
+  syncInputsFromState();
+  scheduleRenderAll();
+}
+
+function getCurrentIconId() {
+  const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+  return info ? info.iconId : 0;
+}
+
+function updateSpritePreviewBox() {
+  const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+  if (!info) return;
+  const sel = $("selSlotIdx");
+  sel.innerHTML = "";
+  info.partObj.data.forEach((entry, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = `idx ${idx} → icon #${entry[0]} (${entry[1]}, ${entry[2]})`;
+    if (idx === info.piIdx) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  $("numIconId").value = info.iconId;
+  const rec = getIconRecord(info.iconId);
+  $("selectedSpriteImg").src = rec ? rec.img.src : `/api/icon/${info.iconId}.png?zoom=4`;
+}
+
+function syncInputsFromState() {
+  $("inputHeadId").value = app.activeIds.head;
+  $("inputBodyId").value = app.activeIds.body;
+  $("inputLegId").value = app.activeIds.leg;
+  renderLayerList();
+  highlightSharedFrames();
+
+  const meta = SLOT_META[app.selectedSlot];
+  $("selectedPartTitle").textContent = `2. Thông số: ${meta.label}`;
+  const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+  if (!info) return;
+
+  const isShared = app.editMode === "shared";
+  $("modeSharedBtn").classList.toggle("active", isShared);
+  $("modePerCfBtn").classList.toggle("active", !isShared);
+  $("lblDx").textContent = isShared ? `Part dx (part[${info.partId}][${info.piIdx}])` : `Riêng cf=${app.cf} (cf_dx)`;
+  $("lblDy").textContent = isShared ? `Part dy (part[${info.partId}][${info.piIdx}])` : `Riêng cf=${app.cf} (cf_dy)`;
+
+  const curDx = isShared ? info.piDx : info.cfDx;
+  const curDy = isShared ? info.piDy : info.cfDy;
+  $("numDx").value = curDx; $("rngDx").value = Math.max(-64, Math.min(64, curDx));
+  $("numDy").value = curDy; $("rngDy").value = Math.max(-64, Math.min(64, curDy));
+
+  const sharedCfs = getSharedCfsForSlot(app.selectedSlot, info.piIdx);
+  const noteEl = $("sharedWarning");
+  if (isShared) {
+    noteEl.innerHTML = `
+      <b>Đang sửa dữ liệu Part gốc (lưu thẳng vào game được):</b><br>
+      Slot <code>${app.selectedSlot}[${info.piIdx}]</code> dùng chung ở <b>${sharedCfs.length}</b> khung:
+      <div class="shared-tags">${sharedCfs.map(f => `<span class="shared-tag" data-jump="${f}">cf=${f}</span>`).join("")}</div>
+    `;
+  } else {
+    noteEl.innerHTML = `
+      <b>Đang chỉnh tinh cho RIÊNG khung <code>cf=${app.cf}</code></b> (không ảnh hưởng các khung dùng chung khác — dùng để căn chuẩn riêng &amp; xuất JSON).
+    `;
+  }
+  noteEl.querySelectorAll("[data-jump]").forEach(el => {
+    el.addEventListener("click", () => selectFrame(parseInt(el.dataset.jump, 10)));
+  });
+
+  $("dbgCf").textContent = String(app.cf);
+  $("dbgFormula").textContent =
+    `x1 = bone(${info.boneFx}) + pi(${info.piDx}) + cf(${info.cfDx}) = ${info.totalX1}  |  ` +
+    `y1 = -bone(${info.boneFy}) + pi(${info.piDy}) + cf(${info.cfDy}) = ${info.totalY1}`;
+
+  updateSpritePreviewBox();
+}
+
+function setCoordValues(dx, dy, pushHistory = true) {
+  if (pushHistory) pushUndo();
+  const clamp = (v) => Math.max(-128, Math.min(127, Math.round(v)));
+  dx = clamp(dx); dy = clamp(dy);
+  const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+  if (!info) return;
+
+  if (app.editMode === "shared") {
+    info.partObj.data[info.piIdx][1] = dx;
+    info.partObj.data[info.piIdx][2] = dy;
+  } else {
+    app.cfOverrides[app.cf] = app.cfOverrides[app.cf] || {};
+    app.cfOverrides[app.cf].offsets = app.cfOverrides[app.cf].offsets || {};
+    app.cfOverrides[app.cf].offsets[app.selectedSlot] = { dx, dy };
+  }
+  markDirty(true);
+  syncInputsFromState();
+  scheduleRenderAll();
+}
+
+function nudgeCoords(ddx, ddy, pushHistory = true) {
+  const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+  if (!info) return;
+  const curDx = app.editMode === "shared" ? info.piDx : info.cfDx;
+  const curDy = app.editMode === "shared" ? info.piDy : info.cfDy;
+  setCoordValues(curDx + ddx, curDy + ddy, pushHistory);
+}
+
+// Mouse Hit-Test & Drag on Canvas
+function hitTestCanvas(mx, my) {
+  // Check top-to-bottom (last drawn in app.hitBoxes is on top!)
+  for (let i = app.hitBoxes.length - 1; i >= 0; i--) {
+    const h = app.hitBoxes[i];
+    if (app.hiddenSlots[h.slotName]) continue;
+    if (mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h) {
+      if (h.rec && h.rec.alphaData) {
+        const localX = (mx - h.x) / h.w;
+        const imgX = Math.floor((h.flip ? (1 - localX) : localX) * h.rec.w);
+        const imgY = Math.floor(((my - h.y) / h.h) * h.rec.h);
+        const ix = Math.max(0, Math.min(h.rec.w - 1, imgX));
+        const iy = Math.max(0, Math.min(h.rec.h - 1, imgY));
+        const alpha = h.rec.alphaData[(iy * h.rec.w + ix) * 4 + 3];
+        if (alpha > 15) return h.slotName;
+      } else {
+        return h.slotName;
+      }
+    }
+  }
+  // Fallback bounding-box hit if user clicked slightly near thin outline
+  for (let i = app.hitBoxes.length - 1; i >= 0; i--) {
+    const h = app.hitBoxes[i];
+    if (!app.hiddenSlots[h.slotName] && mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h) {
+      return h.slotName;
+    }
+  }
+  return null;
+}
+
+mainCanvas.addEventListener("mousedown", (ev) => {
+  const rect = mainCanvas.getBoundingClientRect();
+  const mx = (ev.clientX - rect.left) * (mainCanvas.width / rect.width);
+  const my = (ev.clientY - rect.top) * (mainCanvas.height / rect.height);
+  const hitSlot = hitTestCanvas(mx, my);
+  if (hitSlot) {
+    selectSlot(hitSlot);
+    if (app.lockedSlots[hitSlot]) {
+      showToast(`Lớp ${SLOT_META[hitSlot].label} đang bị khóa kéo!`, true);
+      return;
+    }
+    const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, hitSlot, app.cfOverrides);
+    const startDx = app.editMode === "shared" ? info.piDx : info.cfDx;
+    const startDy = app.editMode === "shared" ? info.piDy : info.cfDy;
+    pushUndo();
+    app.drag = { slot: hitSlot, startMouseX: mx, startMouseY: my, startDx, startDy, moved: false };
+    mainCanvas.classList.add("dragging");
+  }
+});
+
+window.addEventListener("mousemove", (ev) => {
+  const rect = mainCanvas.getBoundingClientRect();
+  const mx = (ev.clientX - rect.left) * (mainCanvas.width / rect.width);
+  const my = (ev.clientY - rect.top) * (mainCanvas.height / rect.height);
+  if (!app.drag) {
+    if (ev.target === mainCanvas) {
+      const hover = hitTestCanvas(mx, my);
+      mainCanvas.style.cursor = hover ? "grab" : "default";
+    }
+    return;
+  }
+  const viewZoom = parseFloat($("zoomScale").value) || 2;
+  const scaleFactor = 4 * viewZoom;
+  const flipSign = $("chkFlip").checked ? -1 : 1;
+  const ddx = Math.round(((mx - app.drag.startMouseX) / scaleFactor) * flipSign);
+  const ddy = Math.round((my - app.drag.startMouseY) / scaleFactor);
+  if (ddx !== 0 || ddy !== 0) app.drag.moved = true;
+  setCoordValues(app.drag.startDx + ddx, app.drag.startDy + ddy, false);
+  $("cursorCoords").textContent = `${SLOT_META[app.drag.slot].label}: dx=${app.drag.startDx + ddx}, dy=${app.drag.startDy + ddy}`;
+});
+
+window.addEventListener("mouseup", () => {
+  if (app.drag) {
+    if (!app.drag.moved) {
+      app.undoStack.pop();
+      updateUndoButtons();
+    }
+    app.drag = null;
+    mainCanvas.classList.remove("dragging");
+  }
+});
+
+// Keyboard shortcuts
+window.addEventListener("keydown", (ev) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+  const step = ev.shiftKey ? 4 : 1;
+  if (ev.key === "ArrowLeft") { ev.preventDefault(); nudgeCoords(-step, 0); }
+  else if (ev.key === "ArrowRight") { ev.preventDefault(); nudgeCoords(step, 0); }
+  else if (ev.key === "ArrowUp") { ev.preventDefault(); nudgeCoords(0, -step); }
+  else if (ev.key === "ArrowDown") { ev.preventDefault(); nudgeCoords(0, step); }
+  else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
+    ev.preventDefault();
+    if (app.undoStack.length) {
+      app.redoStack.push(snapshotState());
+      restoreSnapshot(app.undoStack.pop());
+      updateUndoButtons();
+    }
+  } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "y") {
+    ev.preventDefault();
+    if (app.redoStack.length) {
+      app.undoStack.push(snapshotState());
+      restoreSnapshot(app.redoStack.pop());
+      updateUndoButtons();
+    }
+  } else if (ev.key === " ") {
+    ev.preventDefault();
+    $("btnPlayAnim").click();
+  }
+});
+
+// Build complete exportable JSON project
+function buildExportJsonObject() {
+  const c = app.currentCostume || {};
+  const hp = app.workParts[String(app.activeIds.head)];
+  const bp = app.workParts[String(app.activeIds.body)];
+  const lp = app.workParts[String(app.activeIds.leg)];
+
+  const framesObj = {};
+  for (let f = 0; f < 33; f++) {
+    const order = getLayerOrder(f);
+    const ov = app.cfOverrides[f] || {};
+    const resolved = {};
+    for (const s of order) {
+      const info = getSlotBoneAndPart(app.workParts, app.activeIds, f, s, app.cfOverrides);
+      if (info) {
+        resolved[s] = {
+          icon_id: info.iconId,
+          img_idx: info.piIdx,
+          pi_dx: info.piDx,
+          pi_dy: info.piDy,
+          cf_dx: info.cfDx,
+          cf_dy: info.cfDy,
+          total_x1: info.totalX1,
+          total_y1: info.totalY1,
+        };
+      }
+    }
+    framesObj[String(f)] = {
+      name: app.frameNames[f] || `cf=${f}`,
+      layer_order: order,
+      cf_offsets: ov.offsets || { head: { dx: 0, dy: 0 }, body: { dx: 0, dy: 0 }, leg: { dx: 0, dy: 0 } },
+      img_idx_overrides: ov.imgIdx || {},
+      resolved,
+    };
+  }
+
+  return {
+    format: "nro_res_studio_v1",
+    exported_at: new Date().toISOString(),
+    costume: {
+      item_id: c.item_id ?? null,
+      name: c.name || `Custom (${app.activeIds.head}/${app.activeIds.body}/${app.activeIds.leg})`,
+      icon_id: c.icon_id ?? null,
+      avatar_id: c.avatar_id ?? null,
+      head: app.activeIds.head,
+      body: app.activeIds.body,
+      leg: app.activeIds.leg,
+    },
+    parts: {
+      head: hp ? { _id: hp._id, type: hp.type, data: hp.data } : null,
+      body: bp ? { _id: bp._id, type: bp.type, data: bp.data } : null,
+      leg:  lp ? { _id: lp._id, type: lp.type, data: lp.data } : null,
+    },
+    part_offsets: {
+      "0": hp ? hp.data : [],
+      "1": lp ? lp.data : [],
+      "2": bp ? bp.data : [],
+    },
+    frames: framesObj,
+  };
+}
+
+function downloadExportJson() {
+  const payload = buildExportJsonObject();
+  const slug = (payload.costume.name || "costume").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const fname = `${slug}_${payload.costume.item_id || app.activeIds.head}_res.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`Đã xuất file ${fname}`);
+}
+
+function importJsonObject(obj) {
+  pushUndo();
+  if (obj.format === "nro_res_studio_v1" && obj.parts) {
+    if (obj.costume) {
+      app.activeIds = {
+        head: Number(obj.costume.head),
+        body: Number(obj.costume.body),
+        leg:  Number(obj.costume.leg),
+      };
+    }
+    for (const key of ["head", "body", "leg"]) {
+      const p = obj.parts[key];
+      if (p && Array.isArray(p.data)) {
+        const pid = p._id ?? app.activeIds[key];
+        app.workParts[String(pid)] = { _id: pid, type: p.type, data: deepClone(p.data) };
+      }
+    }
+    if (obj.frames) {
+      app.cfOverrides = {};
+      for (const [cfStr, fObj] of Object.entries(obj.frames)) {
+        app.cfOverrides[Number(cfStr)] = {
+          layerOrder: fObj.layer_order || [...DEFAULT_LAYER_ORDER],
+          offsets: fObj.cf_offsets || {},
+          imgIdx: fObj.img_idx_overrides || {},
+        };
+      }
+    }
+  } else if (obj["0"] && obj["1"] && obj["2"]) {
+    // Compatible with `part_offsets.json` format too!
+    const applySlot = (pid, rows) => {
+      const target = app.workParts[String(pid)];
+      if (!target) return;
+      rows.forEach((r, idx) => {
+        if (idx < target.data.length && r && r[0] !== null) {
+          target.data[idx][1] = Number(r[1]);
+          target.data[idx][2] = Number(r[2]);
+        }
+      });
+    };
+    applySlot(app.activeIds.head, obj["0"]);
+    applySlot(app.activeIds.leg, obj["1"]);
+    applySlot(app.activeIds.body, obj["2"]);
+  } else {
+    throw new Error("Định dạng JSON không khớp nro_res_studio_v1 hoặc part_offsets.json");
+  }
+  markDirty(true);
+  syncInputsFromState();
+  scheduleRenderAll();
+}
+
+function loadCostume(c) {
+  app.currentCostume = c;
+  app.activeIds = { head: Number(c.head), body: Number(c.body), leg: Number(c.leg) };
+  try {
+    if (c.item_id !== null && c.item_id !== undefined) {
+      localStorage.setItem("nro_res_studio_last_item_id", String(c.item_id));
+    }
+  } catch (_) {}
+  app.cfOverrides = {};
+  app.undoStack = []; app.redoStack = [];
+  updateUndoButtons();
+  markDirty(false);
+  syncInputsFromState();
+  scheduleRenderAll();
+}
+
+function prepareServerParts() {
+  const clamp = (v) => Math.max(-128, Math.min(127, Math.round(v)));
+  const payload = {};
+  for (const pid of Object.values(app.activeIds)) {
+    if (app.workParts[pid]) payload[pid] = deepClone(app.workParts[pid]);
+  }
+
+  // The game resolves each animation frame to a fixed slot. Put the visible
+  // sprite and coordinates in that slot, keeping the source rows intact while preparing the save.
+  const patches = new Map();
+  for (const [cfStr, override] of Object.entries(app.cfOverrides)) {
+    const cf = Number(cfStr);
+    if (!override || !app.charInfo[cf]) continue;
+    for (const slot of Object.keys(SLOT_META)) {
+      const source = getSlotBoneAndPart(app.workParts, app.activeIds, cf, slot, app.cfOverrides);
+      const target = getSlotBoneAndPart(app.workParts, app.activeIds, cf, slot);
+      if (!source || !target || (source.piIdx === target.piIdx && !source.cfDx && !source.cfDy)) continue;
+
+      const key = `${target.partId}:${target.piIdx}`;
+      const row = [source.iconId, clamp(source.piDx + source.cfDx), clamp(source.piDy + source.cfDy)];
+      if (!patches.has(key)) patches.set(key, { target, choices: [] });
+      const { choices } = patches.get(key);
+      const existing = choices.find(choice => choice.row.every((value, index) => value === row[index]));
+      if (existing) {
+        existing.frames.push(cf);
+      } else {
+        choices.push({ frames: [cf], row });
+      }
+    }
+  }
+  let sharedSlotsResolved = 0;
+  for (const { target, choices } of patches.values()) {
+    const row = choices.length === 1 ? choices[0].row : sharedSpriteForSave(choices);
+    payload[target.partId].data[target.piIdx] = row;
+    if (choices.length > 1) sharedSlotsResolved++;
+  }
+  return { payload, sharedSlotsResolved };
+}
+
+function sharedSpriteForSave(choices) {
+  const current = choices.find(choice => choice.frames.includes(app.cf));
+  if (current) return current.row;
+
+  // Keep the icon used by the most edited frames, then minimize the position difference.
+  const ranked = choices.map(({ row }) => {
+    const [icon, x, y] = row;
+    let differingIcons = 0;
+    let positionDifference = 0;
+    for (const { frames, row: [otherIcon, otherX, otherY] } of choices) {
+      if (otherIcon !== icon) differingIcons += frames.length;
+      positionDifference += frames.length * (Math.abs(otherX - x) + Math.abs(otherY - y));
+    }
+    return { row, differingIcons, positionDifference };
+  });
+  ranked.sort((a, b) => a.differingIcons - b.differingIcons || a.positionDifference - b.positionDifference);
+  return ranked[0].row;
+}
+
+function bindEvents() {
+  $("costumeSelect").addEventListener("change", (ev) => {
+    const id = Number(ev.target.value);
+    const c = app.costumes.find(x => x.item_id === id);
+    if (c) loadCostume(c);
+  });
+
+  $("ghostSelect").addEventListener("change", (ev) => {
+    const id = Number(ev.target.value);
+    const c = app.costumes.find(x => x.item_id === id);
+    if (c) { app.ghostIds = { head: Number(c.head), body: Number(c.body), leg: Number(c.leg) }; scheduleRenderAll(); }
+  });
+
+  $("btnLoadCustomIds").addEventListener("click", () => {
+    const h = Number($("inputHeadId").value);
+    const b = Number($("inputBodyId").value);
+    const l = Number($("inputLegId").value);
+    if (!app.workParts[h] || !app.workParts[b] || !app.workParts[l]) {
+      showToast("Part ID không tồn tại trong update_data/part!", true);
+      return;
+    }
+    loadCostume({ item_id: null, name: `Part ${h}/${b}/${l}`, head: h, body: b, leg: l });
+  });
+
+  ["chkGhost", "chkFlip", "chkBoxes", "chkGrid", "bgMode", "zoomScale"].forEach(id => {
+    $(id).addEventListener("change", scheduleRenderAll);
+  });
+  $("ghostOpacity").addEventListener("input", () => {
+    $("ghostOpacityVal").textContent = $("ghostOpacity").value + "%";
+    scheduleRenderAll();
+  });
+
+  $("btnShow24").addEventListener("click", () => {
+    app.showAll33 = false;
+    $("btnShow24").classList.add("active"); $("btnShow33").classList.remove("active");
+    if (app.cf > 23) app.cf = 0;
+    buildFramesGrid(); selectFrame(app.cf);
+  });
+  $("btnShow33").addEventListener("click", () => {
+    app.showAll33 = true;
+    $("btnShow33").classList.add("active"); $("btnShow24").classList.remove("active");
+    buildFramesGrid(); selectFrame(app.cf);
+  });
+
+  $("modeSharedBtn").addEventListener("click", () => { app.editMode = "shared"; syncInputsFromState(); });
+  $("modePerCfBtn").addEventListener("click", () => { app.editMode = "per_cf"; syncInputsFromState(); });
+
+  document.querySelectorAll("[data-nudge]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [axis, amt] = btn.dataset.nudge.split(":");
+      const n = Number(amt);
+      nudgeCoords(axis === "dx" ? n : 0, axis === "dy" ? n : 0);
+    });
+  });
+
+  const applyInputCoord = () => {
+    const dx = Number($("numDx").value) || 0;
+    const dy = Number($("numDy").value) || 0;
+    setCoordValues(dx, dy, true);
+  };
+  $("numDx").addEventListener("change", applyInputCoord);
+  $("numDy").addEventListener("change", applyInputCoord);
+  $("rngDx").addEventListener("input", () => {
+    setCoordValues(Number($("rngDx").value), Number($("numDy").value) || 0, false);
+  });
+  $("rngDy").addEventListener("input", () => {
+    setCoordValues(Number($("numDx").value) || 0, Number($("rngDy").value), false);
+  });
+
+  $("btnResetLayer").addEventListener("click", () => {
+    pushUndo();
+    const perFrame = $("chkLayerPerFrame").checked;
+    if (perFrame) {
+      if (app.cfOverrides[app.cf]) app.cfOverrides[app.cf].layerOrder = [...DEFAULT_LAYER_ORDER];
+    } else {
+      Object.values(app.cfOverrides).forEach(ov => { if (ov) ov.layerOrder = [...DEFAULT_LAYER_ORDER]; });
+    }
+    renderLayerList();
+    scheduleRenderAll();
+    showToast("Đã đặt Layer về chuẩn NRO: Đầu (dưới) → Chân → Thân (trên)");
+  });
+
+  $("btnResetFrameOffsets").addEventListener("click", () => {
+    pushUndo();
+    const pid = app.activeIds[app.selectedSlot];
+    if (app.editMode === "shared") {
+      if (app.parts[pid]) app.workParts[pid] = deepClone(app.parts[pid]);
+      showToast(`Đã hoàn gốc tọa độ Part #${pid}`);
+    } else {
+      if (app.cfOverrides[app.cf]?.offsets) {
+        app.cfOverrides[app.cf].offsets[app.selectedSlot] = { dx: 0, dy: 0 };
+      }
+      showToast(`Đã xóa dịch chuyển riêng tại cf=${app.cf}`);
+    }
+    syncInputsFromState();
+    scheduleRenderAll();
+  });
+
+  $("selSlotIdx").addEventListener("change", (ev) => {
+    pushUndo();
+    app.cfOverrides[app.cf] = app.cfOverrides[app.cf] || {};
+    app.cfOverrides[app.cf].imgIdx = app.cfOverrides[app.cf].imgIdx || {};
+    app.cfOverrides[app.cf].imgIdx[app.selectedSlot] = Number(ev.target.value);
+    markDirty(true);
+    syncInputsFromState();
+    scheduleRenderAll();
+  });
+
+  $("btnApplyIconId").addEventListener("click", () => {
+    const newId = Number($("numIconId").value);
+    const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+    if (!info || newId <= 0) return;
+    pushUndo();
+    info.partObj.data[info.piIdx][0] = newId;
+    getIconRecord(newId, true);
+    markDirty(true);
+    syncInputsFromState();
+    scheduleRenderAll();
+    showToast(`Đã đổi Icon ID -> #${newId}`);
+  });
+
+  $("btnUploadPng").addEventListener("click", () => $("fileUploadPng").click());
+  $("fileUploadPng").addEventListener("change", (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const info = getSlotBoneAndPart(app.workParts, app.activeIds, app.cf, app.selectedSlot, app.cfOverrides);
+    if (!info) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const res = await fetch("/api/upload-icon", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ icon_id: info.iconId, png_data_url: reader.result }),
+        });
+        const j = await res.json();
+        if (!j.ok) throw new Error(j.error || "Upload PNG thất bại");
+        getIconRecord(info.iconId, true);
+        showToast(`Đã ghi ảnh #${j.icon_id} ở x1–x4 (${j.written} file)`);
+      } catch (e) { showToast(e.message, true); }
+    };
+    reader.readAsDataURL(file);
+    ev.target.value = "";
+  });
+
+  $("btnUndo").addEventListener("click", () => {
+    if (app.undoStack.length) {
+      app.redoStack.push(snapshotState());
+      restoreSnapshot(app.undoStack.pop());
+      updateUndoButtons();
+    }
+  });
+  $("btnRedo").addEventListener("click", () => {
+    if (app.redoStack.length) {
+      app.undoStack.push(snapshotState());
+      restoreSnapshot(app.redoStack.pop());
+      updateUndoButtons();
+    }
+  });
+
+  $("btnExportJson").addEventListener("click", downloadExportJson);
+  $("btnDownloadJsonModal").addEventListener("click", downloadExportJson);
+  $("btnViewJson").addEventListener("click", () => {
+    $("jsonPreviewText").value = JSON.stringify(buildExportJsonObject(), null, 2);
+    $("jsonModal").classList.add("open");
+  });
+  $("btnCloseJson").addEventListener("click", () => $("jsonModal").classList.remove("open"));
+  $("btnCopyJson").addEventListener("click", async () => {
+    await navigator.clipboard.writeText($("jsonPreviewText").value);
+    showToast("Đã copy JSON vào clipboard!");
+  });
+
+  $("btnImportJson").addEventListener("click", () => $("fileImportJson").click());
+  $("fileImportJson").addEventListener("change", (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        importJsonObject(JSON.parse(r.result));
+        showToast(`Đã nhập file ${file.name}`);
+      } catch (e) { showToast(e.message, true); }
+    };
+    r.readAsText(file, "utf-8");
+    ev.target.value = "";
+  });
+
+  $("btnReloadServer").addEventListener("click", async () => {
+    await reloadFromServer(true);
+  });
+
+  $("btnSaveServer").addEventListener("click", async () => {
+    const button = $("btnSaveServer");
+    button.disabled = true;
+    try {
+      const draft = JSON.stringify(snapshotState());
+      const { payload, sharedSlotsResolved } = prepareServerParts();
+      const res = await fetch("/api/save-parts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ parts: payload }),
+      });
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || "Lưu thất bại");
+      const sameDraft = draft === JSON.stringify(snapshotState());
+      if (sameDraft && sharedSlotsResolved > 0) pushUndo();
+      for (const pid of j.saved_part_ids) {
+        app.parts[pid] = deepClone(payload[pid]);
+        if (sameDraft) app.workParts[pid] = deepClone(payload[pid]);
+      }
+      if (sameDraft) {
+        for (const override of Object.values(app.cfOverrides)) {
+          delete override.imgIdx;
+          delete override.offsets;
+        }
+        markDirty(false);
+      }
+      syncInputsFromState();
+      scheduleRenderAll();
+      const saved = `Đã ghi Part [${j.saved_part_ids.join(", ")}] vào server`;
+      const merged = sharedSlotsResolved > 0 ? ` · Đã gộp ${sharedSlotsResolved} mảnh dùng chung` : "";
+      showToast(j.mongo_synced ? `${saved} và MongoDB${merged}` : `${saved}. Đồng bộ MongoDB thất bại.${merged}`, !j.mongo_synced);
+    } catch (e) {
+      showToast(e.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("btnPlayAnim").addEventListener("click", () => {
+    if (app.animTimer) {
+      clearInterval(app.animTimer);
+      app.animTimer = null;
+      $("btnPlayAnim").textContent = "▶ Chạy thử";
+      return;
+    }
+    const seqMap = {
+      idle: [0, 1],
+      run: [3, 4, 5, 6],
+      attack: [9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+      all24: Array.from({ length: 24 }, (_, i) => i),
+    };
+    const seq = seqMap[$("animPreset").value] || seqMap.idle;
+    let step = 0;
+    const fps = Math.max(1, Math.min(24, Number($("animFps").value) || 6));
+    $("btnPlayAnim").textContent = "⏸ Dừng";
+    app.animTimer = setInterval(() => {
+      step = (step + 1) % seq.length;
+      selectFrame(seq[step]);
+    }, Math.round(1000 / fps));
+  });
+}
+
+async function reloadFromServer(keepCurrent = false) {
+  try {
+    const prevItemId = keepCurrent ? app.currentCostume?.item_id : null;
+    const custom = keepCurrent && app.currentCostume?.item_id === null ? app.currentCostume : null;
+    const prevCf = keepCurrent ? app.cf : null;
+    const res = await fetch(`/api/bootstrap?t=${Date.now()}`, { cache: "no-store" });
+    const data = await res.json();
+    if (!data.ok) throw new Error("Bootstrap failed");
+    app.cacheBust = Date.now();
+    app.imgCache.clear();
+    app.parts = data.parts;
+    app.workParts = deepClone(data.parts);
+    app.costumes = data.costumes;
+    app.charInfo = data.char_info;
+    app.frameNames = data.frame_names;
+
+    const cSel = $("costumeSelect");
+    const gSel = $("ghostSelect");
+    cSel.innerHTML = "";
+    gSel.innerHTML = "";
+    for (const c of app.costumes) {
+      const txt = `#${c.item_id} ${c.name} (H:${c.head} B:${c.body} L:${c.leg})`;
+      const o1 = document.createElement("option");
+      o1.value = String(c.item_id); o1.textContent = txt;
+      cSel.appendChild(o1);
+      const o2 = document.createElement("option");
+      o2.value = String(c.item_id); o2.textContent = txt;
+      gSel.appendChild(o2);
+    }
+
+    let savedItemId = prevItemId;
+    if (savedItemId === null || savedItemId === undefined) {
+      try {
+        const raw = localStorage.getItem("nro_res_studio_last_item_id");
+        if (raw) savedItemId = Number(raw);
+      } catch (_) {}
+    }
+    const defaultCostume =
+      (savedItemId != null ? app.costumes.find(x => x.item_id === savedItemId) : null) ||
+      app.costumes[0];
+    const defaultGhost = app.costumes.find(x => x.item_id === 1788) || app.costumes[0];
+    if (defaultCostume) cSel.value = String(defaultCostume.item_id);
+    if (defaultGhost) {
+      gSel.value = String(defaultGhost.item_id);
+      app.ghostIds = { head: Number(defaultGhost.head), body: Number(defaultGhost.body), leg: Number(defaultGhost.leg) };
+    }
+
+    if (!keepCurrent) {
+      bindEvents();
+      buildFramesGrid();
+    }
+    if (custom && [custom.head, custom.body, custom.leg].every(id => data.parts[id])) {
+      cSel.selectedIndex = -1;
+      loadCostume(custom);
+    } else if (defaultCostume) {
+      loadCostume(defaultCostume);
+    }
+
+    let targetCf = prevCf;
+    if (targetCf === null || targetCf === undefined) {
+      try {
+        const rawCf = localStorage.getItem("nro_res_studio_last_cf");
+        if (rawCf !== null) targetCf = Number(rawCf);
+      } catch (_) {}
+    }
+    if (!Number.isFinite(targetCf) || targetCf < 0 || targetCf >= 33) targetCf = 0;
+    if (targetCf >= 24 && !app.showAll33) {
+      app.showAll33 = true;
+      $("btnShow33").classList.add("active");
+      $("btnShow24").classList.remove("active");
+      buildFramesGrid();
+    }
+    selectFrame(targetCf);
+    if (!keepCurrent) selectSlot("head");
+    showToast(`Đã nạp ${app.costumes.length} cải trang & ${data.part_count} part mới nhất (${data.catalog_source})`);
+  } catch (e) {
+    showToast("Lỗi khởi tạo RES Studio: " + e.message, true);
+  }
+}
+
+async function init() {
+  await reloadFromServer(false);
+}
+
+init();
+</script>
+</body>
+</html>

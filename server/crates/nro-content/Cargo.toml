@@ -1,0 +1,13 @@
+[package]
+name = "nro-content"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+nro-data = { path = "../nro-data" }
+nro-domain = { path = "../nro-domain" }
+
+[lints]
+workspace = true

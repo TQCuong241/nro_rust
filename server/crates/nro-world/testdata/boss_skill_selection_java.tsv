@@ -1,0 +1,5 @@
+slot	when	wire_id	cooldown	accepted	last_slot_0	last_slot_1
+0	1000	231	1000	true	1000	-1
+1	1101	231	2000	true	1000	1101
+0	1202	231	1000	false	1000	1101
+1	1303	231	2000	false	1000	1101

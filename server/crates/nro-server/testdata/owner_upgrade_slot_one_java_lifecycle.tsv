@@ -1,0 +1,5 @@
+case	starting_point	initial_cooldown_ms	learned_point	upgraded_cooldown_ms	restored_catalog_cooldown_ms	saved_clock	restored_current_level	old_selection_retained	new_learned_reference_retained
+0	1	60000	2	1000	55000	9876	0	true	true
+1	2	55000	3	1000	50000	9876	0	true	true
+2	5	40000	6	1000	35000	9876	0	true	true
+3	6	35000	7	1000	30000	9876	0	true	true

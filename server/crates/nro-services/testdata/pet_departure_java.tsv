@@ -1,0 +1,49 @@
+mode	map_id	pet_id	power	owner_packets	observer_packets	owner_has_pet	old_removed	old_zone_null	old_disposed	potential_delta	steps
+htvv	5	-1	0	125:0400000001;-6:ffffffff;-107:00	125:0400000001;-6:ffffffff	false	true	true	false	0	send:125;send:125;send:-6;send:-6;send:-107
+htvv	5	-1	5000	125:0400000001;-6:ffffffff;-3:0100001388;-107:00	125:0400000001;-6:ffffffff	false	true	true	false	5000	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-1	2147483648	125:0400000001;-6:ffffffff;-3:0180000000;-107:00	125:0400000001;-6:ffffffff	false	true	true	false	2147483648	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-1	4294967297	125:0400000001;-6:ffffffff;-3:0100000001;-107:00	125:0400000001;-6:ffffffff	false	true	true	false	4294967297	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-42	0	125:040000002a;-6:ffffffd6;-107:00	125:040000002a;-6:ffffffd6	false	true	true	false	0	send:125;send:125;send:-6;send:-6;send:-107
+htvv	5	-42	5000	125:040000002a;-6:ffffffd6;-3:0100001388;-107:00	125:040000002a;-6:ffffffd6	false	true	true	false	5000	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-42	2147483648	125:040000002a;-6:ffffffd6;-3:0180000000;-107:00	125:040000002a;-6:ffffffd6	false	true	true	false	2147483648	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-42	4294967297	125:040000002a;-6:ffffffd6;-3:0100000001;-107:00	125:040000002a;-6:ffffffd6	false	true	true	false	4294967297	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-2147483649	0	125:0480000001;-6:7fffffff;-107:00	125:0480000001;-6:7fffffff	false	true	true	false	0	send:125;send:125;send:-6;send:-6;send:-107
+htvv	5	-2147483649	5000	125:0480000001;-6:7fffffff;-3:0100001388;-107:00	125:0480000001;-6:7fffffff	false	true	true	false	5000	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-2147483649	2147483648	125:0480000001;-6:7fffffff;-3:0180000000;-107:00	125:0480000001;-6:7fffffff	false	true	true	false	2147483648	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	5	-2147483649	4294967297	125:0480000001;-6:7fffffff;-3:0100000001;-107:00	125:0480000001;-6:7fffffff	false	true	true	false	4294967297	send:125;send:125;send:-6;send:-6;send:-3;send:-107
+htvv	21	-1	0	125:0400000001;-107:00		false	true	false	false	0	send:125;send:-107
+htvv	21	-1	5000	125:0400000001;-3:0100001388;-107:00		false	true	false	false	5000	send:125;send:-3;send:-107
+htvv	21	-1	2147483648	125:0400000001;-3:0180000000;-107:00		false	true	false	false	2147483648	send:125;send:-3;send:-107
+htvv	21	-1	4294967297	125:0400000001;-3:0100000001;-107:00		false	true	false	false	4294967297	send:125;send:-3;send:-107
+htvv	21	-42	0	125:040000002a;-107:00		false	true	false	false	0	send:125;send:-107
+htvv	21	-42	5000	125:040000002a;-3:0100001388;-107:00		false	true	false	false	5000	send:125;send:-3;send:-107
+htvv	21	-42	2147483648	125:040000002a;-3:0180000000;-107:00		false	true	false	false	2147483648	send:125;send:-3;send:-107
+htvv	21	-42	4294967297	125:040000002a;-3:0100000001;-107:00		false	true	false	false	4294967297	send:125;send:-3;send:-107
+htvv	21	-2147483649	0	125:0480000001;-107:00		false	true	false	false	0	send:125;send:-107
+htvv	21	-2147483649	5000	125:0480000001;-3:0100001388;-107:00		false	true	false	false	5000	send:125;send:-3;send:-107
+htvv	21	-2147483649	2147483648	125:0480000001;-3:0180000000;-107:00		false	true	false	false	2147483648	send:125;send:-3;send:-107
+htvv	21	-2147483649	4294967297	125:0480000001;-3:0100000001;-107:00		false	true	false	false	4294967297	send:125;send:-3;send:-107
+disconnect	5	-1	0		-6:00000001;-6:ffffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-1	5000		-6:00000001;-6:ffffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-1	2147483648		-6:00000001;-6:ffffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-1	4294967297		-6:00000001;-6:ffffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-42	0		-6:0000002a;-6:ffffffd6	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-42	5000		-6:0000002a;-6:ffffffd6	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-42	2147483648		-6:0000002a;-6:ffffffd6	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-42	4294967297		-6:0000002a;-6:ffffffd6	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-2147483649	0		-6:80000001;-6:7fffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-2147483649	5000		-6:80000001;-6:7fffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-2147483649	2147483648		-6:80000001;-6:7fffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	5	-2147483649	4294967297		-6:80000001;-6:7fffffff	false	true	true	true	0	send:-6;send:-6;dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-1	0			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-1	5000			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-1	2147483648			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-1	4294967297			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-42	0			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-42	5000			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-42	2147483648			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-42	4294967297			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-2147483649	0			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-2147483649	5000			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-2147483649	2147483648			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter
+disconnect	21	-2147483649	4294967297			false	true	true	true	0	dao-adapter;dispose;dispose;disconnect-adapter

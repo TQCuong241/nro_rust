@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10141e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ngọc Rồng Chill">
+  <title>Ngọc Rồng Chill</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./game.webmanifest">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="game.css?v=20261217-8">
+  <script defer src="miniquad.js"></script>
+  <script defer src="quad-audio.js"></script>
+  <script defer src="storage.js?v=20261217-8"></script>
+  <script defer src="socket.js?v=20261217-8"></script>
+  <script defer src="keyboard.js?v=20261217-8"></script>
+  <script defer src="boot.js?v=20261218-2"></script>
+</head>
+<body>
+  <canvas id="glcanvas" tabindex="0" aria-label="Ngọc Rồng Chill"></canvas>
+  <div id="loading" role="status" aria-live="polite">
+    <img src="icon.png" alt="" width="56" height="56">
+    <p id="loading-message">Đang mở Ngọc Rồng Chill…</p>
+    <button id="retry" type="button" hidden>Thử lại</button>
+  </div>
+  <div id="ios-install-tip" role="region" aria-label="Thêm logo vào Màn hình chính" hidden>
+    <img src="./apple-touch-icon.png" alt="" width="34" height="34">
+    <p><strong>Chơi mượt &amp; lưu dữ liệu trên iPhone:</strong> Chạm <b>Chia sẻ (⬆️)</b> → <b>Thêm vào MH chính</b> để mở toàn màn hình, giữ tài khoản &amp; không phải tải lại dữ liệu.</p>
+    <button id="ios-install-close" type="button" aria-label="Đóng">✕</button>
+  </div>
+</body>
+</html>

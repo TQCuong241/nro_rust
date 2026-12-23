@@ -1,0 +1,13 @@
+master_id	old_present	new_present	old_owner_remaining	old_pet_remaining	new_owner_remaining	new_pet_remaining	players_after	pets_after	humanoids_after	not_bosses_after	replay_same
+1	false	false	false	false	false	false	0	0	0	0	true
+1	false	true	false	false	true	true	1	1	2	2	true
+1	true	false	false	false	false	false	0	0	0	0	true
+1	true	true	false	false	true	true	1	1	2	2	true
+42	false	false	false	false	false	false	0	0	0	0	true
+42	false	true	false	false	true	true	1	1	2	2	true
+42	true	false	false	false	false	false	0	0	0	0	true
+42	true	true	false	false	true	true	1	1	2	2	true
+2147483649	false	false	false	false	false	false	0	0	0	0	true
+2147483649	false	true	false	false	true	true	1	1	2	2	true
+2147483649	true	false	false	false	false	false	0	0	0	0	true
+2147483649	true	true	false	false	true	true	1	1	2	2	true

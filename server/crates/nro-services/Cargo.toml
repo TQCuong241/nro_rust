@@ -1,0 +1,17 @@
+[package]
+name = "nro-services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1"
+nro-data = { path = "../nro-data" }
+nro-domain = { path = "../nro-domain" }
+nro-persistence = { path = "../nro-persistence" }
+nro-protocol = { path = "../nro-protocol" }
+nro-world = { path = "../nro-world" }
+
+[lints]
+workspace = true

@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="Cổng tài khoản chính thức Ngọc Rồng Chill — Đăng ký, đổi mật khẩu, tải bản PC/APK và tra cứu cẩm nang rơi đồ trực tiếp từ server Rust.">
+  <meta name="csrf-token" content="__NRO_CSRF_TOKEN__">
+  <title>Ngọc Rồng Chill — Cổng Tài Khoản & Cẩm Nang Game</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/account.css?v=20261217-v12">
+  <script src="/assets/account.js?v=20261217-v12" defer></script>
+  <script src="/assets/farm.js?v=20261217-v12" defer></script>
+</head>
+<body>
+  <!-- SITE HEADER -->
+  <header class="site-bar">
+    <div class="site-bar-inner">
+      <a class="site-brand" href="/login" data-site-tab-link="account" aria-label="Trang chủ Ngọc Rồng Chill">
+        <svg class="brand-orb" aria-hidden="true" viewBox="0 0 48 48" width="42" height="42">
+          <defs>
+            <radialGradient id="sun" cx=".39" cy=".28" r=".75"><stop stop-color="#ffef91"/><stop offset=".51" stop-color="#ffb414"/><stop offset=".82" stop-color="#ff7300"/><stop offset="1" stop-color="#fb4b08"/></radialGradient>
+            <path id="star" d="M0-5 1.35-1.6 5-1.55 2.1.9 3.05 4.4 0 2.35-3.05 4.4-2.1.9-5-1.55-1.35-1.6Z"/>
+          </defs>
+          <circle fill="url(#sun)" stroke="#e85c08" stroke-width="1.1" cx="24" cy="24" r="22.5"/>
+          <path d="M6 18Q11 1 29 5Q15 6 6 18" fill="white"/>
+          <path d="M12 39Q29 49 41 33Q32 51 12 39" fill="#ffcf4b"/>
+          <g fill="#d7290d"><use href="#star" x="18" y="18"/><use href="#star" x="30" y="18"/><use href="#star" x="18" y="30"/><use href="#star" x="30" y="30"/></g>
+        </svg>
+        <span class="brand-name">Ngọc Rồng <strong>Chill</strong></span>
+      </a>
+
+      <nav class="site-tabs" role="tablist" aria-label="Điều hướng chính">
+        <a href="/login" data-site-tab="account" class="site-tab-link active" role="tab" aria-selected="true" aria-controls="accountView">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          <span>Tài khoản</span>
+        </a>
+        <a href="/events" data-site-tab="events" class="site-tab-link" role="tab" aria-selected="false" aria-controls="eventsView">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h4m3 0h2m-9 3h2"/></svg>
+          <span>Sự kiện</span>
+        </a>
+        <a href="/farm" data-site-tab="farm" class="site-tab-link" role="tab" aria-selected="false" aria-controls="farmView">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          <span>Cẩm nang</span>
+        </a>
+        <a href="/download" data-site-tab="download" class="site-tab-link" role="tab" aria-selected="false" aria-controls="downloadView">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>
+          <span>Tải game</span>
+        </a>
+      </nav>
+
+      <div class="site-status-pill" id="siteStatusPill" role="status" aria-label="Trạng thái máy chủ">
+        <span class="status-live-dot dot-online" id="serverLiveDot"></span>
+        <span id="serverStatusText">Đang kiểm tra...</span>
+        <span class="online-count-tag" id="serverOnlineTag" hidden>0 online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE EVENT RIBBON (shown dynamically when x2/x3 rates active) -->
+  <div class="event-ribbon" id="eventRibbon" hidden>
+    <div class="event-ribbon-inner">
+      <span class="event-ribbon-badge">Thưởng sự kiện</span>
+      <div class="event-ribbon-pills" id="eventRibbonPills"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="site-content" id="siteContent">
+
+    <!-- ==================== VIEW 1: ACCOUNT & HERO ==================== -->
+    <section class="account-shell" id="accountView" data-site-view="account">
+      <section class="world-panel" aria-labelledby="brand-title">
+        <div class="hero-copy">
+          <h1 id="brand-title"><span>Ngọc Rồng</span> <em>Chill</em></h1>
+          <p class="intro">Luyện sức mạnh, lập bang hội<br>và cùng đồng đội săn Boss.</p>
+          <div class="hero-actions">
+            <a href="/download" class="start-game" data-site-tab-link="download"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> Tải game</a>
+            <a href="/events" class="read-guide" data-site-tab-link="events"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h4m3 0h2m-9 3h2"/></svg> Hướng dẫn sự kiện</a>
+            <a href="/farm" class="read-guide" data-site-tab-link="farm"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Cẩm nang</a>
+          </div>
+          <div class="platforms">
+            <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l9-1v7H2ZM13 4l9-1v8h-9ZM2 13h9v7l-9-1ZM13 13h9v8l-9-1Z"/></svg> Windows</span>
+            <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l2 3m10-3-2 3M2 17a10 10 0 0 1 20 0ZM8 13h.2m7.6 0h.2"/></svg> Android</span>
+            <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM11 18h2"/></svg> iOS</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="server-panel" aria-label="Thông tin máy chủ">
+        <!-- Live Server Rates Strip -->
+        <div class="rates-showcase" aria-label="Tỷ lệ máy chủ hiện tại">
+          <div class="rate-tile">
+            <span class="rate-tile-label">TNSM nhân vật</span>
+            <strong class="rate-tile-val" id="heroRateExp">x1</strong>
+          </div>
+          <div class="rate-tile">
+            <span class="rate-tile-label">TNSM đệ tử</span>
+            <strong class="rate-tile-val" id="heroRateDisciple">x1</strong>
+          </div>
+          <div class="rate-tile">
+            <span class="rate-tile-label">Vàng rơi</span>
+            <strong class="rate-tile-val" id="heroRateGold">100%</strong>
+          </div>
+          <div class="rate-tile">
+            <span class="rate-tile-label">Rơi vật phẩm</span>
+            <strong class="rate-tile-val" id="heroRateDrop">100%</strong>
+          </div>
+        </div>
+
+        <!-- Server Address Bar -->
+        <div class="server-strip">
+          <div class="server-strip-info">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16q1 0 1 1v5q0 1-1 1H4q-1 0-1-1V4q0-1 1-1Zm0 11h16q1 0 1 1v5q0 1-1 1H4q-1 0-1-1v-5q0-1 1-1ZM6.5 6.5h.1m-.1 11h.1"/></svg>
+            <div>
+              <strong>Địa chỉ máy chủ</strong>
+              <small id="gameAddressDisplay">__NRO_GAME_ADDRESS__</small>
+            </div>
+          </div>
+          <button class="address-copy-btn" type="button" data-address="__NRO_GAME_ADDRESS__" aria-label="Sao chép địa chỉ máy chủ">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2m-3 5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z"/></svg>
+            <span>Sao chép</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Auth Card or Logged-in Warrior Dashboard -->
+      <section class="form-panel" aria-label="Tài khoản người chơi">
+        <div class="form-wrap">
+          <!-- Logged-in User Dashboard -->
+          <div class="session-card" data-session-card hidden>
+            <div class="session-head">
+              <div class="session-avatar" id="sessionAvatarLetter">★</div>
+              <div class="session-identity">
+                <div class="session-badges">
+                  <span class="badge-pill badge-emerald" id="sessionActiveBadge">Đã kích hoạt</span>
+                  <span class="badge-pill badge-gold" id="sessionVipBadge" hidden>VIP 0</span>
+                </div>
+                <h2>Chiến binh <span data-session-name class="user-highlight">--</span></h2>
+                <small class="session-sub" id="sessionCharSubtitle">Sẵn sàng tham chiến tại Ngọc Rồng Chill</small>
+              </div>
+            </div>
+
+            <!-- Character Stats Summary (populated if character exists) -->
+            <div class="warrior-stats-grid" id="warriorStatsGrid" hidden>
+              <div class="wstat-card">
+                <span>Nhân vật</span>
+                <strong id="wstatName">--</strong>
+                <small id="wstatGender">--</small>
+              </div>
+              <div class="wstat-card">
+                <span>Sức mạnh</span>
+                <strong id="wstatPower">--</strong>
+                <small id="wstatPotential">TN: --</small>
+              </div>
+              <div class="wstat-card">
+                <span>Vàng</span>
+                <strong id="wstatGold">--</strong>
+                <small>Tiền tệ game</small>
+              </div>
+              <div class="wstat-card">
+                <span>Ngọc / Hồng ngọc</span>
+                <strong id="wstatGems">--</strong>
+                <small id="wstatRuby">HN: --</small>
+              </div>
+            </div>
+
+            <div class="session-connect-box">
+              <div class="connect-info">
+                <span class="connect-label">Địa chỉ kết nối game</span>
+                <code class="connect-code" data-session-address>__NRO_GAME_ADDRESS__</code>
+              </div>
+              <button class="primary-button compact" type="button" data-copy-address>
+                <span>Sao chép IP</span>
+              </button>
+            </div>
+
+            <div class="session-quick-links">
+              <a href="/download" class="quick-link-card" data-site-tab-link="download">
+                <div class="ql-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></div>
+                <div>
+                  <strong>Tải game</strong>
+                  <small>Windows, Android, iOS</small>
+                </div>
+              </a>
+              <a href="/farm" class="quick-link-card" data-site-tab-link="farm">
+                <div class="ql-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></div>
+                <div>
+                  <strong>Cẩm nang</strong>
+                  <small>Bản đồ và tỷ lệ rơi</small>
+                </div>
+              </a>
+            </div>
+
+            <!-- Change Password Collapsible Panel -->
+            <div class="change-pass-box">
+              <button type="button" class="change-pass-toggle" id="toggleChangePassBtn" aria-expanded="false">
+                <span>Đổi mật khẩu</span>
+                <span class="chev" id="changePassChev">▾</span>
+              </button>
+              <form id="changePasswordForm" class="change-pass-form" action="/api/change-password" method="post" hidden>
+                <div class="form-message" id="changePassMessage" role="alert" hidden></div>
+                <label class="form-field">
+                  <span>Mật khẩu hiện tại</span>
+                  <div class="password-wrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg>
+                    <input type="password" name="current_password" required autocomplete="current-password" placeholder="Nhập mật khẩu cũ">
+                    <button type="button" class="password-toggle" data-password-toggle aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                  </div>
+                </label>
+                <label class="form-field">
+                  <span>Mật khẩu mới (8–64 ký tự)</span>
+                  <div class="password-wrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg>
+                    <input type="password" name="new_password" required minlength="8" maxlength="64" autocomplete="new-password" placeholder="8–64 ký tự, không dấu cách">
+                    <button type="button" class="password-toggle" data-password-toggle aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                  </div>
+                </label>
+                <label class="form-field">
+                  <span>Xác nhận mật khẩu</span>
+                  <div class="password-wrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg>
+                    <input type="password" name="confirm_password" required minlength="8" maxlength="64" autocomplete="new-password" placeholder="Xác nhận mật khẩu mới">
+                    <button type="button" class="password-toggle" data-password-toggle aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                  </div>
+                </label>
+                <button type="submit" class="submit-button compact">
+                  <span>Cập nhật mật khẩu</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="session-footer">
+              <button class="text-button btn-logout" type="button" data-logout>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Đăng xuất</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Auth Forms (Login / Register) -->
+          <div class="auth-card" data-auth-card>
+            <div class="mode-switch" role="tablist" aria-label="Chọn hình thức xác thực">
+              <button type="button" class="mode-btn active" role="tab" data-mode="login" aria-selected="true" aria-controls="loginForm">Đăng nhập</button>
+              <button type="button" class="mode-btn" role="tab" data-mode="register" aria-selected="false" aria-controls="registerForm">Đăng ký</button>
+            </div>
+
+            <div class="form-header">
+              <h2 id="form-title">Chào mừng trở lại!</h2>
+              <p class="form-subtitle" data-form-subtitle>Đăng nhập bằng tài khoản trong game.</p>
+            </div>
+
+            <div class="form-message" data-message role="alert" hidden></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" data-form="login" action="/api/login" method="post" autocomplete="on">
+              <label class="form-field">
+                <span>Tên tài khoản</span>
+                <div class="field-input"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 7.5 0 0 1 15 0"/></svg><input type="text" name="username" required autocomplete="username" minlength="5" maxlength="20" placeholder="Nhập tên tài khoản" spellcheck="false"></div>
+              </label>
+
+              <label class="form-field">
+                <span>Mật khẩu</span>
+                <div class="password-wrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg>
+                  <input type="password" name="password" required autocomplete="current-password" minlength="8" maxlength="64" placeholder="Nhập mật khẩu">
+                  <button type="button" class="password-toggle" data-password-toggle aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                </div>
+              </label>
+
+              <button type="submit" class="submit-button">
+                <span>Đăng nhập</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" data-form="register" action="/api/register" method="post" autocomplete="on" hidden>
+              <label class="form-field">
+                <span>Tên tài khoản muốn tạo</span>
+                <div class="field-input"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 7.5 0 0 1 15 0"/></svg><input type="text" name="username" required autocomplete="username" minlength="5" maxlength="20" pattern="[A-Za-z0-9]{5,20}" placeholder="5–20 ký tự chữ hoặc số" spellcheck="false"></div>
+                <small class="field-hint">Chỉ dùng chữ cái không dấu và chữ số (5–20 ký tự).</small>
+              </label>
+
+              <label class="form-field">
+                <span>Mật khẩu</span>
+                <div class="password-wrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg>
+                  <input type="password" name="password" required autocomplete="new-password" minlength="8" maxlength="64" placeholder="8–64 ký tự, không dấu cách" data-new-password>
+                  <button type="button" class="password-toggle" data-password-toggle aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                </div>
+                <div class="strength-meter" aria-hidden="true">
+                  <div class="strength-track" data-strength="0"></div>
+                </div>
+                <div class="strength-text" id="strengthAriaText" aria-live="polite">Độ mạnh mật khẩu: Chưa nhập</div>
+              </label>
+
+              <label class="form-field">
+                <span>Xác nhận lại mật khẩu</span>
+                <div class="password-wrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 1 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM12 14v3"/></svg>
+                  <input type="password" name="confirm_password" required autocomplete="new-password" minlength="8" maxlength="64" placeholder="Nhập lại mật khẩu">
+                  <button type="button" class="password-toggle" data-password-toggle aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                </div>
+              </label>
+
+              <input type="hidden" name="terms" value="on">
+              <div class="terms-row">
+                <span>Bằng việc đăng ký, bạn đồng ý với <button type="button" class="inline-link" id="openTermsBtn">Điều khoản trò chơi</button> của Ngọc Rồng Chill.</span>
+              </div>
+
+              <button type="submit" class="submit-button">
+                <span>Tạo tài khoản</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </form>
+            <div class="login-hint"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm-3.5 9.5 2.5 2.4 4.8-5"/></svg><span>Không chia sẻ mật khẩu với bất kỳ ai.</span></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: CẨM NANG FARM ==================== -->
+    <section class="news-shell" id="eventsView" data-site-view="events" aria-label="Sự kiện" hidden>
+      <div class="news-heading"><h1>Thông báo sự kiện</h1><button type="button" id="newsReload">Cập nhật</button></div>
+      <p id="newsLoading" role="status">Đang tải thông báo…</p>
+      <div id="newsPage" hidden>
+        <header class="news-banner">
+          <div class="news-intro">
+            <span class="news-status" id="newsStatus"></span>
+            <h2 id="newsTitle"></h2>
+            <p id="newsIntro"></p>
+            <p id="newsDates"></p>
+          </div>
+          <div class="news-gifts" aria-hidden="true"><img src="/assets/item-icon/1829.png" alt=""><img src="/assets/item-icon/1826.png" alt=""><img src="/assets/item-icon/1828.png" alt=""></div>
+        </header>
+        <div class="news-columns">
+          <article class="news-body" id="newsArticle"></article>
+          <aside class="news-side">
+            <h3>Cải trang Trụ Cột</h3>
+            <div id="newsCostumes"></div>
+            <p class="news-side-note"><strong>Hộp Quà Giáng Sinh</strong> (từ Hộp Kẹo Đặc Biệt): chắc chắn <strong>10 Thỏi Vàng + 50%</strong> ra 1 trong 7 Trụ Cột. <strong>Hòm Noel 2026</strong>: <strong>10%</strong> ra Trụ Cột (20% vĩnh viễn).</p>
+            <a href="/farm" data-site-tab-link="farm">Tra cứu boss trong Cẩm nang →</a>
+          </aside>
+        </div>
+
+        <section class="event-guide-section" aria-labelledby="eventGuideTitle">
+          <div class="event-guide-header">
+            <span class="event-guide-kicker">Hướng dẫn chi tiết</span>
+            <h2 id="eventGuideTitle">Cách tham gia Sự kiện Noel 2026</h2>
+            <p>Tóm tắt đầy đủ từng bước săn boss, gọi Rồng Băng, gom 7 Trụ Cột, nâng cấp Tinh Hoa, đập 8 sao SPL và đua Top 3 bảng.</p>
+          </div>
+
+          <div class="event-steps-grid">
+            <article class="event-step-card">
+              <span class="event-step-num">Bước 1</span>
+              <h3>Săn Boss Noel &amp; Người Tuyết</h3>
+              <ul>
+                <li><strong>10 Tuần Lộc</strong> xuất hiện rải rác ở Làng Aru, Làng Mori, Làng Kakarot và 3 vách núi gần làng; hồi sinh sang khu mới sau <strong>60 giây</strong>.</li>
+                <li><strong>Gôku Santa</strong> &amp; <strong>Chi Chi Tuần Lộc</strong> hồi sinh sau <strong>5 phút</strong>. Mang <strong>Túi Đựng Quà</strong> (mua ở Santa 100k vàng) khi hạ Tuần Lộc hoặc Gôku Santa để đổi <strong>1–3 Thỏi Vàng</strong>.</li>
+                <li><strong>Người Tuyết</strong> xuất hiện từ <strong>Khu 2 trở lên</strong> ở các bản đồ tuyết: <strong>1%</strong> ra Cờ vĩnh viễn, <strong>25%</strong> ra Túi Quà Noel.</li>
+              </ul>
+            </article>
+
+            <article class="event-step-card">
+              <span class="event-step-num">Bước 2</span>
+              <h3>Gom Ngọc Rồng Băng &amp; Gọi Rồng</h3>
+              <ul>
+                <li>Hạ boss hợp lệ ở giai đoạn cuối có <strong>20%</strong> rơi <strong>Capsule Ngọc Rồng Băng</strong> (hoặc làm đủ <strong>3 nhiệm vụ siêu khó Bò Mộng</strong> nhận 1 Capsule).</li>
+                <li>Đánh quái thường rơi Ngọc Rồng Băng <strong>0,5%</strong> (tăng lên <strong>1%</strong> khi dùng Máy Dò 60 phút, tối đa 50 viên/sao/ngày).</li>
+                <li>Mở Capsule nhận đủ 7 viên, về làng dùng <strong>viên 1 sao</strong> gọi Rồng Băng chọn <strong>1 trong 12 điều ước</strong> trong 5 phút (thời gian chờ gọi lại rồng của mỗi nhân vật chỉ <strong>5 phút</strong>).</li>
+              </ul>
+            </article>
+
+            <article class="event-step-card">
+              <span class="event-step-num">Bước 3</span>
+              <h3>Gói Hộp Kẹo &amp; Săn 7 Trụ Cột</h3>
+              <ul>
+                <li>Đánh quái rơi <strong>Kẹo Giáng Sinh</strong> (10%, tối đa 999 kẹo/ngày). Khi trên 10 tỷ SM &amp; mặc CT Noel, xin thêm 5 kẹo/ngày tại <strong>Chi Chi, Bà Hạt Mít, Santa, Quy Lão</strong>.</li>
+                <li>Tới <strong>Bà Hạt Mít</strong> gói <code>99 Kẹo + 1 Gói Quà + 3 Dây Kim Tuyến</code> thành <strong>Hộp Kẹo Đặc Biệt</strong> → đổi lấy <strong>+10 điểm Hộp Kẹo</strong> + 1 <strong>Hộp Quà Giáng Sinh</strong>.</li>
+                <li>Mở <strong>Hộp Quà Giáng Sinh</strong> chắc chắn nhận <strong>10 Thỏi Vàng</strong> + tỷ lệ cao <strong>50%</strong> trúng 1 trong 7 cải trang Trụ Cột (Hòm Noel 2026 là 10%). Mỗi bộ tăng 30% SĐ/HP/KI + 5 dòng ngẫu nhiên.</li>
+              </ul>
+            </article>
+
+            <article class="event-step-card">
+              <span class="event-step-num">Bước 4</span>
+              <h3>Sưu Tập 7/7, Đập 8 Sao &amp; Đua Top</h3>
+              <ul>
+                <li>Mỗi Trụ Cột mới (kể cả bản có hạn 7–30 ngày) đều được ghi nhận vào <strong>Bộ Sưu Tập</strong> và không mất tiến độ khi hết hạn.</li>
+                <li>Đập &amp; ép tối đa <strong>8 sao SPL</strong> (đồ 9–10 sao cũ giữ nguyên). Mỗi món ép đủ 8 sao trong sự kiện tính 1 lần vào mốc quà <strong>1, 2, 3, 5, 7 món</strong>.</li>
+                <li>Đua Top 3 bảng độc lập: <strong>Hộp Kẹo</strong>, <strong>Túi Quà</strong>, <strong>Thiệp</strong> (chốt Top 100 khi hết giờ). Đặc biệt <strong>x3 điểm boss</strong> từ <code>00h05 24/12</code> đến hết <code>25/12/2026</code>.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="event-collection-panel">
+            <div class="event-subhead">
+              <h3>Bộ Sưu Tập 7 Trụ Cột &amp; Xưởng Tinh Hoa</h3>
+              <p>Nội tại kích hoạt vĩnh viễn theo nhân vật — <strong>có tác dụng kể cả khi không mặc cải trang Noel</strong>.</p>
+            </div>
+            <div class="event-tiers-grid">
+              <div class="event-tier-card">
+                <span class="tier-badge">Mốc 3/7 bộ</span>
+                <strong>+3% HP · KI · SĐ</strong>
+                <p>Kích hoạt tự động ngay khi sưu tập đủ 3 Trụ Cột khác nhau.</p>
+              </div>
+              <div class="event-tier-card">
+                <span class="tier-badge">Mốc 5/7 bộ</span>
+                <strong>+6% HP · KI · SĐ</strong>
+                <p>Cộng vĩnh viễn vào chỉ số gốc, không mất khi cải trang hết hạn.</p>
+              </div>
+              <div class="event-tier-card is-max">
+                <span class="tier-badge">Mốc 7/7 bộ · VIP</span>
+                <strong>+10% HP · KI · SĐ &amp; +5% STCM</strong>
+                <p>Mở <strong>Vòng Băng Tuyết</strong> dưới chân + chọn <strong>1 Trụ Cột VIP vĩnh viễn</strong> (<strong>35–40% SĐ/HP/KI</strong> &amp; 5 dòng cao cấp không ra dòng thấp) tại Bà Hạt Mít.</p>
+              </div>
+            </div>
+
+            <div class="event-workshop-box">
+              <div>
+                <strong>Xưởng Tinh Hoa Trụ Cột (mở trùng +1 Tinh Hoa)</strong>
+                <p>Mỗi lần mở hộp trúng bộ Trụ Cột đã có sẽ tự động cộng <strong>+1 Tinh Hoa Trụ Cột</strong> dùng miễn phí tại <strong>Bà Hạt Mít → Sưu tập Trụ Cột → Xưởng Tinh Hoa</strong>:</p>
+              </div>
+              <ul>
+                <li><strong>Tẩy 5 dòng VIP (2 Tinh Hoa):</strong> Roll lại toàn bộ 5 dòng ẩn cao cấp trên Trụ Cột vĩnh viễn đang mặc, giữ nguyên chỉ số gốc, cấp nâng cấp và Dòng Đặc Biệt.</li>
+                <li><strong>Nâng cấp chỉ số gốc (3 Tinh Hoa / cấp):</strong> Cộng thêm <strong>+1% SĐ · HP · KI</strong> mỗi cấp (tối đa <strong>Cấp 5 = +5% thêm</strong>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <section class="event-awakening-panel" id="awakeningGuide" aria-labelledby="awakeningGuideTitle">
+            <div class="awakening-head">
+              <div>
+                <span class="awakening-kicker">Tính năng mới · Mở quanh năm</span>
+                <h3 id="awakeningGuideTitle">Thức Tỉnh Cải Trang Sự Kiện &amp; Dòng Đặc Biệt</h3>
+                <p>Áp dụng cho toàn bộ <strong>Cải trang Sự kiện vĩnh viễn</strong> (7 Trụ Cột Noel 2026 vĩnh viễn, Goku / Pico / Ca Đíc Noel vĩnh viễn và các cải trang sự kiện mùa sau; không áp dụng cho bản có HSD). Dòng Đặc Biệt hiển thị trong <strong>khung Huyền Thoại vàng lửa</strong> nổi bật ngay đầu bảng chỉ số.</p>
+              </div>
+            </div>
+
+            <div class="awakening-stones-grid">
+              <article class="awakening-stone-card is-reforge">
+                <div class="stone-title-row">
+                  <img src="/assets/item-icon/1840.png" alt="Đá Tẩy Dòng Ẩn" width="52" height="52">
+                  <div>
+                    <span class="stone-tag">Ký gửi &amp; Giao dịch được</span>
+                    <h4>Đá Tẩy Dòng Ẩn</h4>
+                  </div>
+                </div>
+                <ul>
+                  <li><strong>Mua tại Shop Santa (Đảo Kamê):</strong> <strong>5 Thỏi Vàng / viên</strong> (bán quanh năm ở Shop Santa &amp; Shop Noel Santa).</li>
+                  <li><strong>Săn Boss rớt miễn phí:</strong> Tỷ lệ rơi <strong>12%</strong> từ Boss Thế Giới &amp; Boss Sự Kiện (Vương Lâm, Lý Mộ Uyển, Luffy, Fide, Xên, Black Goku, Android, Cooler… — trừ Ăn Trộm &amp; Broly thường; tăng theo chỉ số May mắn).</li>
+                  <li><strong>Công dụng:</strong> Tẩy lại toàn bộ <strong>5 dòng ẩn chỉ số thường</strong> thành bộ 5 dòng cao cấp. Giữ nguyên SĐ/HP/KI gốc, cấp Tinh Hoa và Dòng Đặc Biệt.</li>
+                </ul>
+              </article>
+
+              <article class="awakening-stone-card is-awaken">
+                <div class="stone-title-row">
+                  <img src="/assets/item-icon/1841.png" alt="Đá Thức Tỉnh" width="52" height="52">
+                  <div>
+                    <span class="stone-tag is-gold">Ký gửi &amp; Giao dịch được</span>
+                    <h4>Đá Thức Tỉnh</h4>
+                  </div>
+                </div>
+                <ul>
+                  <li><strong>Mua tại Shop Santa (Đảo Kamê):</strong> <strong>10 Thỏi Vàng / viên</strong> (bán quanh năm ở Shop Santa &amp; Shop Noel Santa).</li>
+                  <li><strong>Săn Boss rớt miễn phí:</strong> Tỷ lệ rơi <strong>6%</strong> từ Boss Thế Giới &amp; Boss Sự Kiện hợp lệ (tăng theo chỉ số May mắn).</li>
+                  <li><strong>Công dụng:</strong> Khai mở hoặc roll lại <strong>1 Dòng Đặc Biệt</strong> cực mạnh trên cải trang sự kiện vĩnh viễn. Ưu tiên <strong>70% đúng hành tinh nhân vật</strong>, <strong>30% dòng dùng chung</strong>.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="awakening-how-box">
+              <strong>Cách thức tỉnh &amp; Tỷ lệ phẩm chất dòng đặc biệt</strong>
+              <ol>
+                <li><strong>Chuẩn bị:</strong> <strong>Mặc sẵn</strong> cải trang sự kiện vĩnh viễn lên nhân vật (ô Cải trang) và chuẩn bị <strong>Đá Tẩy Dòng Ẩn</strong> hoặc <strong>Đá Thức Tỉnh</strong> trong Hành trang.</li>
+                <li><strong>Thực hiện:</strong> Gặp <strong>Bà Hạt Mít</strong> (Đảo Kamê hoặc Rừng Karin) → chọn <code>Thức tỉnh CT sự kiện</code> (hoặc vào từ Xưởng Tinh Hoa) → chọn Tẩy 5 dòng ẩn (1 Đá Tẩy) hoặc Khai mở / Roll Dòng Đặc Biệt (1 Đá Thức Tỉnh).</li>
+                <li><strong>3 bậc chỉ số mỗi lần roll Đá Thức Tỉnh:</strong>
+                  <span class="rarity-pill is-normal">Thường · 60%</span>
+                  <span class="rarity-pill is-rare">Hiếm · 30%</span>
+                  <span class="rarity-pill is-mythic">Thần Thoại · 10% (Nổ thông báo toàn server!)</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="awakening-pools-grid">
+              <article class="awakening-pool-card">
+                <span class="pool-badge is-earth">Trái Đất · 70% ưu tiên</span>
+                <ul>
+                  <li><strong>+50–100%</strong> sát thương <strong>Kamejoko</strong> <em>(Thần thoại: ≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Quả Cầu Kênh Khi</strong> <em>(≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Kaioken</strong> <em>(≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Đấm Dragon</strong> <em>(≥90%)</em></li>
+                </ul>
+              </article>
+
+              <article class="awakening-pool-card">
+                <span class="pool-badge is-namek">Namếc · 70% ưu tiên</span>
+                <ul>
+                  <li><strong>+50–100%</strong> sát thương <strong>Liên Hoàn</strong> <em>(Thần thoại: ≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Makankosappo</strong> <em>(≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Đẻ Trứng</strong> <em>(≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Đấm Demon</strong> <em>(≥90%)</em></li>
+                </ul>
+              </article>
+
+              <article class="awakening-pool-card">
+                <span class="pool-badge is-saiyan">Xayda (DPS &amp; Tank) · 70% ưu tiên</span>
+                <ul>
+                  <li><strong>+50–100%</strong> sát thương <strong>Tự Phát Nổ</strong> <em>(Thần thoại: ≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Antomic</strong> <em>(≥90%)</em></li>
+                  <li><strong>+50–100%</strong> sát thương <strong>Đấm Galick</strong> <em>(≥90%)</em></li>
+                  <li><strong>Giảm 15–30%</strong> sát thương nhận vào <em>(Tank · ≥28%)</em></li>
+                  <li><strong>Đấm cộng thêm 2–5% HP tối đa</strong> <em>(Tank · 5%)</em></li>
+                </ul>
+              </article>
+
+              <article class="awakening-pool-card">
+                <span class="pool-badge is-shared">Dùng chung 3 hành tinh · 30%</span>
+                <ul>
+                  <li><strong>+25–50%</strong> sát thương <strong>lên Boss</strong> <em>(Thần thoại: ≥46%)</em></li>
+                  <li><strong>Giảm 15–30%</strong> thời gian <strong>hồi chiêu kỹ năng</strong> <em>(≥28%)</em></li>
+                  <li><strong>+20–40%</strong> sát thương <strong>chí mạng đặc biệt</strong> <em>(≥37%)</em></li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <div class="event-table-wrap">
+            <h3>Tra nhanh NPC &amp; Vật phẩm sự kiện</h3>
+            <table class="event-ref-table">
+              <thead>
+                <tr>
+                  <th>NPC / Nguồn</th>
+                  <th>Vị trí</th>
+                  <th>Chức năng &amp; Giá đổi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Chi Chi</strong></td>
+                  <td>Đảo Kamê</td>
+                  <td>Shop Noel: Gói Quà (50k vàng), 3 Dây Kim Tuyến (30k vàng), Hòm Noel 2026 (1 thỏi vàng), Cánh (10 thỏi), Máy dò boss (1 ngọc). Gửi Thiệp lấy điểm, xem Top 10 cả 3 bảng, xin kẹo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bà Hạt Mít</strong></td>
+                  <td>Đảo Kamê / Rừng Karin</td>
+                  <td>Gói Hộp Kẹo, Đổi hộp lấy <strong>+10 điểm</strong> + Hộp Quà Giáng Sinh, Ước Noel (miễn phí sau 5 NV siêu khó/ngày hoặc 50 ngọc), <strong>Sưu tập Trụ Cột &amp; Xưởng Tinh Hoa</strong>, <strong>Thức tỉnh CT sự kiện (quanh năm)</strong>, nhận Quà 8 sao &amp; Quà Top.</td>
+                </tr>
+                <tr>
+                  <td><strong>Santa</strong></td>
+                  <td>Đảo Kamê</td>
+                  <td>Bán <strong>Đá Tẩy Dòng Ẩn (5 Thỏi Vàng)</strong> &amp; <strong>Đá Thức Tỉnh (10 Thỏi Vàng)</strong> quanh năm · Cửa hàng Noel: <strong>Túi Đựng Quà</strong> (100k vàng), <strong>Máy Dò Ngọc Rồng Sự Kiện</strong> (1 thỏi vàng, 60 phút), xin kẹo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Quy Lão</strong></td>
+                  <td>Đảo Kamê</td>
+                  <td>Đổi Điểm Boss: 5 điểm → Túi Quà Noel · 20 điểm → Hòm Noel 2026 · 50 điểm → Xe 7 ngày · 500 điểm → Bông Tuyết vĩnh viễn.</td>
+                </tr>
+                <tr>
+                  <td><strong>Đồ ăn buff Noel</strong></td>
+                  <td>Mở Hộp Quà / Hòm Noel</td>
+                  <td>Hiệu lực <strong>20 phút</strong> (hỗ trợ <em>Auto sử dụng</em>): <strong>Cá tuyết</strong> (+10% HP) · <strong>Bánh quy</strong> (+10% Giáp) · <strong>Kẹo đường</strong> (+10% Sức đánh) · <strong>Kẹo người tuyết</strong> (+5% Chí mạng).</td>
+                </tr>
+                <tr>
+                  <td><strong>Quà Top &amp; Hủy Diệt</strong></td>
+                  <td>Bà Hạt Mít (hết sự kiện)</td>
+                  <td>Top 100 mỗi bảng nhận quà theo hạng. Top 1 Túi Quà đạt <strong>21.000 điểm</strong> hoặc Top 1 Thiệp đạt <strong>41.250 điểm</strong> nhận thêm 1 lượt chọn <strong>Đồ Hủy Diệt</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="farm-shell" id="farmView" data-site-view="farm" aria-labelledby="farm-title" hidden>
+      <header class="farm-hero">
+        <div class="farm-hero-copy">
+          <p class="chapter">Dữ liệu từ máy chủ</p>
+          <h2 id="farm-title">Cẩm nang <span>vật phẩm &amp; Boss</span></h2>
+          <p class="farm-hero-desc">Tìm quái, Boss và tỷ lệ rơi theo bản đồ hoặc tên vật phẩm.</p>
+        </div>
+        <div class="farm-summary" aria-label="Thống kê dữ liệu farm">
+          <article class="farm-stat-box"><strong data-farm-stat="maps">--</strong><span>Bản đồ có quái</span></article>
+          <article class="farm-stat-box"><strong data-farm-stat="bosses">--</strong><span>Boss &amp; giai đoạn</span></article>
+          <article class="farm-stat-box"><strong data-farm-stat="drop_groups">--</strong><span>Gói phần thưởng</span></article>
+        </div>
+      </header>
+
+      <div class="farm-toolbar">
+        <label class="farm-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" data-farm-search placeholder="Tìm bản đồ, Boss hoặc vật phẩm…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="farm-filters" role="tablist" aria-label="Lọc loại nơi farm">
+          <button id="farm-tab-map" type="button" class="farm-filter-btn active" role="tab" data-farm-filter="map" aria-selected="true" aria-controls="farm-results">
+            <span>Bản đồ</span><b data-farm-tab-count="map">--</b>
+          </button>
+          <button id="farm-tab-boss" type="button" class="farm-filter-btn" role="tab" data-farm-filter="boss" aria-selected="false" aria-controls="farm-results">
+            <span>Boss</span><b data-farm-tab-count="boss">--</b>
+          </button>
+          <button id="farm-tab-item" type="button" class="farm-filter-btn" role="tab" data-farm-filter="item" aria-selected="false" aria-controls="farm-results">
+            <span>Vật phẩm</span><b data-farm-tab-count="item">--</b>
+          </button>
+        </div>
+
+        <div class="farm-sort-wrap">
+          <label for="farmSortSelect" class="sort-label">Sắp xếp</label>
+          <select id="farmSortSelect" data-farm-sort class="select-input">
+            <option value="popular">Phổ biến nhất</option>
+            <option value="rate_high">Nhiều mục nhất</option>
+            <option value="name_asc">Tên A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="farm-result-bar">
+        <p><strong data-farm-count>Đang nạp dữ liệu...</strong><span data-farm-hint class="farm-hint"> Chọn một thẻ để mở bảng tỷ lệ chi tiết.</span></p>
+        <button type="button" data-farm-clear class="text-button" hidden>Xóa tìm kiếm</button>
+      </div>
+
+      <div class="farm-loading" data-farm-loading>
+        <div class="loader-dots"><span></span><span></span><span></span></div>
+        <p>Đang đồng bộ dữ liệu rơi đồ từ máy chủ...</p>
+      </div>
+
+      <div class="farm-grid" id="farm-results" role="tabpanel" aria-labelledby="farm-tab-map" tabindex="0" data-farm-grid hidden></div>
+
+      <div class="farm-empty" data-farm-empty hidden>
+        <div class="empty-orb">?</div>
+        <h3>Không tìm thấy nơi farm phù hợp</h3>
+        <p>Thử bấm nhanh một từ khóa gợi ý bên dưới:</p>
+        <div class="suggestion-chips">
+          <button type="button" class="chip-btn" data-suggest="Vệ tinh">Vệ tinh</button>
+          <button type="button" class="chip-btn" data-suggest="Cooler">Cooler</button>
+          <button type="button" class="chip-btn" data-suggest="Pha Lê">Pha Lê</button>
+          <button type="button" class="chip-btn" data-suggest="Bí Kíp">Bí Kíp</button>
+          <button type="button" class="chip-btn" data-suggest="Đá Nâng Cấp">Đá Nâng Cấp</button>
+        </div>
+        <button type="button" class="secondary-button" data-farm-reset>Hiện lại tất cả</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TẢI GAME (LIVE METADATA) ==================== -->
+    <section class="download-shell" id="downloadView" data-site-view="download" aria-labelledby="download-title" hidden>
+      <header class="download-hero">
+        <p class="chapter">Chọn nền tảng</p>
+        <h2 id="download-title">Tải game <span>Ngọc Rồng Chill</span></h2>
+        <p class="download-hero-desc">Máy chủ đổi địa chỉ, game sẽ tự cập nhật. Bạn chỉ cần tải một lần.</p>
+        <div class="platform-detect-badge" id="platformDetectBadge">
+          <span class="pulse-dot"></span>
+          <span id="detectedPlatformText">Đang nhận diện thiết bị của bạn...</span>
+        </div>
+      </header>
+
+      <div class="download-grid">
+        <!-- PC Download Card -->
+        <article class="download-card" id="pcDownloadCard">
+          <div class="download-card-top">
+            <span class="download-platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg>
+            </span>
+            <div class="download-tags">
+              <span class="download-platform-tag tag-pc">WINDOWS PC</span>
+              <span class="availability-badge" id="pcAvailBadge">Đang kiểm tra</span>
+            </div>
+          </div>
+
+          <h3 class="download-client-title">Máy tính Windows</h3>
+          <p class="download-client-desc">Giải nén và chơi ngay. Bấm phím M để mở bảng Mod trong game.</p>
+
+          <div class="download-metadata-table">
+            <div class="meta-row"><span>Tên tệp:</span><code id="pcFileName">NroChill-PC.zip</code></div>
+            <div class="meta-row"><span>Dung lượng:</span><strong id="pcFileSize">Đang tải...</strong></div>
+            <div class="meta-row"><span>Cập nhật lúc:</span><strong id="pcFileDate">--</strong></div>
+            <div class="meta-row meta-checksum">
+              <span>SHA-256:</span>
+              <code id="pcFileSha" title="">--</code>
+              <button type="button" class="btn-copy-hash" id="pcCopyHashBtn" data-copy-hash="" title="Sao chép mã SHA-256" disabled>Sao chép</button>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <a class="download-button" id="pcDownloadBtn" href="/download/pc" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              <span>Tải bản PC (.ZIP)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Android Download Card -->
+        <article class="download-card" id="androidDownloadCard">
+          <div class="download-card-top">
+            <span class="download-platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4m-3 12h2"/></svg>
+            </span>
+            <div class="download-tags">
+              <span class="download-platform-tag tag-android">ANDROID APK</span>
+              <span class="availability-badge" id="androidAvailBadge">Đang kiểm tra</span>
+            </div>
+          </div>
+
+          <h3 class="download-client-title">Điện thoại Android</h3>
+          <p class="download-client-desc">Dùng cần điều khiển cảm ứng và bàn phím ảo. Hỗ trợ Android 6.0 trở lên.</p>
+
+          <div class="download-metadata-table">
+            <div class="meta-row"><span>Tên tệp:</span><code id="androidFileName">NroChill.apk</code></div>
+            <div class="meta-row"><span>Dung lượng:</span><strong id="androidFileSize">Đang tải...</strong></div>
+            <div class="meta-row"><span>Cập nhật lúc:</span><strong id="androidFileDate">--</strong></div>
+            <div class="meta-row meta-checksum">
+              <span>SHA-256:</span>
+              <code id="androidFileSha" title="">--</code>
+              <button type="button" class="btn-copy-hash" id="androidCopyHashBtn" data-copy-hash="" title="Sao chép mã SHA-256" disabled>Sao chép</button>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <a class="download-button" id="androidDownloadBtn" href="/download/android" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              <span>Tải bản Android (.APK)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- iOS / iPhone Web App Card -->
+        <article class="download-card" id="iosDownloadCard">
+          <div class="download-card-top">
+            <span class="download-platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5.5h4M12 18.5h.01"/></svg>
+            </span>
+            <div class="download-tags">
+              <span class="download-platform-tag tag-ios">IOS / IPHONE</span>
+              <span class="availability-badge" id="iosAvailBadge">Đang kiểm tra</span>
+            </div>
+          </div>
+
+          <h3 class="download-client-title">iPhone &amp; iPad</h3>
+          <p class="download-client-desc">Chơi bằng Safari. Thêm vào Màn hình chính để mở game toàn màn hình.</p>
+
+          <div class="download-metadata-table">
+            <div class="meta-row"><span>Nền tảng:</span><code>iPhone / iPad (Safari)</code></div>
+            <div class="meta-row"><span>Dung lượng web:</span><strong id="iosFileSize">Đang tải...</strong></div>
+            <div class="meta-row"><span>Cập nhật lúc:</span><strong id="iosFileDate">--</strong></div>
+            <div class="meta-row"><span>Cách vào sau này:</span><strong>Chạm logo trên MH chính</strong></div>
+          </div>
+
+          <div class="download-actions download-actions-stack">
+            <a class="download-button download-button-ios" id="iosDownloadBtn" href="/play/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z"/></svg>
+              <span>Chơi trên Safari</span>
+            </a>
+            <button type="button" class="secondary-guide-btn" id="openIosGuideBtn">
+              <span>Cách thêm vào Màn hình chính</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <section class="install-guide-section">
+        <h3>Hướng dẫn cài đặt nhanh</h3>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>Trên máy tính Windows (PC)</h4>
+            <ol class="guide-steps">
+              <li>Tải <code>NroChill-PC.zip</code> và giải nén ra một thư mục riêng.</li>
+              <li>Nhấn đúp <code>RunClient.bat</code> (hoặc <code>cuongbro-client.exe</code>) để vào game.</li>
+              <li>Game tự cập nhật địa chỉ máy chủ. Nhấn phím <code>M</code> trong game để mở bảng Mod.</li>
+            </ol>
+          </div>
+          <div class="guide-card">
+            <h4>Trên điện thoại Android (APK)</h4>
+            <ol class="guide-steps">
+              <li>Tải <code>NroChill.apk</code> trực tiếp về điện thoại Android.</li>
+              <li>Mở file APK, chọn cho phép <strong>Cài đặt ứng dụng không xác định</strong> nếu hệ thống hỏi.</li>
+              <li>Mở game và đăng nhập ngay bằng tài khoản vừa tạo — chế độ cảm ứng tự bật sẵn.</li>
+            </ol>
+          </div>
+          <div class="guide-card">
+            <h4>Trên iPhone / iPad (iOS — Hiện logo ngoài màn hình)</h4>
+            <ol class="guide-steps">
+              <li>Mở website bằng trình duyệt <strong>Safari</strong> trên iPhone rồi bấm <strong>Chơi trên Safari</strong>.</li>
+              <li>Chạm nút <strong>Chia sẻ (biểu tượng mũi tên lên ⬆️)</strong> ở thanh dưới cùng Safari.</li>
+              <li>Chọn <strong>Thêm vào MH chính (Add to Home Screen)</strong> → bấm <strong>Thêm</strong>.</li>
+              <li>Logo <strong>Ngọc Rồng Chill</strong> sẽ xuất hiện ngay trên máy — lần sau chỉ cần ấn vào logo để vào game toàn màn hình.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <aside class="download-note">
+        <span class="note-icon">🛡</span>
+        <div>
+          <strong>An toàn &amp; Toàn vẹn tệp</strong>
+          <p>Mã SHA-256 ở trên được máy chủ tính trực tiếp từ tệp phát hành thật. Ban quản trị không bao giờ hỏi mật khẩu người chơi.</p>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <span>© 2026 Ngọc Rồng Chill</span>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" id="footerTermsBtn">Điều khoản dịch vụ</button>
+        <button type="button" class="footer-link-btn" id="footerPrivacyBtn">Chính sách bảo mật</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FARM DETAIL DRAWER -->
+  <div class="farm-drawer-backdrop" id="farmDrawerBackdrop" hidden></div>
+  <aside class="farm-drawer" id="farmDrawer" aria-label="Chi tiết rơi đồ" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="section-kicker" id="drawerCategoryTag">THÔNG TIN FARM</div>
+        <h2 id="drawerTitle">Chi tiết bản đồ</h2>
+        <p id="drawerSubtitle" class="drawer-sub">Tỷ lệ rơi và quái vật xuất hiện</p>
+      </div>
+      <button type="button" class="icon-button" id="closeFarmDrawerBtn" aria-label="Đóng chi tiết">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- TERMS MODAL -->
+  <div class="terms-modal-backdrop" id="termsModalBackdrop" hidden>
+    <div class="terms-modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+      <div class="terms-modal-head">
+        <h2 id="termsModalTitle">Điều khoản &amp; Quy định Trò chơi</h2>
+        <button type="button" class="icon-button" id="closeTermsModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <div class="terms-modal-body">
+        <h3>1. Tài khoản &amp; Bảo mật</h3>
+        <p>Mỗi người chơi tự bảo quản mật khẩu của mình. Hệ thống sử dụng băm mật khẩu Argon2id một chiều và không lưu mật khẩu dạng rõ cho tài khoản mới.</p>
+        <h3>2. Quy tắc công bằng</h3>
+        <p>Nghiêm cấm can thiệp packet, gian lận tốc độ/tầm đánh, spam tạo nhiều tài khoản clone. Hệ thống Anti-Cheat và chống spam tự động ghi nhận và xử lý.</p>
+        <h3>3. Minh bạch tỷ lệ rơi đồ</h3>
+        <p>Tỷ lệ rơi vật phẩm hiển thị trong mục Cẩm nang được đọc trực tiếp từ cấu hình máy chủ đang chạy.</p>
+      </div>
+      <div class="terms-modal-foot">
+        <button type="button" class="primary-button" id="agreeTermsBtn">Tôi đã hiểu &amp; Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IOS HOME SCREEN GUIDE MODAL -->
+  <div class="terms-modal-backdrop" id="iosGuideModalBackdrop" hidden>
+    <div class="terms-modal" role="dialog" aria-modal="true" aria-labelledby="iosGuideModalTitle">
+      <div class="terms-modal-head">
+        <h2 id="iosGuideModalTitle">Cài logo Ngọc Rồng Chill trên iPhone (iOS)</h2>
+        <button type="button" class="icon-button" id="closeIosGuideModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <div class="terms-modal-body">
+        <p>iPhone không cần tải file IPA hay cài chứng chỉ dễ bị thu hồi. Bạn chỉ cần thêm trang chơi game vào <strong>Màn hình chính</strong> của Safari để hiện logo ứng dụng:</p>
+        <ol class="ios-guide-steps">
+          <li><strong>Bước 1:</strong> Mở trang này bằng trình duyệt <strong>Safari</strong> trên iPhone/iPad, sau đó bấm nút <strong>Mở game ngay (/play/)</strong> bên dưới.</li>
+          <li><strong>Bước 2:</strong> Tại trang game, bấm nút <strong>Chia sẻ</strong> (hình ô vuông có mũi tên hướng lên <strong>⬆️</strong>) ở thanh công cụ phía dưới Safari.</li>
+          <li><strong>Bước 3:</strong> Kéo xuống chọn <strong>Thêm vào MH chính</strong> (<em>Add to Home Screen</em>) → bấm <strong>Thêm</strong> ở góc trên bên phải.</li>
+          <li><strong>Bước 4:</strong> Logo <strong>Ngọc Rồng Chill</strong> sẽ xuất hiện ngay trên màn hình chính iPhone. Về sau chỉ cần chạm vào logo đó là vào thẳng game toàn màn hình!</li>
+        </ol>
+      </div>
+      <div class="terms-modal-foot ios-modal-foot">
+        <button type="button" class="secondary-guide-btn" id="closeIosGuideFootBtn">Đóng</button>
+        <a class="primary-button" href="/play/">Mở game ngay (/play/)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+</body>
+</html>

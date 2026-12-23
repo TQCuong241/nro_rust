@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #10141e;
+  color: #fff;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #10141e;
+}
+
+#glcanvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+body.force-landscape #glcanvas {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 24px;
+  background: #10141e;
+  text-align: center;
+}
+
+#loading[hidden] { display: none; }
+#loading img { border-radius: 12px; }
+#loading button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: #f4b858;
+  color: #251807;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#ios-install-tip {
+  position: fixed;
+  z-index: 900;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 20px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(16, 20, 30, 0.92);
+  border: 1px solid rgba(244, 184, 88, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1.35;
+}
+#ios-install-tip[hidden] { display: none; }
+#ios-install-tip img { border-radius: 8px; flex: 0 0 auto; }
+#ios-install-tip p { margin: 0; flex: 1; color: #f8fafc; }
+#ios-install-tip button {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}

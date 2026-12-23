@@ -1,0 +1,13 @@
+id	before_stats_id	after_stats_id	point_packet_ids	point_dispatches	scope	excluded_bag_templates
+0	0	0	0,0	2	constructor-admitted	
+1	0	0		0	constructor-admitted	
+2	0	1	1,1	2	constructor-admitted	
+3	1	1	1,1	2	constructor-admitted	
+4	0	2	2,2	2	constructor-admitted	
+5	2	2	2,2	2	constructor-admitted	
+6	0	3	3,3	2	constructor-admitted	
+7	3	3	3,3	2	constructor-admitted	
+8	0	0	0,0	2	unavailable-non-training-bag-projection	2026
+9	0	0		0	unavailable-non-training-bag-projection	2026
+10	0	1	1,1	2	unavailable-non-training-bag-projection	2026
+11	1	1	1,1	2	unavailable-non-training-bag-projection	2026

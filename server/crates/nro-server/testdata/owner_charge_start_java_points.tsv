@@ -1,0 +1,9 @@
+case	scenario	starting_point	recently_used	reselect	quoted_cost	gems_before	gems	learned_point	started	count	charging	hp	mp	stamina	max_hp	max_mp	learned_clock_updated	owner_packets	peer_packets	outside_packets
+0	ready-low-keeps-selected-reference	1	false	false	1000	2000	1000	2	true	0	true	300	700	998	1003	1207	false	-45:01000000650039,-30:040000000000000000000003e80000012c000002bc00000000	-45:01000000650039	
+1	ready-low-reselects-new-reference	1	false	true	1000	2000	1000	2	true	0	true	300	700	998	1003	1207	true	-45:01000000650039,-30:040000000000000000000003e80000012c000002bc00000000	-45:01000000650039	
+2	ready-high-keeps-selected-reference	6	false	false	9999	10999	1000	7	true	0	true	300	700	998	1003	1207	false	-45:0100000065003e,-30:040000000000000000000003e80000012c000002bc00000000	-45:0100000065003e	
+3	ready-high-reselects-new-reference	6	false	true	9999	10999	1000	7	true	0	true	300	700	998	1003	1207	true	-45:0100000065003e,-30:040000000000000000000003e80000012c000002bc00000000	-45:0100000065003e	
+4	recent-low-keeps-selected-reference	1	true	false	1000	2000	1000	2	false	0	false	300	700	998	1003	1207	false			
+5	recent-low-reselects-new-reference	1	true	true	1000	2000	1000	2	true	0	true	300	700	998	1003	1207	true	-45:01000000650039,-30:040000000000000000000003e80000012c000002bc00000000	-45:01000000650039	
+6	recent-high-keeps-selected-reference	6	true	false	9999	10999	1000	7	false	0	false	300	700	998	1003	1207	false			
+7	recent-high-reselects-new-reference	6	true	true	9999	10999	1000	7	true	0	true	300	700	998	1003	1207	true	-45:0100000065003e,-30:040000000000000000000003e80000012c000002bc00000000	-45:0100000065003e	

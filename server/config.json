@@ -1,0 +1,69 @@
+{
+  "ip": "127.0.0.1",
+  "bind_ip": "0.0.0.0",
+  "game_port": 14445,
+  "account_web_bind": "0.0.0.0:80",
+  "rates": {
+    "tnsm": 1,
+    "disciple_tnsm": 1,
+    "gold": 1,
+    "item_drop": 1
+  },
+  "event": {
+    "enabled": false,
+    "tnsm": 2,
+    "gold": 2,
+    "item_drop": 2
+  },
+  "clan": {
+    "enabled": true,
+    "point_thresholds": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640,
+      1280,
+      2560
+    ],
+    "base_member_slots": 10,
+    "critical_chance": 5,
+    "hp_leech_percent": 5,
+    "mp_leech_percent": 5,
+    "eligible_boss_ids": [
+      -100,
+      -101,
+      -135,
+      -136,
+      -29,
+      -203,
+      -502,
+      -10106,
+      -366,
+      -2,
+      -64,
+      -66,
+      -500,
+      -241003,
+      -320,
+      -321,
+      -10104,
+      -10105,
+      -236,
+      -214,
+      -55,
+      -163,
+      -157,
+      -158,
+      -186,
+      -183,
+      -4000023,
+      -4000024,
+      -4000025,
+      -4000026
+    ],
+    "weekly_rewards": []
+  }
+}

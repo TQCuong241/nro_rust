@@ -1,0 +1,59 @@
+[package]
+name = "cuongbro-client-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+default-run = "cuongbro-client"
+
+[lib]
+name = "cuongbro_client_rust"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "cuongbro-client"
+path = "src/main.rs"
+
+[package.metadata.android]
+package = "com.cuongbro.nrochill"
+label = "Ngoc Rong Chill"
+fullscreen = true
+orientation = "landscape"
+min_sdk_version = 23
+target_sdk_version = 34
+permissions = [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+macroquad = { version = "0.4", default-features = false, features = ["audio"] }
+quad-snd = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+nro-network = { path = "../server/crates/nro-network" }
+nro-protocol = { path = "../server/crates/nro-protocol" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1.0"
+
+[build-dependencies]
+embed-resource = "3.0.9"
+
+[dev-dependencies]
+nro-data = { path = "../server/crates/nro-data" }
+nro-domain = { path = "../server/crates/nro-domain" }
+nro-persistence = { path = "../server/crates/nro-persistence" }
+nro-services = { path = "../server/crates/nro-services" }
+nro-world = { path = "../server/crates/nro-world" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+

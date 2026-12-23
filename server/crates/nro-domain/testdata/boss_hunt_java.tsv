@@ -1,0 +1,280 @@
+case	operation	boss_before	value	boss_after	wallet_before	wallet_after	fireworks	lucky_money	load_keys	saved_boss	saved_fireworks	saved_lucky_money	task_callbacks	notices
+0	add	-2147483648	-2147483648	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+1	subtract	-2147483648	-2147483648	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+2	add	-2147483648	-2147483647	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+3	subtract	-2147483648	-2147483647	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+4	add	-2147483648	-41	2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483607	2909	3910	0	
+5	subtract	-2147483648	-41	-2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483607	2909	3910	0	
+6	add	-2147483648	-1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+7	subtract	-2147483648	-1	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+8	add	-2147483648	0	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+9	subtract	-2147483648	0	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+10	add	-2147483648	1	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+11	subtract	-2147483648	1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+12	add	-2147483648	10	-2147483638	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483638	2909	3910	0	
+13	subtract	-2147483648	10	2147483638	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483638	2909	3910	0	
+14	add	-2147483648	25	-2147483623	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483623	2909	3910	0	
+15	subtract	-2147483648	25	2147483623	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483623	2909	3910	0	
+16	add	-2147483648	2147483646	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+17	subtract	-2147483648	2147483646	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	0	
+18	add	-2147483648	2147483647	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+19	subtract	-2147483648	2147483647	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+20	base	-2147483648	1	-2147483647	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+21	base	-2147483648	1	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+22	base	-2147483648	1	-2147483647	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+23	sequence-add	-2147483648	1	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+24	sequence-subtract	-2147483647	1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+25	sequence-add	-2147483648	2147483647	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+26	sequence-subtract	-1	-2147483648	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+27	sequence-add	2147483647	-1	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+28	sequence-subtract	2147483646	0	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+29	sequence-add	2147483646	25	-2147483625	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483625	2909	3910	0	
+30	sequence-subtract	-2147483625	40	2147483631	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483631	2909	3910	0	
+31	add	-2147483647	-2147483648	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+32	subtract	-2147483647	-2147483648	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+33	add	-2147483647	-2147483647	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	0	
+34	subtract	-2147483647	-2147483647	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+35	add	-2147483647	-41	2147483608	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483608	2909	3910	0	
+36	subtract	-2147483647	-41	-2147483606	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483606	2909	3910	0	
+37	add	-2147483647	-1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+38	subtract	-2147483647	-1	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	0	
+39	add	-2147483647	0	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+40	subtract	-2147483647	0	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+41	add	-2147483647	1	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	0	
+42	subtract	-2147483647	1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+43	add	-2147483647	10	-2147483637	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483637	2909	3910	0	
+44	subtract	-2147483647	10	2147483639	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483639	2909	3910	0	
+45	add	-2147483647	25	-2147483622	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483622	2909	3910	0	
+46	subtract	-2147483647	25	2147483624	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483624	2909	3910	0	
+47	add	-2147483647	2147483646	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+48	subtract	-2147483647	2147483646	3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	3	2909	3910	0	
+49	add	-2147483647	2147483647	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+50	subtract	-2147483647	2147483647	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	0	
+51	base	-2147483647	1	-2147483646	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+52	base	-2147483647	1	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+53	base	-2147483647	1	-2147483646	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+54	sequence-add	-2147483647	1	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	0	
+55	sequence-subtract	-2147483646	1	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+56	sequence-add	-2147483647	2147483647	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+57	sequence-subtract	0	-2147483648	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+58	sequence-add	-2147483648	-1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+59	sequence-subtract	2147483647	0	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+60	sequence-add	2147483647	25	-2147483624	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483624	2909	3910	0	
+61	sequence-subtract	-2147483624	40	2147483632	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483632	2909	3910	0	
+62	add	-40	-2147483648	2147483608	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483608	2909	3910	0	
+63	subtract	-40	-2147483648	2147483608	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483608	2909	3910	0	
+64	add	-40	-2147483647	2147483609	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483609	2909	3910	0	
+65	subtract	-40	-2147483647	2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483607	2909	3910	0	
+66	add	-40	-41	-81	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-81	2909	3910	0	
+67	subtract	-40	-41	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+68	add	-40	-1	-41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-41	2909	3910	0	
+69	subtract	-40	-1	-39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-39	2909	3910	0	
+70	add	-40	0	-40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-40	2909	3910	0	
+71	subtract	-40	0	-40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-40	2909	3910	0	
+72	add	-40	1	-39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-39	2909	3910	0	
+73	subtract	-40	1	-41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-41	2909	3910	0	
+74	add	-40	10	-30	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-30	2909	3910	0	
+75	subtract	-40	10	-50	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-50	2909	3910	0	
+76	add	-40	25	-15	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-15	2909	3910	0	
+77	subtract	-40	25	-65	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-65	2909	3910	0	
+78	add	-40	2147483646	2147483606	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483606	2909	3910	0	
+79	subtract	-40	2147483646	2147483610	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483610	2909	3910	0	
+80	add	-40	2147483647	2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483607	2909	3910	0	
+81	subtract	-40	2147483647	2147483609	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483609	2909	3910	0	
+82	base	-40	1	-39	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-39	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+83	base	-40	1	-39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-39	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+84	base	-40	1	-39	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-39	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+85	sequence-add	-40	1	-39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-39	2909	3910	0	
+86	sequence-subtract	-39	1	-40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-40	2909	3910	0	
+87	sequence-add	-40	2147483647	2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483607	2909	3910	0	
+88	sequence-subtract	2147483607	-2147483648	-41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-41	2909	3910	0	
+89	sequence-add	-41	-1	-42	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-42	2909	3910	0	
+90	sequence-subtract	-42	0	-42	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-42	2909	3910	0	
+91	sequence-add	-42	25	-17	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-17	2909	3910	0	
+92	sequence-subtract	-17	40	-57	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-57	2909	3910	0	
+93	add	-1	-2147483648	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+94	subtract	-1	-2147483648	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+95	add	-1	-2147483647	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+96	subtract	-1	-2147483647	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+97	add	-1	-41	-42	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-42	2909	3910	0	
+98	subtract	-1	-41	40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	40	2909	3910	0	
+99	add	-1	-1	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+100	subtract	-1	-1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+101	add	-1	0	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+102	subtract	-1	0	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+103	add	-1	1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+104	subtract	-1	1	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+105	add	-1	10	9	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	9	2909	3910	0	
+106	subtract	-1	10	-11	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-11	2909	3910	0	
+107	add	-1	25	24	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	24	2909	3910	0	
+108	subtract	-1	25	-26	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-26	2909	3910	0	
+109	add	-1	2147483646	2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483645	2909	3910	0	
+110	subtract	-1	2147483646	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+111	add	-1	2147483647	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+112	subtract	-1	2147483647	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+113	base	-1	1	0	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+114	base	-1	1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+115	base	-1	1	0	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+116	sequence-add	-1	1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+117	sequence-subtract	0	1	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+118	sequence-add	-1	2147483647	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+119	sequence-subtract	2147483646	-2147483648	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+120	sequence-add	-2	-1	-3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-3	2909	3910	0	
+121	sequence-subtract	-3	0	-3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-3	2909	3910	0	
+122	sequence-add	-3	25	22	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	22	2909	3910	0	
+123	sequence-subtract	22	40	-18	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-18	2909	3910	0	
+124	add	0	-2147483648	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+125	subtract	0	-2147483648	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+126	add	0	-2147483647	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+127	subtract	0	-2147483647	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+128	add	0	-41	-41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-41	2909	3910	0	
+129	subtract	0	-41	41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	0	
+130	add	0	-1	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+131	subtract	0	-1	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+132	add	0	0	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+133	subtract	0	0	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+134	add	0	1	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+135	subtract	0	1	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+136	add	0	10	10	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	10	2909	3910	0	
+137	subtract	0	10	-10	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-10	2909	3910	0	
+138	add	0	25	25	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	25	2909	3910	0	
+139	subtract	0	25	-25	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-25	2909	3910	0	
+140	add	0	2147483646	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+141	subtract	0	2147483646	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	0	
+142	add	0	2147483647	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+143	subtract	0	2147483647	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+144	base	0	1	1	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+145	base	0	1	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+146	base	0	1	1	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+147	sequence-add	0	1	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+148	sequence-subtract	1	1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+149	sequence-add	0	2147483647	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+150	sequence-subtract	2147483647	-2147483648	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+151	sequence-add	-1	-1	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+152	sequence-subtract	-2	0	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+153	sequence-add	-2	25	23	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	23	2909	3910	0	
+154	sequence-subtract	23	40	-17	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-17	2909	3910	0	
+155	add	1	-2147483648	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+156	subtract	1	-2147483648	-2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483647	2909	3910	0	
+157	add	1	-2147483647	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	0	
+158	subtract	1	-2147483647	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+159	add	1	-41	-40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-40	2909	3910	0	
+160	subtract	1	-41	42	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	42	2909	3910	0	
+161	add	1	-1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+162	subtract	1	-1	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	0	
+163	add	1	0	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+164	subtract	1	0	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+165	add	1	1	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	0	
+166	subtract	1	1	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+167	add	1	10	11	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	11	2909	3910	0	
+168	subtract	1	10	-9	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-9	2909	3910	0	
+169	add	1	25	26	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	26	2909	3910	0	
+170	subtract	1	25	-24	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-24	2909	3910	0	
+171	add	1	2147483646	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+172	subtract	1	2147483646	-2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483645	2909	3910	0	
+173	add	1	2147483647	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+174	subtract	1	2147483647	-2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483646	2909	3910	0	
+175	base	1	1	2	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+176	base	1	1	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+177	base	1	1	2	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+178	sequence-add	1	1	2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2	2909	3910	0	
+179	sequence-subtract	2	1	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+180	sequence-add	1	2147483647	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+181	sequence-subtract	-2147483648	-2147483648	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+182	sequence-add	0	-1	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+183	sequence-subtract	-1	0	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+184	sequence-add	-1	25	24	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	24	2909	3910	0	
+185	sequence-subtract	24	40	-16	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-16	2909	3910	0	
+186	add	40	-2147483648	-2147483608	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483608	2909	3910	0	
+187	subtract	40	-2147483648	-2147483608	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483608	2909	3910	0	
+188	add	40	-2147483647	-2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483607	2909	3910	0	
+189	subtract	40	-2147483647	-2147483609	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483609	2909	3910	0	
+190	add	40	-41	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+191	subtract	40	-41	81	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	81	2909	3910	0	
+192	add	40	-1	39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	39	2909	3910	0	
+193	subtract	40	-1	41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	0	
+194	add	40	0	40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	40	2909	3910	0	
+195	subtract	40	0	40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	40	2909	3910	0	
+196	add	40	1	41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	0	
+197	subtract	40	1	39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	39	2909	3910	0	
+198	add	40	10	50	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	50	2909	3910	0	
+199	subtract	40	10	30	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	30	2909	3910	0	
+200	add	40	25	65	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	65	2909	3910	0	
+201	subtract	40	25	15	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	15	2909	3910	0	
+202	add	40	2147483646	-2147483610	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483610	2909	3910	0	
+203	subtract	40	2147483646	-2147483606	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483606	2909	3910	0	
+204	add	40	2147483647	-2147483609	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483609	2909	3910	0	
+205	subtract	40	2147483647	-2147483607	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483607	2909	3910	0	
+206	base	40	1	41	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+207	base	40	1	41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+208	base	40	1	41	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+209	sequence-add	40	1	41	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	41	2909	3910	0	
+210	sequence-subtract	41	1	40	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	40	2909	3910	0	
+211	sequence-add	40	2147483647	-2147483609	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483609	2909	3910	0	
+212	sequence-subtract	-2147483609	-2147483648	39	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	39	2909	3910	0	
+213	sequence-add	39	-1	38	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	38	2909	3910	0	
+214	sequence-subtract	38	0	38	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	38	2909	3910	0	
+215	sequence-add	38	25	63	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	63	2909	3910	0	
+216	sequence-subtract	63	40	23	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	23	2909	3910	0	
+217	add	2147483646	-2147483648	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+218	subtract	2147483646	-2147483648	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+219	add	2147483646	-2147483647	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+220	subtract	2147483646	-2147483647	-3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-3	2909	3910	0	
+221	add	2147483646	-41	2147483605	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483605	2909	3910	0	
+222	subtract	2147483646	-41	-2147483609	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483609	2909	3910	0	
+223	add	2147483646	-1	2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483645	2909	3910	0	
+224	subtract	2147483646	-1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+225	add	2147483646	0	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+226	subtract	2147483646	0	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+227	add	2147483646	1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+228	subtract	2147483646	1	2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483645	2909	3910	0	
+229	add	2147483646	10	-2147483640	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483640	2909	3910	0	
+230	subtract	2147483646	10	2147483636	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483636	2909	3910	0	
+231	add	2147483646	25	-2147483625	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483625	2909	3910	0	
+232	subtract	2147483646	25	2147483621	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483621	2909	3910	0	
+233	add	2147483646	2147483646	-4	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-4	2909	3910	0	
+234	subtract	2147483646	2147483646	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+235	add	2147483646	2147483647	-3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-3	2909	3910	0	
+236	subtract	2147483646	2147483647	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+237	base	2147483646	1	2147483647	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+238	base	2147483646	1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+239	base	2147483646	1	2147483647	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+240	sequence-add	2147483646	1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+241	sequence-subtract	2147483647	1	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+242	sequence-add	2147483646	2147483647	-3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-3	2909	3910	0	
+243	sequence-subtract	-3	-2147483648	2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483645	2909	3910	0	
+244	sequence-add	2147483645	-1	2147483644	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483644	2909	3910	0	
+245	sequence-subtract	2147483644	0	2147483644	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483644	2909	3910	0	
+246	sequence-add	2147483644	25	-2147483627	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483627	2909	3910	0	
+247	sequence-subtract	-2147483627	40	2147483629	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483629	2909	3910	0	
+248	add	2147483647	-2147483648	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+249	subtract	2147483647	-2147483648	-1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-1	2909	3910	0	
+250	add	2147483647	-2147483647	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+251	subtract	2147483647	-2147483647	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+252	add	2147483647	-41	2147483606	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483606	2909	3910	0	
+253	subtract	2147483647	-41	-2147483608	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483608	2909	3910	0	
+254	add	2147483647	-1	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+255	subtract	2147483647	-1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+256	add	2147483647	0	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+257	subtract	2147483647	0	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+258	add	2147483647	1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+259	subtract	2147483647	1	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+260	add	2147483647	10	-2147483639	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483639	2909	3910	0	
+261	subtract	2147483647	10	2147483637	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483637	2909	3910	0	
+262	add	2147483647	25	-2147483624	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483624	2909	3910	0	
+263	subtract	2147483647	25	2147483622	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483622	2909	3910	0	
+264	add	2147483647	2147483646	-3	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-3	2909	3910	0	
+265	subtract	2147483647	2147483646	1	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	1	2909	3910	0	
+266	add	2147483647	2147483647	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+267	subtract	2147483647	2147483647	0	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	0	2909	3910	0	
+268	base	2147483647	1	-2147483648	0	0	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+269	base	2147483647	1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+270	base	2147483647	1	-2147483648	9223372036854775807	9223372036854775807	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	1	B?n ?� ?� ti�u di?t ???c Oracle boss v� nh?n 1 ?i?m s?n boss
+271	sequence-add	2147483647	1	-2147483648	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483648	2909	3910	0	
+272	sequence-subtract	-2147483648	1	2147483647	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483647	2909	3910	0	
+273	sequence-add	2147483647	2147483647	-2	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2	2909	3910	0	
+274	sequence-subtract	-2	-2147483648	2147483646	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483646	2909	3910	0	
+275	sequence-add	2147483646	-1	2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483645	2909	3910	0	
+276	sequence-subtract	2147483645	0	2147483645	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483645	2909	3910	0	
+277	sequence-add	2147483645	25	-2147483626	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	-2147483626	2909	3910	0	
+278	sequence-subtract	-2147483626	40	2147483630	40	40	909	1010	event_point,event_point_boss,event_point_nhs,event_point_quai,diem_quy_lao,phaobong,lixi	2147483630	2909	3910	0	

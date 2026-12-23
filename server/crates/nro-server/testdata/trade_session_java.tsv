@@ -1,0 +1,49 @@
+master_id	old_present	new_present	source	mode	old_remaining	new_remaining	old_peer_packets	new_peer_packets	replay_old_peer_packets	replay_new_peer_packets	old_owner_packets	new_owner_packets
+1	false	false	old	cancel	false	false						
+1	false	false	old	timeout	false	false						
+1	false	false	current	cancel	false	false						
+1	false	false	current	timeout	false	false						
+1	false	true	old	cancel	false	true						
+1	false	true	old	timeout	false	true						
+1	false	true	current	cancel	false	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+1	false	true	current	timeout	false	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+1	true	false	old	cancel	false	false	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+1	true	false	old	timeout	false	false	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+1	true	false	current	cancel	true	false						
+1	true	false	current	timeout	true	false						
+1	true	true	old	cancel	false	true	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+1	true	true	old	timeout	false	true	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+1	true	true	current	cancel	true	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+1	true	true	current	timeout	true	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+42	false	false	old	cancel	false	false						
+42	false	false	old	timeout	false	false						
+42	false	false	current	cancel	false	false						
+42	false	false	current	timeout	false	false						
+42	false	true	old	cancel	false	true						
+42	false	true	old	timeout	false	true						
+42	false	true	current	cancel	false	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+42	false	true	current	timeout	false	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+42	true	false	old	cancel	false	false	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+42	true	false	old	timeout	false	false	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+42	true	false	current	cancel	true	false						
+42	true	false	current	timeout	true	false						
+42	true	true	old	cancel	false	true	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+42	true	true	old	timeout	false	true	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+42	true	true	current	cancel	true	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+42	true	true	current	timeout	true	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+2147483649	false	false	old	cancel	false	false						
+2147483649	false	false	old	timeout	false	false						
+2147483649	false	false	current	cancel	false	false						
+2147483649	false	false	current	timeout	false	false						
+2147483649	false	true	old	cancel	false	true						
+2147483649	false	true	old	timeout	false	true						
+2147483649	false	true	current	cancel	false	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+2147483649	false	true	current	timeout	false	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+2147483649	true	false	old	cancel	false	false	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+2147483649	true	false	old	timeout	false	false	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+2147483649	true	false	current	cancel	true	false						
+2147483649	true	false	current	timeout	true	false						
+2147483649	true	true	old	cancel	false	true	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+2147483649	true	true	old	timeout	false	true	-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07					
+2147483649	true	true	current	cancel	true	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
+2147483649	true	true	current	timeout	true	false		-25:001b4769616f2064e1bb8b63682062e1bb8b2068e1bba7792062e1bb8f;-86:07				
