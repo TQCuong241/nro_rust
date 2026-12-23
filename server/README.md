@@ -8,9 +8,11 @@ Tải cả `server` và [client](../client/) về cùng một chỗ. Cài [Rustu
 2. Khi thấy `All services started successfully`, đăng ký tài khoản mới tại [web tài khoản](http://127.0.0.1:8081/register).
 3. Mở [RunClientLocal.bat](../client/RunClientLocal.bat) trong `client` rồi đăng nhập. Game dùng `127.0.0.1:14445`. Web quản trị dùng cổng `8080`.
 
-[Thư mục data](data/) có `update_data`, bản đồ, quái, icon và hiệu ứng. [Gói res x1–x4](https://github.com/TQCuong241/nro_rust/archive/refs/tags/res-8022162.zip) được tải riêng. [Database mẫu](test-data/game.ejson) có 29 bảng dữ liệu game cùng hai bảng `accounts` và `players` trống. Mỗi người tự tạo tài khoản trên máy của mình.
+[Thư mục data](data/) có `update_data`, bản đồ, quái, icon và hiệu ứng. [Gói res x1–x4](http://161.248.147.204:8082/res.zip) được tải từ VPS. [Database mẫu](test-data/game.ejson) có 29 bảng dữ liệu game cùng hai bảng `accounts` và `players` trống. Mỗi người tự tạo tài khoản trên máy của mình.
 
 ## Nguồn tải res
+
+[res-source.json](res-source.json) đặt VPS làm nguồn chính và GitHub làm nguồn dự phòng. Link IP hiện dùng HTTP. Script chỉ nhận ZIP qua HTTP từ đúng URL đã cấu hình, từ chối chuyển hướng và kiểm tra `archiveBytes` cùng `archiveSha256` trước khi giải nén. Nếu tải lỗi hoặc ZIP không khớp, script thử lại từ `fallback` qua HTTPS. Sau khi giải nén, script kiểm tra `counts` và `sha256` của nội dung trước khi cài đặt.
 
 Các lệnh dưới đây chạy trong thư mục `server`. [DownloadRes.bat](DownloadRes.bat) dùng Windows PowerShell 5.1. Bạn có thể chạy nó trước khi cài Rust hoặc MongoDB.
 
@@ -25,6 +27,10 @@ Các lệnh dưới đây chạy trong thư mục `server`. [DownloadRes.bat](Do
 **Lưu đường dẫn riêng cho một máy.** Sao chép [res-source.json](res-source.json) thành `res-source.local.json`, giữ `counts` và `sha256` của đúng phiên bản rồi sửa trường `source`. Ví dụ hợp lệ gồm `D:/Game/res`, `D:/Game/res.zip` và URL HTTPS tải thẳng ZIP. File cấu hình riêng được Git bỏ qua. Biến môi trường `NRO_RES_SOURCE` có ưu tiên cao hơn trường `source`. Khi đã cài đúng bộ res, script không cần kết nối đến nguồn.
 
 ## Chia sẻ res từ VPS
+
+VPS hiện tại cung cấp ZIP tĩnh tại [đường dẫn tải res](http://161.248.147.204:8082/res.zip). Để cập nhật, tạo gói mới, đối chiếu mã kiểm tra rồi thay ZIP trên máy chủ. Khi thay đổi file ZIP, cập nhật `archiveBytes` và `archiveSha256` trong [res-source.json](res-source.json) theo kết quả lệnh `pack`. Nếu thay đổi nội dung, cập nhật cả `counts`, `sha256` và bản dự phòng tương ứng. Giữ bản cũ cho đến khi thử thành công trên máy mới.
+
+### Dùng máy chủ HTTPS riêng
 
 1. Trên VPS Windows đã có res, đặt bốn thư mục `x1`, `x2`, `x3`, `x4` trong `server\data\res`. Chạy `.\DownloadRes.bat pack` từ PowerShell ở `server`. Nếu res nằm ở nơi khác, dùng lệnh bên dưới với đường dẫn thật.
 2. Kiểm tra `downloads\res.zip` trước khi chia sẻ. Chỉ đặt ZIP này ở nơi công khai. Không chia sẻ thư mục `data`, file token, bản sao lưu hoặc thông tin đăng nhập VPS.

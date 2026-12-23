@@ -1,6 +1,6 @@
 # Ngọc Rồng Chill · Rust
 
-Chạy game, server và web tài khoản trên **một máy Windows 10/11 64-bit**. Mã nguồn kèm database mẫu, bản đồ, icon và hiệu ứng. Lần chạy đầu, server tự tải [gói res x1–x4](https://github.com/TQCuong241/nro_rust/archive/refs/tags/res-8022162.zip) rồi lưu lại trên máy. Bạn tự tạo tài khoản để chơi, không cần VPS, Unity hoặc cấu hình IP công cộng.
+Chạy game, server và web tài khoản trên **một máy Windows 10/11 64-bit**. Mã nguồn trên GitHub kèm database mẫu, bản đồ, icon và hiệu ứng. Lần chạy đầu, server tự tải [gói res x1–x4 từ VPS](http://161.248.147.204:8082/res.zip) rồi lưu lại trên máy. Bạn tự tạo tài khoản để chơi, không cần thuê VPS hay cấu hình IP công cộng.
 
 **[Tải mã nguồn ZIP](https://github.com/TQCuong241/nro_rust/archive/refs/heads/main.zip)** · [Cài đặt lần đầu](#1-cài-đặt-lần-đầu) · [Vào game](#3-chạy-server-và-vào-game) · [Xử lý lỗi](#6-xử-lý-lỗi)
 
@@ -66,6 +66,8 @@ Các lệnh PowerShell bên dưới đều bắt đầu từ thư mục này. Tr
 ### Tải res riêng hoặc dùng bản có sẵn
 
 Bạn có thể bỏ qua phần này nếu dùng `TestLocal.bat`. Để **chỉ tải res** mà chưa chạy MongoDB hay biên dịch, mở `server\DownloadRes.bat`. Lệnh `.\server\DownloadRes.bat verify` kiểm tra bộ file trong `server\data\res` mà không dùng mạng.
+
+Nguồn chính là [res.zip trên VPS](http://161.248.147.204:8082/res.zip). Vì link IP dùng HTTP, hãy để script tải và kiểm tra dung lượng cùng mã SHA-256 từ [cấu hình trên GitHub](server/res-source.json) trước khi giải nén. Nếu VPS không phản hồi hoặc ZIP không khớp, script tự chuyển sang [bản dự phòng trên GitHub](https://github.com/TQCuong241/nro_rust/archive/refs/tags/res-8022162.zip). Cả hai nguồn đều phải qua bước kiểm tra nội dung của 4.058 file.
 
 Nếu đã có ZIP hoặc thư mục chứa trực tiếp `x1` đến `x4`, chọn một đường dẫn trên máy rồi chạy trong PowerShell. Script sẽ sao chép hoặc giải nén vào dự án và kiểm tra SHA-256.
 

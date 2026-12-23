@@ -1,5 +1,8 @@
 {
-  "source": "https://codeload.github.com/TQCuong241/nro_rust/zip/refs/tags/res-8022162",
+  "source": "http://161.248.147.204:8082/res.zip",
+  "archiveBytes": 55402410,
+  "archiveSha256": "0514d96d66fdc6cf57bf8d3d22d15529f95f25f94b3ba3bfc7af02c64aea339d",
+  "fallback": "https://codeload.github.com/TQCuong241/nro_rust/zip/refs/tags/res-8022162",
   "counts": {
     "x1": 162,
     "x2": 1325,

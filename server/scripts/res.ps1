@@ -81,6 +81,54 @@ function Confirm-Res([string]$Folder) {
     }
 }
 
+function Receive-ResZip([uri]$Url, [string]$File) {
+    if ($Url.UserInfo -or $Url.Scheme -notin 'http','https') {
+        throw 'Use a public download URL without credentials.'
+    }
+    # Plain HTTP is only for the configured mirror. Authenticate the complete
+    # ZIP against the repository before passing a single byte to the extractor.
+    $pinned = $Url.Scheme -eq 'http'
+    if ($pinned -and ($Url.AbsoluteUri -cne $config.source -or
+        $config.archiveSha256 -notmatch '^[0-9a-f]{64}$' -or
+        $config.archiveBytes -le 0 -or $config.archiveBytes -gt 512MB)) {
+        throw 'HTTP requires the exact source URL, archiveBytes and archiveSha256 in res-source.json.'
+    }
+    Write-Host "[Res] Downloading from $($Url.Authority)..."
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $request = [Net.HttpWebRequest]::Create($Url)
+    $request.AllowAutoRedirect = !$pinned
+    $request.Timeout = 15000
+    $request.ReadWriteTimeout = 30000
+    $request.UserAgent = 'NRO-Res/1.0'
+    $response = $request.GetResponse()
+    try {
+        if ([int]$response.StatusCode -ne 200 -or $response.ResponseUri.Scheme -ne $Url.Scheme) {
+            throw 'Unexpected download response.'
+        }
+        if ($pinned -and $response.ContentLength -ne $config.archiveBytes) {
+            throw 'Unexpected VPS archive length.'
+        }
+        $stream = $response.GetResponseStream()
+        $out = [IO.File]::Create($File)
+        try {
+            $buffer = New-Object byte[] 65536
+            while (($read = $stream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+                if ($out.Position + $read -gt 512MB) { throw 'Res download too large.' }
+                $out.Write($buffer, 0, $read)
+            }
+        } finally { $out.Dispose() }
+    } finally { $response.Dispose() }
+    if ($pinned) {
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            if ((Get-ResFileHash $sha $File) -ne $config.archiveSha256) {
+                throw 'VPS archive SHA-256 mismatch.'
+            }
+        } finally { $sha.Dispose() }
+        Write-Host '[Res] VPS archive SHA-256 verified.'
+    }
+}
+
 function Expand-Res([string]$Zip, [string]$Folder) {
     $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
     try {
@@ -124,6 +172,10 @@ function Save-ResPack([string]$Folder) {
         } finally { $archive.Dispose() }
         [IO.File]::Move($tmp, $zip)
     } finally { if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) } }
+    $info.archiveBytes = ([IO.FileInfo]$zip).Length
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { $info.archiveSha256 = Get-ResFileHash $sha $zip }
+    finally { $sha.Dispose() }
     Write-Host "[Res] Created $zip"
     Write-Host '[Res] Set source to your public HTTPS URL in res-source.json. Pack metadata:'
     Write-Host ($info | ConvertTo-Json)
@@ -155,13 +207,14 @@ $work = Join-Path $data ('.res-' + [Guid]::NewGuid().ToString('N'))
 $stage = Join-Path $work 'res'
 try {
     foreach ($zoom in $zooms) { [void][IO.Directory]::CreateDirectory((Join-Path $stage $zoom)) }
-    if ($Source -match '^https://') {
-        if (([uri]$Source).UserInfo) { throw 'Use a public HTTPS URL without credentials.' }
-        Write-Host "[Res] Downloading from $(([uri]$Source).Host)..."
+    if ($Source -match '^https?://') {
         $zip = Join-Path $work 'res.zip'
-        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-        $client = New-Object Net.WebClient
-        try { $client.DownloadFile($Source, $zip) } finally { $client.Dispose() }
+        try { Receive-ResZip $Source $zip }
+        catch {
+            if ($Source -cne $config.source -or $config.fallback -notmatch '^https://' -or $Source -eq $config.fallback) { throw }
+            Write-Warning "[Res] Primary download failed. Trying HTTPS fallback. $($_.Exception.Message)"
+            Receive-ResZip $config.fallback $zip
+        }
         Expand-Res $zip $stage
     } elseif ($Source -match '^[a-z]+://') {
         throw 'Use a public HTTPS download link.'
